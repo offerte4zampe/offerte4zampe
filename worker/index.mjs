@@ -11,7 +11,7 @@ async function htmlAsset(request,env){
  headers.set('Cloudflare-CDN-Cache-Control','no-store');
  return new Response(result.body,{status:result.status,headers});
 }
-const EVENTS = new Set(['page_view','catalog_search','compare_add','merchant_click']);
+const EVENTS = new Set(['page_view','catalog_search','compare_add','merchant_click','demand_select']);
 const PRODUCTS = new Set(['monge-maxi-adult-pollo','monge-medium-adult-pollo','monge-adult-manzo-riso','monge-adult-cat-pollo','royal-canin-medium-adult','royal-canin-maxi-adult','pro-plan-large-athletic-agnello','pro-plan-medium-sensitive-skin-salmone']);
 const SHOPS = new Set(['Bauzaar','WebPet','Animaliapet','Isola dei Tesori','Paco Pet Shop','Amazon']);
 export default {

@@ -49,5 +49,28 @@ test('consent cookie mirrors opt-in, revocation and privacy signals; /go avoids 
  }
 });
 
+test('demand selection is measured only for marked internal products after consent',async()=>{
+ for(const [consent,privacy,href,marked,expected] of [
+  ['yes',{},'https://offerte4zampe.it/prodotto/canonical-product',true,1],
+  ['no',{},'https://offerte4zampe.it/prodotto/canonical-product',true,0],
+  ['yes',{globalPrivacyControl:true},'https://offerte4zampe.it/prodotto/canonical-product',true,0],
+  ['yes',{doNotTrack:'1'},'https://offerte4zampe.it/prodotto/canonical-product',true,0],
+  ['yes',{},'https://example.com/prodotto/canonical-product',true,0],
+  ['yes',{},'https://offerte4zampe.it/prodotto/canonical-product',false,0],
+ ]){
+  const callbacks={},events=[];
+  const context={URL,window:{O4ZTrade:trade},location:{pathname:'/',href:'https://offerte4zampe.it/',origin:'https://offerte4zampe.it'},navigator:privacy,localStorage:{getItem:()=>consent},document:{head:{appendChild(){}},createElement:()=>({}),querySelector:()=>null,addEventListener:(n,cb)=>callbacks[n]=cb},fetch:(url,opt)=>{events.push(JSON.parse(opt.body));return Promise.resolve({})},clearTimeout(){},setTimeout(){}};
+  vm.runInNewContext(fs.readFileSync(new URL('../site/assets/metrics.js',import.meta.url),'utf8'),context);
+  callbacks.click({target:{closest:tag=>tag==='a'?{href,dataset:marked?{demandChoice:'product'}:{}}:null}});
+  const selections=events.filter(e=>e.event==='demand_select');assert.equal(selections.length,expected);
+  assert.equal(events.filter(e=>e.event==='merchant_click').length,0);
+  if(expected){
+   assert.deepEqual(JSON.parse(JSON.stringify(selections[0])),{event:'demand_select',page:'home',product:''});
+   const old=console.log;let logged;console.log=x=>logged=x;
+   try{assert.equal((await worker.fetch(req({...selections[0],url:href,query:'private'}),env)).status,204);assert.deepEqual(logged,{type:'usage',event:'demand_select',page:'home'})}finally{console.log=old}
+  }
+ }
+});
+
 // Run the consent and GA4-specific regression checks with the existing metrics CI suite.
 await import('./check_ga4_consent.mjs');

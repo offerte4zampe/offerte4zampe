@@ -159,5 +159,84 @@ class MerchandisingTests(unittest.TestCase):
         self.assertNotEqual(first['daily_pick_id'],second['daily_pick_id'])
         self.assertIsNone(build(catalog([a]), NOW)['daily_pick_id'])
 
+
+
+class DemandSelectionTests(unittest.TestCase):
+    now = datetime.datetime(2026, 11, 28, 19, tzinfo=UTC)
+
+    def row(self, number=1, price=12):
+        return offer(number, 'Monge', price, self.now.isoformat()) | dict(
+            title='Monge Sterilised Pollo 1,5 kg Crocchette Gatti Adulti',
+            gtin='08009470011938', product_id='existing-canonical',
+            product_slug='monge-sterilised-pollo-1-5kg', product_identity_verified=True,
+            weight_kg=1.5, quantity=dict(kind='mass',value=1.5,unit='kg',verified=True))
+
+    def make(self, rows):
+        c = catalog(rows)
+        c['sources'] = [dict(id=o['merchant_id'],name=o['merchant'],status='ok',checked_at=self.now.isoformat()) for o in rows]
+        c['generated_at'] = self.now.isoformat()
+        return c
+
+    def test_same_product_selects_cheapest_and_counts_distinct_fresh_shops(self):
+        rows = [self.row(), self.row(2, 18) | dict(merchant_id='other',merchant='Other')]
+        rows += [self.row(3, 15)]  # duplicate seller does not count as third shop
+        payload = build(self.make(rows), self.now)
+        self.assertEqual([(o['id'],o['price'],o['canonical_shop_count']) for o in payload['demand_picks']], [('merchant:1',12,2)])
+        self.assertEqual(rows[0]['price'],12)
+        self.assertNotIn('canonical_shop_count',rows[0])
+
+    def test_no_name_only_substitution_or_unverified_quantity(self):
+        base = self.row()
+        variants = [dict(gtin='different'),dict(quantity=None),dict(quantity='bad'),dict(quantity_verified=False),dict(weight_conflict=True),dict(product_identity_verified=False),dict(weight_kg=3),dict(quantity=dict(kind='mass',value=3,unit='kg',verified=True)),dict(product_slug='https://example.com'),dict(available=False),dict(price=float('inf')),dict(price=True)]
+        for change in variants:
+            with self.subTest(change=change):
+                self.assertEqual(build(self.make([base|change]),self.now)['demand_picks'],[])
+
+    def test_stale_or_failed_source_is_not_counted_or_advertised(self):
+        fresh = self.row(1, 18)
+        stale = self.row(2, 10) | dict(merchant_id='other',merchant='Other',checked_at='2026-11-26T00:00:00+00:00')
+        payload = build(self.make([fresh,stale]), self.now)
+        self.assertEqual(payload['demand_picks'][0]['price'],18)
+        self.assertEqual(payload['demand_picks'][0]['canonical_shop_count'],1)
+        c=self.make([fresh]);c['sources'][0]['status']='error'
+        self.assertEqual(build(c,self.now)['demand_picks'],[])
+
+    def test_unverified_competitor_cannot_supply_demand_savings(self):
+        rows=[self.row(1,10),self.row(2,20)|dict(merchant_id='other',merchant='Other',quantity_verified=False)]
+        payload=build(self.make(rows),self.now)
+        self.assertEqual(payload['demand_picks'][0]['canonical_shop_count'],1)
+        self.assertNotIn('comparison_savings_pct',payload['demand_picks'][0])
+
+    def test_oldest_competitor_and_source_bound_browser_validity(self):
+        recent=self.row(1,10)|dict(checked_at=(self.now-datetime.timedelta(hours=1)).isoformat())
+        old=self.row(2,20)|dict(merchant_id='other',merchant='Other',checked_at=(self.now-datetime.timedelta(hours=11)).isoformat())
+        c=self.make([recent,old]);payload=build(c,self.now)
+        self.assertEqual(payload['demand_picks'][0]['demand_valid_until'],(self.now+datetime.timedelta(hours=1)).isoformat())
+        c['sources'][1]['checked_at']=(self.now-datetime.timedelta(hours=11,minutes=30)).isoformat()
+        self.assertEqual(build(c,self.now)['demand_picks'][0]['demand_valid_until'],(self.now+datetime.timedelta(minutes=30)).isoformat())
+
+    def test_evidence_expiry_and_future_observation_fail_closed(self):
+        from automation.build_home_data import demand_selection
+        self.assertEqual(demand_selection([self.row()],datetime.datetime(2026,12,28,tzinfo=UTC)),[])
+        self.assertEqual(demand_selection([self.row()],datetime.datetime(2026,11,27,tzinfo=UTC)),[])
+
+    def test_prerender_is_idempotent_precedes_social_and_does_not_invent_discount(self):
+        template='<main id="main">'+''.join('<div id="'+n+'"></div>' for n in ('home-stats','home-spotlight','home-deals-status','home-deals','home-brands','home-shops'))+'<section class="social-follow-section"></section></main>'
+        payload=build(self.make([self.row()|dict(image_local='/img/p/'+'a'*24+'-400.webp')]),self.now)
+        result=render_home(template,payload,self.now)
+        self.assertEqual(result,render_home(result,payload,self.now))
+        self.assertEqual(result.count('id="prodotti-cercati"'),1)
+        self.assertLess(result.index('id="prodotti-cercati"'),result.index('class="social-follow-section"'))
+        self.assertIn('Vedi prezzo e negozio',result)
+        self.assertIn('href="/go/merchant%3A1?from=home"',result)
+        self.assertIn('rel="sponsored nofollow noopener noreferrer"',result)
+        self.assertIn('Vedi da Pet Store',result)
+        self.assertIn('src="/img/p/'+('a'*24)+'-400.webp"',result)
+        self.assertIn('nessuno sconto verificato',result)
+        self.assertNotIn('<del>',result)
+        expired=render_home(result,payload,datetime.datetime(2026,12,28,tzinfo=UTC))
+        self.assertNotIn('id="prodotti-cercati"',expired)
+
+
 if __name__=='__main__':
     unittest.main()

@@ -3,6 +3,31 @@ import fs from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 
 export async function checkGuides(page, origin) {
+  await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+  const homePayload=await page.evaluate(async()=>fetch('/data/home.json').then(r=>r.json()));
+  const demandClock=await page.evaluate(()=>Date.now());
+  const expectedDemand=demandClock>=Date.parse(homePayload.demand_evidence?.checked_at)&&demandClock<Date.parse(homePayload.demand_evidence?.expires_at)?(homePayload.demand_picks||[]).filter(o=>Number.isFinite(Date.parse(o.checked_at))&&demandClock-Date.parse(o.checked_at)<=12*3600000&&demandClock-Date.parse(o.checked_at)>=-300000&&demandClock<Date.parse(o.demand_valid_until)):[];
+  if(expectedDemand.length){
+    await page.waitForSelector('#home-demand .home-deal');
+    const choices=await page.$$eval('#home-demand .product-title-link',rows=>rows.map(a=>new URL(a.href).pathname));
+    assert.deepEqual(choices,expectedDemand.map(o=>'/prodotto/'+o.product_slug));
+    assert.equal(await page.$$eval('#home-demand [data-demand-choice]',rows=>rows.length),expectedDemand.length*2);
+    const ctas=await page.$$eval('#home-demand .btn.secondary',rows=>rows.map(a=>a.textContent));
+    assert.deepEqual(ctas,expectedDemand.map(o=>o.canonical_shop_count>=2?'Confronta '+o.canonical_shop_count+' negozi →':'Vedi prezzo e negozio →'));
+    const shopButtons=await page.$$eval('#home-demand [data-demand-merchant]',rows=>rows.map(a=>({path:new URL(a.href).pathname,from:new URL(a.href).searchParams.get('from'),target:a.target,rel:a.rel})));
+    assert.equal(shopButtons.length,expectedDemand.length);
+    for(let i=0;i<shopButtons.length;i++){const a=shopButtons[i];assert.equal(decodeURIComponent(a.path.slice(4)),expectedDemand[i].id);assert.equal(a.from,'home');assert.equal(a.target,'_blank');for(const rel of ['sponsored','nofollow','noopener','noreferrer'])assert(a.rel.split(' ').includes(rel))}
+    assert(await page.evaluate(()=>Boolean(document.querySelector('#prodotti-cercati').compareDocumentPosition(document.querySelector('.social-follow-section'))&Node.DOCUMENT_POSITION_FOLLOWING)));
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1),'Demand selection causes overflow');
+    for(const clock of [Date.parse(homePayload.demand_evidence.expires_at)+1,Math.min(...expectedDemand.map(o=>Date.parse(o.demand_valid_until)))+1]){
+      await page.evaluate(clock=>{const previous=Date.now;try{Date.now=()=>clock;document.dispatchEvent(new Event('visibilitychange'))}finally{Date.now=previous}},clock);
+      assert.equal(await page.$('#prodotti-cercati'),null,'Expired or stale selection must disappear in an already open tab');
+      await page.reload({waitUntil:'domcontentloaded'});await page.waitForSelector('#home-demand .product-title-link');
+    }
+    await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),page.click('#home-demand .product-title-link')]);
+    assert.equal(new URL(page.url()).pathname,choices[0]);
+    assert(await page.$('[data-canonical-product]'));
+  }
   const canonicalRoutes=new Set(JSON.parse(await fs.readFile(new URL('../site/data/canonical-route-list.json',import.meta.url),'utf8')));
   for (const slug of ['costo-crocchette-cane', 'confrontare-prezzi-lettiere', 'prezzo-confezione-o-prezzo-kg', 'spedizione-gratuita-conviene', 'leggere-storico-prezzi', 'stesso-prodotto-formato-gtin']) {
     await page.goto(origin+'/'+slug+'.html', {waitUntil:'domcontentloaded'});
