@@ -48,6 +48,11 @@ export async function checkGuides(page, origin) {
   assert.equal(await page.$$eval('main h1',rows=>rows.length),1);
   const lineLinks=await page.$$eval('.catalog-card .product-title-link',rows=>rows.map(a=>a.href));assert(lineLinks.length>=12);
   for(const href of lineLinks){const u=new URL(href);assert.equal(u.origin,origin);assert(u.pathname.startsWith('/prodotto/'));assert(/^[a-z0-9-]+$/.test(u.pathname.slice(10)));}
+  const speciesLinks=await page.$$eval('nav[aria-label="Scegli la specie"] a',rows=>rows.map(a=>a.getAttribute('href')));
+  assert(speciesLinks.length>0);for(const href of speciesLinks)assert(['#gatti','#cani','#da-verificare'].includes(href));
+  assert(await page.$$eval('.catalog-card',rows=>rows.every(row=>row.closest('section[aria-labelledby]')&&row.querySelector('h3 .product-title-link'))),'Every offer remains inside a labelled species section');
+  assert(await page.evaluate(()=>{const first=document.querySelector('.catalog-card'),copy=[...document.querySelectorAll('h2')].find(h=>h.textContent==='Una linea, prodotti diversi');return first&&copy&&Boolean(first.compareDocumentPosition(copy)&Node.DOCUMENT_POSITION_FOLLOWING)}),'Products must precede long editorial content');
+  await page.click('nav[aria-label="Scegli la specie"] a');assert.equal(new URL(page.url()).hash,speciesLinks[0]);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1),'Line page overflow');
   const quality=await page.evaluate(async()=>fetch('/data/site-quality.json').then(r=>r.json()));
   assert.equal(quality.method_version,2);
