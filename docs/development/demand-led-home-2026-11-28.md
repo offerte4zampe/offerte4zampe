@@ -21,11 +21,11 @@ Le prove di domanda scadono28/12/2026,00:00UTC. I prezzi richiedono il gate12ore
 Nuovo evento aggregato demand_select per clic sui link marcati della vetrina. Usa il consenso statistico e rispetta DNT/GPC; nessun evento senza consenso e nessuna richiesta analytics artificiale in produzione. Non identifica SKU, non rappresenta clic merchant né commissione. Gli outbound esistenti restano separati. Prima rilevazione dopo il deploy: contare demand_select e merchant_click dove disponibili, mantenendo ignoto il fatturato non confermato. Il traffico attuale ridotto non consente promesse di conversioni.
 
 ## Test e regressioni
--17test homepage/merchandising, inclusi6nuovi: quantità/GTIN/identità, duplicati negozio, dati fonte vecchi/falliti, expiry/futuro, SSR idempotente e prezzo senza sconto, competitor non verificato escluso dal risparmio.
+-18test homepage/merchandising, inclusi7nuovi: quantità/GTIN/identità, duplicati negozio, dati fonte vecchi/falliti, expiry/futuro, SSR idempotente e prezzo senza sconto, competitor non verificato escluso dal risparmio.
 -7test metrics e controlli GA4/consenso: evento solo su prodotto interno marcato e dopo consenso.
 -Replay snapshot reale:6SKU; conteggi negozi2/2/2/3/3/1. Offerte home precedenti e daily_pick invariati. Catalogo, URL affiliati e matching non modificati.
 -Browser CI esteso: orologio browser, link e CTA, navigazione scheda, overflow mobile, vetrina che sparisce a scadenza o dopo12ore nella scheda già aperta.
--Revisione indipendente: nessun blocco produttivo rilevato; risolte osservazioni su orologio del test e stale/expiry a scheda aperta. Esiti finali CI e HTTP/browser pubblici da allegare dopo rilascio.
+-Revisione indipendente: nessun blocco produttivo rilevato; risolte osservazioni su orologio del test e stale/expiry a scheda aperta. Risolto anche il limite della prova concorrente che scade prima: demand_valid_until è il minimo fra tutti i timestamp offerta e fonte contati +12ore. Test asimmetrico dedicato. Esiti finali CI e HTTP/browser pubblici da allegare dopo rilascio.
 
 ## Rischi e rollback
 La domanda è un indicatore esterno limitato al comparatore e può cambiare: scadenza esplicita, riverifica necessaria. Maggior peso di Monge dipende dai segnali raccolti, non dalla commissione. Il costo totale dipende dalla spedizione e non è dichiarato universalmente minimo. Revert di questa PR e normale rigenerazione del catalogo per rimuovere vetrina/evento; nessun dato commerciale migrato e nessuna modifica a segreti, contratti, Brevo o PRICE_TRACKING_ENABLED.

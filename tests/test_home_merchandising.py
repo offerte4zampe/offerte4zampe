@@ -207,6 +207,14 @@ class DemandSelectionTests(unittest.TestCase):
         self.assertEqual(payload['demand_picks'][0]['canonical_shop_count'],1)
         self.assertNotIn('comparison_savings_pct',payload['demand_picks'][0])
 
+    def test_oldest_competitor_and_source_bound_browser_validity(self):
+        recent=self.row(1,10)|dict(checked_at=(self.now-datetime.timedelta(hours=1)).isoformat())
+        old=self.row(2,20)|dict(merchant_id='other',merchant='Other',checked_at=(self.now-datetime.timedelta(hours=11)).isoformat())
+        c=self.make([recent,old]);payload=build(c,self.now)
+        self.assertEqual(payload['demand_picks'][0]['demand_valid_until'],(self.now+datetime.timedelta(hours=1)).isoformat())
+        c['sources'][1]['checked_at']=(self.now-datetime.timedelta(hours=11,minutes=30)).isoformat()
+        self.assertEqual(build(c,self.now)['demand_picks'][0]['demand_valid_until'],(self.now+datetime.timedelta(minutes=30)).isoformat())
+
     def test_evidence_expiry_and_future_observation_fail_closed(self):
         from automation.build_home_data import demand_selection
         self.assertEqual(demand_selection([self.row()],datetime.datetime(2026,12,28,tzinfo=UTC)),[])

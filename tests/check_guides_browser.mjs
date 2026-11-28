@@ -6,7 +6,7 @@ export async function checkGuides(page, origin) {
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
   const homePayload=await page.evaluate(async()=>fetch('/data/home.json').then(r=>r.json()));
   const demandClock=await page.evaluate(()=>Date.now());
-  const expectedDemand=demandClock>=Date.parse(homePayload.demand_evidence?.checked_at)&&demandClock<Date.parse(homePayload.demand_evidence?.expires_at)?(homePayload.demand_picks||[]).filter(o=>Number.isFinite(Date.parse(o.checked_at))&&demandClock-Date.parse(o.checked_at)<=12*3600000&&demandClock-Date.parse(o.checked_at)>=-300000):[];
+  const expectedDemand=demandClock>=Date.parse(homePayload.demand_evidence?.checked_at)&&demandClock<Date.parse(homePayload.demand_evidence?.expires_at)?(homePayload.demand_picks||[]).filter(o=>Number.isFinite(Date.parse(o.checked_at))&&demandClock-Date.parse(o.checked_at)<=12*3600000&&demandClock-Date.parse(o.checked_at)>=-300000&&demandClock<Date.parse(o.demand_valid_until)):[];
   if(expectedDemand.length){
     await page.waitForSelector('#home-demand .home-deal');
     const choices=await page.$$eval('#home-demand .product-title-link',rows=>rows.map(a=>new URL(a.href).pathname));
@@ -16,7 +16,7 @@ export async function checkGuides(page, origin) {
     assert.deepEqual(ctas,expectedDemand.map(o=>o.canonical_shop_count>=2?'Confronta '+o.canonical_shop_count+' negozi →':'Vedi prezzo e negozio →'));
     assert(await page.evaluate(()=>Boolean(document.querySelector('#prodotti-cercati').compareDocumentPosition(document.querySelector('.social-follow-section'))&Node.DOCUMENT_POSITION_FOLLOWING)));
     assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1),'Demand selection causes overflow');
-    for(const clock of [Date.parse(homePayload.demand_evidence.expires_at)+1,Math.max(...expectedDemand.map(o=>Date.parse(o.checked_at)))+12*3600000+1]){
+    for(const clock of [Date.parse(homePayload.demand_evidence.expires_at)+1,Math.min(...expectedDemand.map(o=>Date.parse(o.demand_valid_until)))+1]){
       await page.evaluate(clock=>{const previous=Date.now;try{Date.now=()=>clock;document.dispatchEvent(new Event('visibilitychange'))}finally{Date.now=previous}},clock);
       assert.equal(await page.$('#prodotti-cercati'),null,'Expired or stale selection must disappear in an already open tab');
       await page.reload({waitUntil:'domcontentloaded'});await page.waitForSelector('#home-demand .product-title-link');

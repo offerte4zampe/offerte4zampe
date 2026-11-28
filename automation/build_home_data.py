@@ -43,7 +43,8 @@ DEMAND_PRODUCTS = [
 ]
 
 
-def demand_selection(candidates, now):
+def demand_selection(candidates, now, sources=None):
+    sources = sources or {}
     expires = datetime.datetime.fromisoformat(DEMAND_EXPIRES)
     checked = datetime.datetime.fromisoformat(DEMAND_CHECKED).replace(tzinfo=datetime.timezone.utc)
     if not checked <= now < expires:
@@ -62,7 +63,7 @@ def demand_selection(candidates, now):
                 or quantity.get('value') != kg or o.get('weight_kg') != kg
                 or o.get('product_identity_verified') is not True
                 or not isinstance(slug, str) or not re.fullmatch(r'[a-z0-9-]{1,200}', slug)
-                or slug in used or o.get('merchant_id') == 'amazon'):
+                or slug in used or o.get('merchant_id') == 'amazon' or o.get('merchant_id') not in sources):
                 continue
             groups[slug].append(o)
         if not groups:
@@ -79,6 +80,9 @@ def demand_selection(candidates, now):
         slug, row, count, ordered = min(alternatives, key=lambda entry: (-entry[2], entry[1]['price'], entry[0]))
         # Never retain a comparison against a row rejected by this stricter gate.
         picked = {k:v for k,v in row.items() if not k.startswith('comparison_')}
+        stamps = [datetime.datetime.fromisoformat(o['checked_at'].replace('Z','+00:00')) for o in ordered]
+        stamps += [datetime.datetime.fromisoformat(sources[o['merchant_id']]['checked_at'].replace('Z','+00:00')) for o in ordered if sources[o['merchant_id']].get('checked_at')]
+        picked['demand_valid_until'] = (min(stamps)+datetime.timedelta(hours=12)).isoformat()
         if count >= 2:
             next_shop = ordered[1]
             saving = (next_shop['price']-row['price'])/next_shop['price']*100
@@ -198,13 +202,13 @@ def build(catalog, now=None, history=None):
     spotlight_pool = [o for o in selected if 'verified_discount_pct' in o or 'comparison_savings_pct' in o][:3]
     daily_pick_id = spotlight_pool[today.toordinal() % len(spotlight_pool)]['id'] if spotlight_pool else None
     counts = collections.Counter(o['brand'] for o in rows if o.get('brand'))
-    fields = ['id', 'title', 'merchant', 'merchant_id', 'brand', 'variant', 'price', 'weight_kg', 'image', 'image_local', 'url', 'affiliate_url', 'available', 'checked_at', 'canonical_title', 'canonical_format', 'canonical_shop_count', 'product_slug', 'product_url', 'unit_price', 'unit_price_unit', 'verified_before_price', 'verified_discount_pct', 'comparison_other_price', 'comparison_savings_pct', 'comparison_savings_eur', 'comparison_other_merchant', 'merchant_promotion', 'quantity_verified', 'weight_conflict']
+    fields = ['id', 'title', 'merchant', 'merchant_id', 'brand', 'variant', 'price', 'weight_kg', 'image', 'image_local', 'url', 'affiliate_url', 'available', 'checked_at', 'canonical_title', 'canonical_format', 'canonical_shop_count', 'product_slug', 'product_url', 'unit_price', 'unit_price_unit', 'verified_before_price', 'verified_discount_pct', 'comparison_other_price', 'comparison_savings_pct', 'comparison_savings_eur', 'comparison_other_merchant', 'merchant_promotion', 'quantity_verified', 'weight_conflict', 'demand_valid_until']
     return {k: catalog[k] for k in ['generated_at', 'refresh_hours', 'sources']} | {
         'stats': {'offers': len(catalog['offers']), 'brands': len({o.get('brand') for o in catalog['offers'] if o.get('brand')})},
         'top_brands': [brand for brand, count in counts.most_common(10)],
         'daily_pick_id': daily_pick_id,
         'demand_evidence': {'checked_at': DEMAND_CHECKED, 'expires_at': DEMAND_EXPIRES, 'sources': DEMAND_SOURCES},
-        'demand_picks': [{k: o[k] for k in fields if k in o} for o in demand_selection(candidates, now)],
+        'demand_picks': [{k: o[k] for k in fields if k in o} for o in demand_selection(candidates, now, sources)],
         'offers': [{k: o[k] for k in fields if k in o} for o in selected],
     }
 
@@ -363,6 +367,7 @@ def render_home(html, payload, now=None):
     def card(o, spotlight=False, demand=False):
         tag = 'h3'
         demand_attr = ' data-demand-choice="product"' if demand else ''
+        demand_validity = ' data-demand-valid-until="'+h(o['demand_valid_until'],quote=True)+'"' if demand else ''
         image = o.get('image', '')
         img = f'<img src="{h(image,quote=True)}" alt="" width="160" height="145" loading="lazy">' if image.startswith('https://') else ''
         unit = f'<p class="micro">{money(o["price"]/o["weight_kg"])}/kg</p>' if o.get('weight_kg') else ''
@@ -386,7 +391,7 @@ def render_home(html, payload, now=None):
                         +h(o['comparison_other_merchant'])+' · non è uno sconto del negozio</p></div>')
         else:
             evidence = '<p class="micro price-no-discount">Prezzo aggiornato · nessuno sconto verificato</p>'
-        return f'''<article class="{'spotlight-product' if spotlight else 'home-deal'}{' has-price-proof' if ('verified_discount_pct' in o or 'comparison_savings_pct' in o) else ''}" data-home-offer="{h(o['checked_at'],quote=True)}">{img}<p class="micro">{h(o['merchant'])} · {h(o['brand'])}</p><{tag}><a class="product-title-link"{demand_attr} href="{h(product_url(o),quote=True)}">{h(title)}</a></{tag}><p class="micro">{h(o.get('variant') or '')}</p><p class="catalog-price"><span class="price-now-label">Qui</span><strong>{money(o['price'])}</strong></p>{evidence}{render_promotion(o)}{unit}<p class="micro">Rilevato: <time datetime="{h(o['checked_at'],quote=True)}">{h(o['checked_at'][:16].replace('T',' '))} UTC</time></p><a class="btn secondary"{demand_attr} href="{h(product_url(o),quote=True)}">{cta}</a>{error_link(o)}</article>'''
+        return f'''<article class="{'spotlight-product' if spotlight else 'home-deal'}{' has-price-proof' if ('verified_discount_pct' in o or 'comparison_savings_pct' in o) else ''}" data-home-offer="{h(o['checked_at'],quote=True)}"{demand_validity}>{img}<p class="micro">{h(o['merchant'])} · {h(o['brand'])}</p><{tag}><a class="product-title-link"{demand_attr} href="{h(product_url(o),quote=True)}">{h(title)}</a></{tag}><p class="micro">{h(o.get('variant') or '')}</p><p class="catalog-price"><span class="price-now-label">Qui</span><strong>{money(o['price'])}</strong></p>{evidence}{render_promotion(o)}{unit}<p class="micro">Rilevato: <time datetime="{h(o['checked_at'],quote=True)}">{h(o['checked_at'][:16].replace('T',' '))} UTC</time></p><a class="btn secondary"{demand_attr} href="{h(product_url(o),quote=True)}">{cta}</a>{error_link(o)}</article>'''
     # Replace our complete block idempotently before the social/advertising
     # distractions. Older templates and tests can omit this optional section.
     html = re.sub(r'<!-- demand-selection:start -->.*?<!-- demand-selection:end -->', '', html, flags=re.S)
@@ -399,6 +404,16 @@ def render_home(html, payload, now=None):
             demand = []
     except (KeyError, TypeError, ValueError):
         demand = []
+    live_demand = []
+    for row in demand:
+        try:
+            valid_until = datetime.datetime.fromisoformat(row['demand_valid_until'])
+            observed = datetime.datetime.fromisoformat(row['checked_at'].replace('Z','+00:00'))
+            if now < valid_until and -300 <= (now-observed).total_seconds() <= 12*3600:
+                live_demand.append(row)
+        except (KeyError, ValueError, TypeError):
+            pass
+    demand = live_demand
     if demand:
         evidence = payload['demand_evidence']
         links = ' · '.join(f'<a href="{h(source,quote=True)}" target="_blank" rel="noopener noreferrer">Trovaprezzi{n+1}</a>' for n, source in enumerate(evidence['sources']))

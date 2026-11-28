@@ -3,7 +3,7 @@ const el=(tag,value,cls)=>{const e=document.createElement(tag);e.textContent=val
 const url=(s,image=false)=>{if(image&&/^\/img\/p\/[a-f0-9]{24}-400\.webp$/.test(s))return s;try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}};
 function link(label,params,cls){const a=el('a',label,cls);a.href='/confronta-cibo?'+new URLSearchParams(params);return a}
 function productTitle(o,tag,demand=false){const h=el(tag,''),a=el('a',o.canonical_title||o.title,'product-title-link'),dest=O4ZTrade.productUrl(o);if(!dest)return el(tag,o.title);a.href=dest;if(demand)a.dataset.demandChoice='product';h.append(a);return h}
-function card(o,spotlight=false,demand=false){const a=document.createElement('article');a.className=spotlight?'spotlight-product':'home-deal';a.dataset.homeOffer=o.checked_at;const im=url(o.image_local||o.image,true);if(im){const img=document.createElement('img');img.src=im;img.alt='';img.decoding='async';if(spotlight)img.fetchPriority='high';img.loading=spotlight?'eager':'lazy';img.width=160;img.height=145;a.append(img)}
+function card(o,spotlight=false,demand=false){const a=document.createElement('article');a.className=spotlight?'spotlight-product':'home-deal';a.dataset.homeOffer=o.checked_at;if(demand)a.dataset.demandValidUntil=o.demand_valid_until;const im=url(o.image_local||o.image,true);if(im){const img=document.createElement('img');img.src=im;img.alt='';img.decoding='async';if(spotlight)img.fetchPriority='high';img.loading=spotlight?'eager':'lazy';img.width=160;img.height=145;a.append(img)}
 a.append(el('p',o.merchant+' · '+o.brand,'micro'),productTitle(o,'h3',demand),el('p',o.variant,'micro'));
 const historyDrop=Number.isFinite(o.verified_discount_pct)&&o.verified_discount_pct>=5&&Number.isFinite(o.verified_before_price)&&o.verified_before_price>o.price;
 const comparison=!historyDrop&&Number.isFinite(o.comparison_savings_pct)&&o.comparison_savings_pct>=5&&Number.isFinite(o.comparison_other_price)&&o.comparison_other_price>o.price&&typeof o.comparison_other_merchant==='string';
@@ -28,10 +28,10 @@ $('home-query').addEventListener('input',()=>{delete $('home-query').dataset.sel
 $('home-query').form.addEventListener('submit',e=>{const id=$('home-query').dataset.selectedProduct;if(id){e.preventDefault();location.assign($('home-query').dataset.selectedUrl||O4ZTrade.productUrl({id}))}});
 $('home-query').addEventListener('focus',()=>{O4ZSuggest.catalog().catch(()=>{})},{once:true});
 const fresh=s=>Number.isFinite(Date.parse(s))&&Date.now()-Date.parse(s)<=12*3600000&&Date.now()-Date.parse(s)>=-300000;
-function pruneDemand(){const section=$('prodotti-cercati');if(!section)return;const expiry=Date.parse(section.dataset.demandExpires);if(!Number.isFinite(expiry)||Date.now()>=expiry||[...section.querySelectorAll('[data-home-offer]')].some(row=>!fresh(row.dataset.homeOffer)))section.remove()}
+function pruneDemand(){const section=$('prodotti-cercati');if(!section)return;const expiry=Date.parse(section.dataset.demandExpires);if(!Number.isFinite(expiry)||Date.now()>=expiry||[...section.querySelectorAll('[data-home-offer]')].some(row=>!fresh(row.dataset.homeOffer)||!Number.isFinite(Date.parse(row.dataset.demandValidUntil))||Date.now()>=Date.parse(row.dataset.demandValidUntil)))section.remove()}
 pruneDemand();document.addEventListener('visibilitychange',pruneDemand);setInterval(pruneDemand,60000);
 function renderDemand(d){
- const evidence=d.demand_evidence,rows=(d.demand_picks||[]).filter(o=>Number.isFinite(o.price)&&o.price>0&&o.available&&fresh(o.checked_at)&&url(o.url)&&/^\/prodotto\/[a-z0-9-]+$/.test(O4ZTrade.productUrl(o)));
+ const evidence=d.demand_evidence,rows=(d.demand_picks||[]).filter(o=>Number.isFinite(o.price)&&o.price>0&&o.available&&fresh(o.checked_at)&&Number.isFinite(Date.parse(o.demand_valid_until))&&Date.now()<Date.parse(o.demand_valid_until)&&url(o.url)&&/^\/prodotto\/[a-z0-9-]+$/.test(O4ZTrade.productUrl(o)));
  let section=$('prodotti-cercati');
  if(!evidence||!Number.isFinite(Date.parse(evidence.expires_at))||Date.now()>=Date.parse(evidence.expires_at)||Date.now()<Date.parse(evidence.checked_at)||!rows.length){section?.remove();return}
  if(!section){section=el('section','','section alt');section.id='prodotti-cercati';section.setAttribute('aria-labelledby','demand-heading');document.querySelector('.social-follow-section')?.before(section)}
