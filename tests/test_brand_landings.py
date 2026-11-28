@@ -20,3 +20,28 @@ class BrandLandingTests(unittest.TestCase):
         self.assertNotIn('<summary>Tutte le marche',out)
         self.assertEqual(out.count('>Marca</a>'),1)
         self.assertEqual(out,apply(out,pages))
+
+    def test_explicit_search_control_is_not_rewritten_to_its_own_landing(self):
+        pages={'Farmina':'/marca-farmina'}
+        html='<a href="/confronta-cibo?brand=Farmina" data-brand-search>Confronta</a><a href="/confronta-cibo?brand=Farmina">Farmina</a>'
+        out=apply(html,pages)
+        self.assertIn('href="/confronta-cibo?brand=Farmina" data-brand-search',out)
+        self.assertIn('href="/marca-farmina">Farmina',out)
+        self.assertEqual(out,apply(out,pages))
+
+    def test_only_an_actual_intent_attribute_preserves_search(self):
+        for attrs in ['data-brand-search-label="x"','title="data-brand-search"']:
+            html=f'<a {attrs} href="/confronta-cibo?brand=Farmina">Farmina</a>'
+            self.assertIn('href="/marca-farmina"',apply(html,{'Farmina':'/marca-farmina'}))
+        external='<a data-brand-search href="https://shop.example/?brand=Farmina">Shop</a>'
+        self.assertEqual(apply(external,{'Farmina':'/marca-farmina'}),external)
+
+    def test_intent_accepts_html_case_and_greater_than_inside_quoted_attributes(self):
+        for html in ['<a DATA-BRAND-SEARCH href="/confronta-cibo?brand=Farmina">Go</a>', '<a href="/confronta-cibo?brand=Farmina" title="data-brand-search > x" data-brand-search>Go</a>', "<A title='x > y' DATA-BRAND-SEARCH HREF='/confronta-cibo?brand=Farmina'>Go</A>"]:
+            self.assertEqual(apply(html,{'Farmina':'/marca-farmina'}),html)
+        self.assertIn('href="/marca-farmina"',apply('<a title="x > y" href="/confronta-cibo?brand=Farmina">Farmina</a>',{'Farmina':'/marca-farmina'}))
+
+    def test_non_anchor_custom_elements_are_not_rewritten(self):
+        for tag in ['a-card','abbr','area']:
+            html=f'<{tag} href="/confronta-cibo?brand=Farmina">Text</{tag}>'
+            self.assertEqual(apply(html,{'Farmina':'/marca-farmina'}),html)
