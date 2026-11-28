@@ -27,11 +27,11 @@ def apply(html,pages):
         tag=match[0]
         # Editorial brand shortcuts lead to landings; explicit search controls
         # retain their filter instead of becoming a self-link on that landing.
-        if 'data-brand-search' in tag:
+        if 'data-brand-search' in tag.casefold():
             intent=_AnchorIntent();intent.feed(tag)
             if intent.comparator:return tag
-        return re.sub(r'href=([\"\'])(.*?)\1',link,tag)
-    html=re.sub(r'<a\b[^>]*>',anchor,html)
+        return re.sub(r'href=([\"\'])(.*?)\1',link,tag,flags=re.I)
+    html=re.sub(r"""<a(?=[\s>])(?:[^>"']|"[^"]*"|'[^']*')*>""",anchor,html,flags=re.I)
     if 'id="home-brands"' in html:
         html=re.sub(r' data-brand-pages="[^"]*"','',html)
         # Keep only the visible shortcuts in the page, not the full brand inventory.

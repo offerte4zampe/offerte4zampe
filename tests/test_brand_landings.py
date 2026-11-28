@@ -35,3 +35,13 @@ class BrandLandingTests(unittest.TestCase):
             self.assertIn('href="/marca-farmina"',apply(html,{'Farmina':'/marca-farmina'}))
         external='<a data-brand-search href="https://shop.example/?brand=Farmina">Shop</a>'
         self.assertEqual(apply(external,{'Farmina':'/marca-farmina'}),external)
+
+    def test_intent_accepts_html_case_and_greater_than_inside_quoted_attributes(self):
+        for html in ['<a DATA-BRAND-SEARCH href="/confronta-cibo?brand=Farmina">Go</a>', '<a href="/confronta-cibo?brand=Farmina" title="data-brand-search > x" data-brand-search>Go</a>', "<A title='x > y' DATA-BRAND-SEARCH HREF='/confronta-cibo?brand=Farmina'>Go</A>"]:
+            self.assertEqual(apply(html,{'Farmina':'/marca-farmina'}),html)
+        self.assertIn('href="/marca-farmina"',apply('<a title="x > y" href="/confronta-cibo?brand=Farmina">Farmina</a>',{'Farmina':'/marca-farmina'}))
+
+    def test_non_anchor_custom_elements_are_not_rewritten(self):
+        for tag in ['a-card','abbr','area']:
+            html=f'<{tag} href="/confronta-cibo?brand=Farmina">Text</{tag}>'
+            self.assertEqual(apply(html,{'Farmina':'/marca-farmina'}),html)
