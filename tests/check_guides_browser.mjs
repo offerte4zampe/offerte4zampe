@@ -44,6 +44,13 @@ export async function checkGuides(page, origin) {
   const data=await page.evaluate(async()=>fetch('/data/price-observatory.json').then(r=>r.json()));
   assert.equal(data.method_version,1);
   assert(data.months.every(row=>row.closed||row.index_previous_month_100===null));
+  await page.goto(origin+'/marca-farmina.html',{waitUntil:'domcontentloaded'});
+  const brandEntry=await page.$eval('a[data-brand-search]',a=>a.href),brandURL=new URL(brandEntry);
+  assert.equal(brandURL.pathname,'/confronta-cibo');assert.equal(brandURL.searchParams.get('brand'),'Farmina');
+  await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),page.click('a[data-brand-search]')]);
+  await page.waitForSelector('#catalog-grid .catalog-card',{timeout:30000});
+  assert.equal(await page.$eval('#catalog-brand',e=>e.value),'Farmina');
+  assert(await page.$$eval('#catalog-grid .catalog-card',rows=>rows.length>0&&rows.every(row=>row.textContent.includes('Farmina'))));
   await page.goto(origin+'/linea-monge-bwild.html',{waitUntil:'domcontentloaded'});
   assert.equal(await page.$$eval('main h1',rows=>rows.length),1);
   const lineLinks=await page.$$eval('.catalog-card .product-title-link',rows=>rows.map(a=>a.href));assert(lineLinks.length>=12);

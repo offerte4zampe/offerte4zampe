@@ -20,3 +20,18 @@ class BrandLandingTests(unittest.TestCase):
         self.assertNotIn('<summary>Tutte le marche',out)
         self.assertEqual(out.count('>Marca</a>'),1)
         self.assertEqual(out,apply(out,pages))
+
+    def test_explicit_search_control_is_not_rewritten_to_its_own_landing(self):
+        pages={'Farmina':'/marca-farmina'}
+        html='<a href="/confronta-cibo?brand=Farmina" data-brand-search>Confronta</a><a href="/confronta-cibo?brand=Farmina">Farmina</a>'
+        out=apply(html,pages)
+        self.assertIn('href="/confronta-cibo?brand=Farmina" data-brand-search',out)
+        self.assertIn('href="/marca-farmina">Farmina',out)
+        self.assertEqual(out,apply(out,pages))
+
+    def test_only_an_actual_intent_attribute_preserves_search(self):
+        for attrs in ['data-brand-search-label="x"','title="data-brand-search"']:
+            html=f'<a {attrs} href="/confronta-cibo?brand=Farmina">Farmina</a>'
+            self.assertIn('href="/marca-farmina"',apply(html,{'Farmina':'/marca-farmina'}))
+        external='<a data-brand-search href="https://shop.example/?brand=Farmina">Shop</a>'
+        self.assertEqual(apply(external,{'Farmina':'/marca-farmina'}),external)
