@@ -22,6 +22,7 @@ if(historyDrop||comparison){
 O4ZTrade.appendMerchantPromotion(a,o);
 if(o.unit_price&&o.unit_price_unit)a.append(el('p',money.format(o.unit_price)+'/'+o.unit_price_unit,'micro'));else if(o.weight_kg)a.append(el('p',money.format(o.price/o.weight_kg)+'/kg','micro'));
 a.append(el('p','Rilevato: '+O4ZTrade.formatTimestamp(o.checked_at),'micro'));
+if(demand){const buy=el('a','Vedi da '+o.merchant+' ↗','btn');buy.dataset.demandMerchant=o.merchant_id;buy.href='/go/'+encodeURIComponent(o.id)+'?from=home';buy.target='_blank';buy.rel='sponsored nofollow noopener noreferrer';a.append(buy)}
 const count=o.canonical_shop_count??1;const label=demand?(count>=2?'Confronta '+count+' negozi →':'Vedi prezzo e negozio →'):((o.canonical_shop_count??2)<2?'Vedi offerta →':'Confronta nei negozi →');const detail=el('a',label,'btn secondary');detail.href=O4ZTrade.productUrl(o);if(demand)detail.dataset.demandChoice='product';a.append(detail);const report=el('a','Prezzo o dati sbagliati? Segnala','micro');report.href=O4ZTrade.reportUrl(o);report.rel='nofollow';a.append(report);return a}
 O4ZSuggest.mount($('home-query'),O4ZSuggest.catalog,o=>{if(o.id){$('home-query').dataset.selectedProduct=o.id;$('home-query').dataset.selectedUrl=O4ZTrade.productUrl(o);location.assign(O4ZTrade.productUrl(o))}});
 $('home-query').addEventListener('input',()=>{delete $('home-query').dataset.selectedProduct;delete $('home-query').dataset.selectedUrl});

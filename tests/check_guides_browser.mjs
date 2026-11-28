@@ -12,8 +12,11 @@ export async function checkGuides(page, origin) {
     const choices=await page.$$eval('#home-demand .product-title-link',rows=>rows.map(a=>new URL(a.href).pathname));
     assert.deepEqual(choices,expectedDemand.map(o=>'/prodotto/'+o.product_slug));
     assert.equal(await page.$$eval('#home-demand [data-demand-choice]',rows=>rows.length),expectedDemand.length*2);
-    const ctas=await page.$$eval('#home-demand .btn',rows=>rows.map(a=>a.textContent));
+    const ctas=await page.$$eval('#home-demand .btn.secondary',rows=>rows.map(a=>a.textContent));
     assert.deepEqual(ctas,expectedDemand.map(o=>o.canonical_shop_count>=2?'Confronta '+o.canonical_shop_count+' negozi →':'Vedi prezzo e negozio →'));
+    const shopButtons=await page.$$eval('#home-demand [data-demand-merchant]',rows=>rows.map(a=>({path:new URL(a.href).pathname,from:new URL(a.href).searchParams.get('from'),target:a.target,rel:a.rel})));
+    assert.equal(shopButtons.length,expectedDemand.length);
+    for(let i=0;i<shopButtons.length;i++){const a=shopButtons[i];assert.equal(decodeURIComponent(a.path.slice(4)),expectedDemand[i].id);assert.equal(a.from,'home');assert.equal(a.target,'_blank');for(const rel of ['sponsored','nofollow','noopener','noreferrer'])assert(a.rel.split(' ').includes(rel))}
     assert(await page.evaluate(()=>Boolean(document.querySelector('#prodotti-cercati').compareDocumentPosition(document.querySelector('.social-follow-section'))&Node.DOCUMENT_POSITION_FOLLOWING)));
     assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1),'Demand selection causes overflow');
     for(const clock of [Date.parse(homePayload.demand_evidence.expires_at)+1,Math.min(...expectedDemand.map(o=>Date.parse(o.demand_valid_until)))+1]){

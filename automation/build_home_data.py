@@ -345,7 +345,7 @@ def render_home(html, payload, now=None):
             for item in payload.get(key, [])
         ] for key in ('offers', 'demand_picks')}}
     from html import escape as h, unescape
-    from urllib.parse import urlencode
+    from urllib.parse import urlencode, quote
     import re
     def money(value):
         return f'{value:,.2f}'.replace(',', '_').replace('.', ',').replace('_', '.')+' €'
@@ -368,6 +368,7 @@ def render_home(html, payload, now=None):
         tag = 'h3'
         demand_attr = ' data-demand-choice="product"' if demand else ''
         demand_validity = ' data-demand-valid-until="'+h(o['demand_valid_until'],quote=True)+'"' if demand else ''
+        buy = ('<a class="btn" data-demand-merchant="'+h(o['merchant_id'],quote=True)+'" href="/go/'+quote(o['id'],safe='')+'?from=home" target="_blank" rel="sponsored nofollow noopener noreferrer">Vedi da '+h(o['merchant'])+' ↗</a>') if demand else ''
         image = o.get('image', '')
         img = f'<img src="{h(image,quote=True)}" alt="" width="160" height="145" loading="lazy">' if image.startswith('https://') else ''
         unit = f'<p class="micro">{money(o["price"]/o["weight_kg"])}/kg</p>' if o.get('weight_kg') else ''
@@ -391,7 +392,7 @@ def render_home(html, payload, now=None):
                         +h(o['comparison_other_merchant'])+' · non è uno sconto del negozio</p></div>')
         else:
             evidence = '<p class="micro price-no-discount">Prezzo aggiornato · nessuno sconto verificato</p>'
-        return f'''<article class="{'spotlight-product' if spotlight else 'home-deal'}{' has-price-proof' if ('verified_discount_pct' in o or 'comparison_savings_pct' in o) else ''}" data-home-offer="{h(o['checked_at'],quote=True)}"{demand_validity}>{img}<p class="micro">{h(o['merchant'])} · {h(o['brand'])}</p><{tag}><a class="product-title-link"{demand_attr} href="{h(product_url(o),quote=True)}">{h(title)}</a></{tag}><p class="micro">{h(o.get('variant') or '')}</p><p class="catalog-price"><span class="price-now-label">Qui</span><strong>{money(o['price'])}</strong></p>{evidence}{render_promotion(o)}{unit}<p class="micro">Rilevato: <time datetime="{h(o['checked_at'],quote=True)}">{h(o['checked_at'][:16].replace('T',' '))} UTC</time></p><a class="btn secondary"{demand_attr} href="{h(product_url(o),quote=True)}">{cta}</a>{error_link(o)}</article>'''
+        return f'''<article class="{'spotlight-product' if spotlight else 'home-deal'}{' has-price-proof' if ('verified_discount_pct' in o or 'comparison_savings_pct' in o) else ''}" data-home-offer="{h(o['checked_at'],quote=True)}"{demand_validity}>{img}<p class="micro">{h(o['merchant'])} · {h(o['brand'])}</p><{tag}><a class="product-title-link"{demand_attr} href="{h(product_url(o),quote=True)}">{h(title)}</a></{tag}><p class="micro">{h(o.get('variant') or '')}</p><p class="catalog-price"><span class="price-now-label">Qui</span><strong>{money(o['price'])}</strong></p>{evidence}{render_promotion(o)}{unit}<p class="micro">Rilevato: <time datetime="{h(o['checked_at'],quote=True)}">{h(o['checked_at'][:16].replace('T',' '))} UTC</time></p>{buy}<a class="btn secondary"{demand_attr} href="{h(product_url(o),quote=True)}">{cta}</a>{error_link(o)}</article>'''
     # Replace our complete block idempotently before the social/advertising
     # distractions. Older templates and tests can omit this optional section.
     html = re.sub(r'<!-- demand-selection:start -->.*?<!-- demand-selection:end -->', '', html, flags=re.S)
