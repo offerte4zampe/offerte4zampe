@@ -56,6 +56,13 @@ def comparison_cta(brand):
     return f'<a class="btn" data-brand-search href="/confronta-cibo?{query}">Apri {h(brand)} nel comparatore</a>'
 
 
+def canonical_list_item(offer,label,position):
+    if not isinstance(offer.get('product_slug'),str):return None
+    path=product_url(offer)
+    if not path.startswith('/prodotto/'):return None
+    return {'@type':'ListItem','position':position,'name':label,'url':BASE.rstrip('/')+path}
+
+
 def build():
     offers = json.loads(gzip.decompress((ROOT/'site/data/catalog.json.gz').read_bytes()))['offers']
     template = (ROOT/'site/chi-siamo.html').read_text()
@@ -96,12 +103,15 @@ def build():
             label = product_label(o)
             warning = '<p class="notice">'+h(freshness_label(o["checked_at"]))+'</p>' if freshness_label(o["checked_at"]) else ''
             cards.append(f'<article class="catalog-card"><p class="micro">{h(o["merchant"])} · {h(o["brand"])}</p><h3><a class="product-title-link" href="{h(product_url(o),quote=True)}">{h(label)}</a></h3><p>{h(o.get("variant") or "Formato non specificato")}</p><p class="catalog-price"><strong>{money(o['price'])}</strong></p><p>{unit} · spedizione esclusa</p><p class="micro">Disponibile al rilevamento · recupero dati: <time datetime="{h(o["checked_at"],quote=True)}">{h(o["checked_at"])}</time></p>{warning}{more}<a class="btn secondary" href="{h(product_url(o),quote=True)}">Vedi scheda →</a>{disclosure}{error_link(o)}</article>')
-            items.append({'@type':'ListItem','position':i+1,'name':label,'url':BASE+comparison if comparison else product_url(o)})
+            item=canonical_list_item(o,label,len(items)+1)
+            if item:items.append(item)
         shop_count=len({o['merchant_id'] for o in rows})
         shops=str(shop_count)+(' negozio' if shop_count==1 else ' negozi')
         title=brand+': prodotti, formati e prezzi rilevati'
         body=f'<section class="pagehero"><div class="wrap"><nav aria-label="Percorso"><a href="index.html">Home</a> / <a href="marche.html">Marche</a></nav><h1>{h(title)}</h1><p>{len(rows)} offerte disponibili al rilevamento in {shops} del catalogo, {sum(bool(o.get("weight_kg")) for o in rows)} con peso netto dichiarato.</p></div></section><section class="section"><div class="wrap"><p class="notice">Questa pagina raggruppa la marca «{h(brand)}» e le sue etichette equivalenti nei cataloghi. Le linee e le ricette restano distinte nelle singole schede. Non è l’intero assortimento del produttore né una classifica di qualità. Prezzi rilevati, non in tempo reale; spedizione esclusa.</p><h2>Come leggere la selezione {h(brand)}</h2><p>Controlla nome completo, ricetta, fascia di età e formato. Prodotti della stessa marca non sono equivalenti: non confrontare automaticamente alimenti diversi usando soltanto il prezzo al kg. Per diete veterinarie e necessità nutrizionali segui le indicazioni del veterinario.</p><p>Mostriamo fino a 24 offerte, alternate per negozio e in ordine alfabetico all’interno di ogni fonte. Le commissioni non determinano la selezione. Quando codice GTIN, marca e peso netto coincidono, trovi un collegamento al confronto dello stesso formato.</p>{comparison_cta(brand)}<div class="catalog-grid">'+''.join(cards)+'</div><h2>Strumenti utili prima di acquistare</h2><p><a href="/calcolatore#manual-tool">Confronta costo/kg e costo giornaliero</a> con la razione del produttore; <a href="calcolatore.html">organizza il budget</a> oppure leggi <a href="costo-crocchette-cane.html">come calcolare il costo mensile delle crocchette</a>.</p><p><a href="chi-siamo.html">Metodo e fonti</a> · <a href="marche.html">Altre marche del catalogo</a></p></div></section>'
         data={'@context':'https://schema.org','@graph':[{'@type':'ItemList','name':title,'itemListElement':items},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i+1,'name':name,'item':BASE+url} for i,(name,url) in enumerate([('Home',''),('Marche','marche'),(brand,slug)])]}]}
+        # Do not assert an empty structured product list when identity links are absent.
+        data['@graph']=[node for node in data['@graph'] if node.get('@type')!='ItemList' or items]
         output=page(template,slug,title,brand+': '+str(len(rows))+' offerte rilevate in '+shops+'. Consulta schede, confezioni e prezzi; confronta i negozi sullo stesso prodotto. Spedizione esclusa.',body)
         if brand.casefold()=='bauzaar':
             output=output.replace('content="index,follow"','content="noindex,follow"')

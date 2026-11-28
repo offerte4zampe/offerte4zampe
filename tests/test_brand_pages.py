@@ -1,6 +1,6 @@
 import datetime
 import unittest
-from automation.build_brand_pages import select,comparison_cta
+from automation.build_brand_pages import select,comparison_cta,canonical_list_item
 from automation.apply_brand_links import apply
 
 
@@ -24,3 +24,12 @@ class BrandPagesTests(unittest.TestCase):
         self.assertEqual(parse_qs(urlsplit(parsed.attrs['href']).query),{'brand':[brand]})
         self.assertIn('&lt;Cane&gt;',html)
         self.assertEqual(apply(html,{brand:'/marca-elite-cane'}),html)
+
+    def test_structured_item_uses_absolute_primary_product_url(self):
+        item=canonical_list_item({'product_slug':'farmina-exact-2-kg','affiliate_url':'https://affiliate.example/?id=private'},'Farmina exact',1)
+        self.assertEqual(item,{'@type':'ListItem','position':1,'name':'Farmina exact','url':'https://offerte4zampe.it/prodotto/farmina-exact-2-kg'})
+        self.assertNotIn('affiliate',str(item))
+
+    def test_missing_or_external_product_slug_is_not_invented_in_structured_items(self):
+        for row in [{},{'product_slug':None},{'product_slug':123},{'product_slug':'https://evil.example/product'},{'product_slug':'product?q=tracking'}]:
+            self.assertIsNone(canonical_list_item(row,'Unknown',1))
