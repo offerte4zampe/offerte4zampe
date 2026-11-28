@@ -370,7 +370,10 @@ def render_home(html, payload, now=None):
         demand_validity = ' data-demand-valid-until="'+h(o['demand_valid_until'],quote=True)+'"' if demand else ''
         buy = ('<a class="btn" data-demand-merchant="'+h(o['merchant_id'],quote=True)+'" href="/go/'+quote(o['id'],safe='')+'?from=home" target="_blank" rel="sponsored nofollow noopener noreferrer">Vedi da '+h(o['merchant'])+' ↗</a>') if demand else ''
         image = o.get('image', '')
-        img = f'<img src="{h(image,quote=True)}" alt="" width="160" height="145" loading="lazy">' if image.startswith('https://') else ''
+        local = o.get('image_local')
+        if demand and isinstance(local, str) and re.fullmatch(r'/img/p/[a-f0-9]{24}-400\.webp', local):
+            image = local
+        img = f'<img src="{h(image,quote=True)}" alt="" width="160" height="145" loading="lazy">' if image.startswith('https://') or demand and re.fullmatch(r'/img/p/[a-f0-9]{24}-400\.webp', image) else ''
         unit = f'<p class="micro">{money(o["price"]/o["weight_kg"])}/kg</p>' if o.get('weight_kg') else ''
         title = o.get('canonical_title') or o['title']
         cta = 'Vedi offerta →' if o.get('canonical_shop_count', 2) < 2 else 'Confronta nei negozi →'

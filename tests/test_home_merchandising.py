@@ -222,7 +222,7 @@ class DemandSelectionTests(unittest.TestCase):
 
     def test_prerender_is_idempotent_precedes_social_and_does_not_invent_discount(self):
         template='<main id="main">'+''.join('<div id="'+n+'"></div>' for n in ('home-stats','home-spotlight','home-deals-status','home-deals','home-brands','home-shops'))+'<section class="social-follow-section"></section></main>'
-        payload=build(self.make([self.row()]),self.now)
+        payload=build(self.make([self.row()|dict(image_local='/img/p/'+'a'*24+'-400.webp')]),self.now)
         result=render_home(template,payload,self.now)
         self.assertEqual(result,render_home(result,payload,self.now))
         self.assertEqual(result.count('id="prodotti-cercati"'),1)
@@ -231,6 +231,7 @@ class DemandSelectionTests(unittest.TestCase):
         self.assertIn('href="/go/merchant%3A1?from=home"',result)
         self.assertIn('rel="sponsored nofollow noopener noreferrer"',result)
         self.assertIn('Vedi da Pet Store',result)
+        self.assertIn('src="/img/p/'+('a'*24)+'-400.webp"',result)
         self.assertIn('nessuno sconto verificato',result)
         self.assertNotIn('<del>',result)
         expired=render_home(result,payload,datetime.datetime(2026,12,28,tzinfo=UTC))
