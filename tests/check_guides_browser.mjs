@@ -45,6 +45,10 @@ export async function checkGuides(page, origin) {
   assert.equal(data.method_version,1);
   assert(data.months.every(row=>row.closed||row.index_previous_month_100===null));
   await page.goto(origin+'/marca-farmina.html',{waitUntil:'domcontentloaded'});
+  const brandList=await page.evaluate(()=>{const schemas=[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(s=>{const data=JSON.parse(s.textContent);return data['@graph']||[data]});return schemas.filter(s=>s['@type']==='ItemList').flatMap(s=>s.itemListElement||[]).map(i=>i.url)});
+  const visibleBrandProducts=await page.$$eval('.catalog-card .product-title-link',rows=>rows.map(a=>new URL(a.href).pathname));
+  assert.equal(brandList.length,visibleBrandProducts.length);
+  assert.deepEqual(brandList.map(u=>{assert(u.startsWith('https://offerte4zampe.it/prodotto/'));return new URL(u).pathname}),visibleBrandProducts,'Structured list must describe the same primary product links shown in the cards');
   const brandEntry=await page.$eval('a[data-brand-search]',a=>a.href),brandURL=new URL(brandEntry);
   assert.equal(brandURL.pathname,'/confronta-cibo');assert.equal(brandURL.searchParams.get('brand'),'Farmina');
   await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),page.click('a[data-brand-search]')]);
