@@ -166,7 +166,7 @@ test('Amazon editorial selection can send a text-only message without images or 
  }finally{global.fetch=original;}
 });
 
-test('explicit Telegram recovery triggers one internal tick without caller-selected content',async()=>{
+test('public Telegram diagnostics never trigger an internal tick, even with legacy recovery query',async()=>{
  let reads=0,postCalls=0;
  const env={TELEGRAM_STATUS_RECOVERY:'true',TELEGRAM_PUBLISHER:{
   idFromName:name=>name,
@@ -181,10 +181,28 @@ test('explicit Telegram recovery triggers one internal tick without caller-selec
  assert.equal(postCalls,0);
  const recovery=await worker.fetch(new Request('https://offerte4zampe.it/api/telegram/status?recover=1'),env,ctx);
  const response=await recovery.json();
- assert.equal(response.recovery_status,'idle');
- assert.equal(postCalls,1);
+ assert.equal(response.last_sent_day,'2026-11-09');
+ assert.equal(response.recovery_status,undefined);
+ assert.equal(postCalls,0);
  assert.equal(reads,2);
  assert.equal((await worker.fetch(new Request('https://offerte4zampe.it/api/telegram/status?recover=1',{method:'POST'}),env,ctx)).status,405);
+});
+test('Amazon queue diagnostics distinguish expired reviews, used products and ready entries without sending',async()=>{
+ const x=setup(),now=Date.parse('2026-11-29T10:00:00Z');
+ Object.assign(x.env,{TELEGRAM_CONTENT_MODE:'amazon_only',TELEGRAM_AMAZON_OWNER_ENABLED:'true'});
+ const old={asin:'B0002AR0HO',title:'KONG Classic XL gioco per cani',note:'Gioco in gomma per cani, verificare prima la taglia e la variante.',editorial_reviewed:true,reviewed_at:'2026-10-21T00:00:00Z'};
+ let offers=[old];
+ x.env.ASSETS.fetch=async()=>Response.json({offers});
+ let report=await x.object.amazonQueueStatus(now);
+ assert.deepEqual(report,{status:'editorial_reviews_expired',total:1,fresh_reviewed:0,remaining:0,expired_reviews:1});
+ const fresh={...old,asin:'B0002AR15U',reviewed_at:'2026-11-28T10:00:00Z'};
+ offers=[old,fresh];
+ report=await x.object.amazonQueueStatus(now);
+ assert.equal(report.status,'ready');assert.equal(report.remaining,1);
+ x.map.set('post:amazon:'+fresh.asin,{status:'sent',message_id:41});
+ report=await x.object.amazonQueueStatus(now);
+ assert.equal(report.status,'already_sent');assert.equal(report.remaining,0);
+ assert.equal(x.map.get('last_day'),undefined);
 });
 test('Amazon promo copy is inviting but clearly disclosed at the linked CTA',async()=>{
  const {amazonText}=await import('../worker/telegram-amazon.mjs');
