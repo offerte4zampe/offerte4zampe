@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-29T10:03:38.960519+00:00",
+  "checked_at": "2026-11-29T18:08:24.390634+00:00",
   "/api/telegram/status": {
     "http": 200,
     "status": {
@@ -19,7 +19,13 @@
         "sent_at": "2026-11-11T08:15:11.069Z"
       },
       "halted": false,
-      "amazon_queue": null
+      "amazon_queue": {
+        "status": "editorial_reviews_expired",
+        "total": 3,
+        "fresh_reviewed": 0,
+        "remaining": 0,
+        "expired_reviews": 3
+      }
     }
   },
   "/data/telegram-amazon.json": {
