@@ -6,19 +6,19 @@ import {approvedAmazonPrice, amazonPick, amazonText} from '../worker/telegram-am
 const now = Date.parse('2026-11-09T12:00:00Z');
 const official = {source:'creators_api',currency:'EUR',amount_cents:1345,shipping_cents:0,observed_at:'2026-11-09T11:45:00Z'};
 const env = {AMAZON_OFFICIAL_PRICE_FEED_ENABLED:'true'};
-const entry = {asin:'B0002AR15U',title:'KONG Classic S',note:'Il classico gioco da mordere per cani di taglia adatta.',reviewed_at:'2026-11-07T12:00:00Z',editorial_reviewed:true,price:official};
+const entry = {asin:'B0002AR15U',title:'KONG Classic S',note:'Il classico gioco da mordere per cani di taglia adatta.',reviewed_at:'2026-11-07T12:00:00Z',editorial_reviewed:true,image:'/assets/telegram-amazon/kong-classic-s.jpg',rights_confirmed:true,price:official};
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 
 test('official verified fresh price gets EUR, shipping and timestamp',()=>{
  const p=amazonPick(entry,now,env);
  assert.equal(p.price.amount_cents,1345);
  const msg=amazonText(p,'https://www.amazon.it/dp/B0002AR15U?tag=example-21',esc);
- assert.equal(msg.method,'sendMessage');
- assert.match(msg.body.text,/Prezzo Amazon: 13,45/);
- assert.match(msg.body.text,/Spedizione: 0,00/);
- assert.match(msg.body.text,/Rilevato:/);
- assert.match(msg.body.text,/Prezzo e disponibilità possono cambiare/);
- assert.match(msg.body.text,/#pubblicità/);
+ assert.equal(msg.method,'sendPhoto');
+ assert.match(msg.body.caption,/Prezzo Amazon: 13,45/);
+ assert.match(msg.body.caption,/Spedizione: 0,00/);
+ assert.match(msg.body.caption,/Rilevato:/);
+ assert.match(msg.body.caption,/Prezzo e disponibilità possono cambiare/);
+ assert.match(msg.body.caption,/#pubblicità/);
 });
 
 test('default disabled, stale, wrong source, missing amount and future price never display',()=>{
@@ -32,7 +32,7 @@ test('default disabled, stale, wrong source, missing amount and future price nev
   const p=amazonPick({...entry,price:{...official,...change}},now,env);
   assert.equal(p.price,null,JSON.stringify(change));
   const msg=amazonText(p,'https://www.amazon.it/dp/B0002AR15U?tag=example-21',esc);
-  assert.doesNotMatch(msg.body.text,/Prezzo Amazon:/);
+  assert.doesNotMatch(msg.body.caption,/Prezzo Amazon:/);
  }
 });
 
@@ -41,14 +41,13 @@ test('foreign partner prices on the editorial entry are ignored',()=>{
  assert.equal(p.price,null);
 });
 
-test('native Amazon product preview uses direct affiliate URL and does not fabricate a price',()=>{
+test('verified product photo accompanies a direct Amazon affiliate URL without a fabricated price',()=>{
  const p=amazonPick({...entry,price:null},now,{});
  const url='https://www.amazon.it/dp/B0002AR15U?tag=offerte4zam0c-21';
  const message=amazonText(p,url,esc);
- assert.equal(message.method,'sendMessage');
- assert.deepEqual(message.body.link_preview_options,{
-  is_disabled:false,url,prefer_large_media:true,show_above_text:false
- });
- assert.doesNotMatch(message.body.text,/Prezzo Amazon:/);
- assert.match(message.body.text,/#pubblicità/);
+ assert.equal(message.method,'sendPhoto');
+ assert.equal(message.body.photo,'https://offerte4zampe.it/assets/telegram-amazon/kong-classic-s.jpg');
+ assert.match(message.body.caption,/amazon.it\/dp\/B0002AR15U/);
+ assert.doesNotMatch(message.body.caption,/Prezzo Amazon:/);
+ assert.match(message.body.caption,/#pubblicità/);
 });

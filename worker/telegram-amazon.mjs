@@ -36,7 +36,7 @@ export function amazonPick(entry, now = Date.now(), env = {}) {
   if (typeof entry.title !== 'string' || entry.title.trim().length < 8 || entry.title.length > 140) return null;
   if (typeof entry.note !== 'string' || entry.note.trim().length < 20 || entry.note.length > 280) return null;
   if (entry.editorial_reviewed !== true) return null;
-  if (entry.image && entry.rights_confirmed !== true) return null;
+  if (!entry.image || entry.rights_confirmed !== true) return null;
   const review = Date.parse(entry.reviewed_at);
   if (!Number.isFinite(review) || review > now || now - review > 30 * 86400000) return null;
   // Only a self-owned original product photo, not Amazon media or hotlinks.
@@ -47,12 +47,13 @@ export function amazonPick(entry, now = Date.now(), env = {}) {
     asin: entry.asin,
     title: entry.title.trim(),
     note: entry.note.trim(),
-    image: entry.image || null,
+    image: entry.image,
     reviewed_at: review,
     price: approvedAmazonPrice(entry.price, now, env)
   };
 }
 export function amazonText(post, link, escape) {
+  if (!post?.image) throw new Error('photo_required');
   // Keep the affiliation notice clear and adjacent to the link.
   const disclosure = '#pubblicità · link affiliato';
   const title = '✨ <b>' + escape(post.title) + '</b>';
@@ -68,6 +69,5 @@ export function amazonText(post, link, escape) {
   const visible = '🐾 SCELTO PER TE\n\n✨ ' + post.title + '\n\n💡 ' + post.note + cost +
     '\n\n🛒 Scoprilo su Amazon\n\n' + disclosure;
   if (Array.from(visible).length > (post.image ? 1024 : 4096)) throw new Error('message_too_long');
-  if (post.image) return {method:'sendPhoto',body:{chat_id:'@sconti4zampe',photo:'https://offerte4zampe.it'+post.image,caption:text,parse_mode:'HTML'}};
-  return {method:'sendMessage',body:{chat_id:'@sconti4zampe',text,parse_mode:'HTML',link_preview_options:{is_disabled:false,url:link,prefer_large_media:true,show_above_text:false}}};
+  return {method:'sendPhoto',body:{chat_id:'@sconti4zampe',photo:'https://offerte4zampe.it'+post.image,caption:text,parse_mode:'HTML'}};
 }

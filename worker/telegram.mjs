@@ -96,8 +96,9 @@ export class TelegramPublisher {
    if(!response.ok)return {status:'feed_unavailable'};
    const feed=await response.json();
    if(!Array.isArray(feed?.offers))return {status:'feed_invalid'};
-   let fresh=0,remaining=0,expired=0;
+   let fresh=0,remaining=0,expired=0,missing_photos=0;
    for(const item of feed.offers.slice(0,200)){
+    if(item?.editorial_reviewed===true&&(!item?.image||item?.rights_confirmed!==true))missing_photos++;
     const reviewed=Date.parse(item?.reviewed_at);
     if(item?.editorial_reviewed===true&&Number.isFinite(reviewed)&&
        (reviewed>now||now-reviewed>30*86400000))expired++;
@@ -107,7 +108,7 @@ export class TelegramPublisher {
     if(!(await this.state.storage.get('post:'+post.id)))remaining++;
    }
    const status=remaining?'ready':fresh?'already_sent':expired?'editorial_reviews_expired':'no_valid_offers';
-   return {status,total:feed.offers.length,fresh_reviewed:fresh,remaining,expired_reviews:expired};
+   return {status,total:feed.offers.length,fresh_reviewed:fresh,remaining,expired_reviews:expired,missing_photos};
   }catch{return {status:'feed_unavailable'};}
  }
  fetch(request){

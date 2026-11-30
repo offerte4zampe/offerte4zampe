@@ -141,29 +141,22 @@ test('Amazon direct-link data rejects stale, unlicensed and foreign image conten
  const now=Date.parse('2026-11-08T10:00:00Z');
  const base={asin:'B012345678',title:'Ciotola da viaggio per cani',note:'Testo originale verificato per descrivere questo prodotto.',image:'/assets/telegram-amazon/ciotola.jpg',rights_confirmed:true,editorial_reviewed:true,reviewed_at:'2026-11-08T09:00:00Z'};
  assert.ok(amazonPick(base,now));
- for(const change of [{asin:'B0BAD'},{reviewed_at:'2026-10-01T09:00:00Z'},{rights_confirmed:false},{editorial_reviewed:false},{image:'https://images.amazon.com/image.jpg'},{image:'/assets/not-ours.jpg'}])assert.equal(amazonPick({...base,...change},now),null);
+ for(const change of [{asin:'B0BAD'},{reviewed_at:'2026-10-01T09:00:00Z'},{rights_confirmed:false},{editorial_reviewed:false},{image:null},{image:'https://images.amazon.com/image.jpg'},{image:'/assets/not-ours.jpg'}])assert.equal(amazonPick({...base,...change},now),null);
  assert.equal(amazonLink('B012345678','example-21'),'https://www.amazon.it/dp/B012345678?tag=example-21');
  assert.throws(()=>amazonLink('B012345678','bad-value'));
 });
-test('Amazon editorial selection can send a text-only message without images or prices',async()=>{
+test('Amazon editorial selection refuses image-less product cards without sending',async()=>{
  const x=setup(),original=global.fetch,now=Date.parse('2026-11-09T10:00:00Z');
  Object.assign(x.env,{TELEGRAM_CONTENT_MODE:'amazon_only',TELEGRAM_AMAZON_OWNER_ENABLED:'true',AMAZON_ASSOCIATE_TAG:'offerte4zam0c-21'});
  const entry={asin:'B0002AR15U',title:'KONG Classic rosso, taglia S',note:'Gioco per cani: verifica taglia, prezzo e disponibilità direttamente nello shop prima di acquistare.',reviewed_at:'2026-10-21T00:00:00Z',editorial_reviewed:true};
- x.env.ASSETS.fetch=async req=>Response.json({offers:[entry]});
+ x.env.ASSETS.fetch=async()=>Response.json({offers:[entry]});
  let count=0;
- global.fetch=async (url,init)=>{
-  count++;
-  assert.equal(String(url).includes('sendMessage'),true);
-  const payload=JSON.parse(init.body);
-  assert.match(payload.text,/B0002AR15U\?tag=offerte4zam0c-21/);
-  assert.doesNotMatch(payload.text,/€|minimo storico|sconto del/);
-  return ok();
- };
+ global.fetch=async()=>{count++;return ok();};
  try{
-  assert.equal((await x.object.tick(now)).status,'sent');
-  assert.equal((await x.object.tick(now+900000)).status,'idle');
-  assert.equal(count,1);
+  assert.equal((await x.object.tick(now)).status,'no_approved_amazon_pick');
+  assert.equal(count,0);
  }finally{global.fetch=original;}
+
 });
 
 test('public Telegram diagnostics never trigger an internal tick, even with legacy recovery query',async()=>{
@@ -194,8 +187,8 @@ test('Amazon queue diagnostics distinguish expired reviews, used products and re
  let offers=[old];
  x.env.ASSETS.fetch=async()=>Response.json({offers});
  let report=await x.object.amazonQueueStatus(now);
- assert.deepEqual(report,{status:'editorial_reviews_expired',total:1,fresh_reviewed:0,remaining:0,expired_reviews:1});
- const fresh={...old,asin:'B0002AR15U',reviewed_at:'2026-11-28T10:00:00Z'};
+ assert.deepEqual(report,{status:'editorial_reviews_expired',total:1,fresh_reviewed:0,remaining:0,expired_reviews:1,missing_photos:1});
+ const fresh={...old,asin:'B0002AR15U',reviewed_at:'2026-11-28T10:00:00Z',image:'/assets/telegram-amazon/kong-classic-s.jpg',rights_confirmed:true};
  offers=[old,fresh];
  report=await x.object.amazonQueueStatus(now);
  assert.equal(report.status,'ready');assert.equal(report.remaining,1);
@@ -207,15 +200,16 @@ test('Amazon queue diagnostics distinguish expired reviews, used products and re
 test('Amazon promo copy is inviting but clearly disclosed at the linked CTA',async()=>{
  const {amazonText}=await import('../worker/telegram-amazon.mjs');
  const {escapeTelegramHtml}=await import('../worker/telegram.mjs');
- const post={title:'KONG Classic S',note:'Gioco in gomma per cani, scegli la taglia giusta.',image:null};
+ const post={title:'KONG Classic S',note:'Gioco in gomma per cani, scegli la taglia giusta.',image:'/assets/telegram-amazon/kong-classic-s.jpg'};
  const link='https://www.amazon.it/dp/B0002AR15U?tag=offerte4zam0c-21';
  const payload=amazonText(post,link,escapeTelegramHtml);
- assert.equal(payload.method,'sendMessage');
- assert.match(payload.body.text,/SCELTO PER TE/);
- assert.match(payload.body.text,/Scoprilo su Amazon/);
- assert.match(payload.body.text,/#pubblicità · link affiliato/);
- assert.doesNotMatch(payload.body.text,/ricevo un guadagno dagli acquisti idonei/i);
- assert.ok(payload.body.text.indexOf('#pubblicità')>payload.body.text.indexOf('amazon.it/dp/'));
+ assert.equal(payload.method,'sendPhoto');
+ assert.equal(payload.body.photo,'https://offerte4zampe.it/assets/telegram-amazon/kong-classic-s.jpg');
+ assert.match(payload.body.caption,/SCELTO PER TE/);
+ assert.match(payload.body.caption,/Scoprilo su Amazon/);
+ assert.match(payload.body.caption,/#pubblicità · link affiliato/);
+ assert.doesNotMatch(payload.body.caption,/ricevo un guadagno dagli acquisti idonei/i);
+ assert.ok(payload.body.caption.indexOf('#pubblicità')>payload.body.caption.indexOf('amazon.it/dp/'));
 });
 
 
