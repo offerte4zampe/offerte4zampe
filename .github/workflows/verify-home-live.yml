@@ -1,8 +1,10 @@
 name: Verify public homepage release
 on:
+  pull_request:
+    paths: ['.github/workflows/verify-home-live.yml', 'automation/verify_public_home.py', 'tests/test_public_home_release.py', 'automation/catalog_freshness_decision.py', 'tests/test_catalog_freshness_decision.py']
   push:
     branches: [main]
-    paths: ['.github/workflows/verify-home-live.yml', 'site/data/home.json', 'site/assets/style.css', 'site/index.html', 'site/assets/base.js', 'site/assets/seasonal-theme.mjs', 'site/assets/seasonal-theme.css', 'site/assets/black-week-hero.svg', 'site/assets/christmas-hero.svg']
+    paths: ['.github/workflows/verify-home-live.yml', 'automation/verify_public_home.py', 'tests/test_public_home_release.py', 'automation/catalog_freshness_decision.py', 'tests/test_catalog_freshness_decision.py', 'site/data/home.json', 'site/assets/style.css', 'site/index.html', 'site/assets/base.js', 'site/assets/seasonal-theme.mjs', 'site/assets/seasonal-theme.css', 'site/assets/black-week-hero.svg', 'site/assets/christmas-hero.svg']
   workflow_dispatch:
   workflow_run:
     workflows: ['Refresh real merchant catalogs', 'Refresh tested coupon page']
@@ -11,80 +13,30 @@ on:
 permissions:
   contents: read
 jobs:
-  verify:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_public_home_release.py
+      - run: python -m unittest discover -s tests -p test_catalog_freshness_decision.py
+  verify:
+    needs: test
+    if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
           # workflow_run.head_sha precedes the generated snapshot pushed by the producer.
           # Check current main; manual/push runs retain their exact triggering commit.
           ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
-      - name: Require published homepage to match repository (retry during deployment)
-        run: |
-          python - <<'PY'
-          import json
-          import re
-          import sys
-          import time
-          import urllib.request
-          from pathlib import Path
-
-          expected = json.loads(Path("site/data/home.json").read_text())
-          generated = expected.get("generated_at")
-          chosen = expected.get("daily_pick_id")
-          selected = next((o for o in expected.get("offers", []) if o.get("id") == chosen), None)
-          expected_comparisons = sum("comparison_savings_pct" in offer for offer in expected.get("offers", []))
-          if not generated or not chosen or not selected or not selected.get("product_url"):
-              print("::error::Repository home.json is missing generated_at or a valid daily pick.")
-              sys.exit(1)
-
-          def fetch(path):
-              request = urllib.request.Request(
-                  "https://offerte4zampe.it" + path,
-                  headers={
-                      "User-Agent": "Offerte4Zampe-Public-Release-Check/1.0",
-                      "Cache-Control": "no-cache",
-                      "Accept": "text/html,application/json",
-                  },
-              )
-              with urllib.request.urlopen(request, timeout=15) as response:
-                  if response.status != 200:
-                      raise RuntimeError(f"{path} returned HTTP {response.status}")
-                  return response.read(3500000)
-
-          # A catalog commit can arrive before Cloudflare finishes deploying.
-          # Give the public site a bounded grace period, then fail visibly.
-          for attempt in range(1, 13):
-              try:
-                  html = fetch("/").decode("utf-8", "replace")
-                  public = json.loads(fetch("/data/home.json"))
-                  checks = {
-                      "html_generated_at": re.search(r'data-home-generated="([^"]+)"', html).group(1) == generated
-                          if re.search(r'data-home-generated="([^"]+)"', html) else False,
-                      "daily_label": 'id="daily-pick-label"' in html and "OFFERTA DEL GIORNO" in html,
-                      "price_badge": "savings-badge" in html,
-                      "selected_offer_html": selected["product_url"] in html,
-                      "json_generated_at": public.get("generated_at") == generated,
-                      "json_daily_pick": public.get("daily_pick_id") == chosen,
-                      "json_comparisons": sum("comparison_savings_pct" in o for o in public.get("offers", [])) == expected_comparisons,
-                      "json_offers": public.get("offers") == expected.get("offers"),
-                  }
-                  print(json.dumps({"attempt": attempt, "expected_generated_at": generated,
-                                    "public_generated_at": public.get("generated_at"),
-                                    "checks": checks}, ensure_ascii=False), flush=True)
-                  if all(checks.values()):
-                      print("Public homepage and JSON match the GitHub snapshot.")
-                      break
-              except Exception as exc:
-                  print(json.dumps({"attempt": attempt, "error": str(exc), "type": type(exc).__name__}), flush=True)
-              if attempt < 12:
-                  time.sleep(20)
-          else:
-              print("::error::PUBLICATION_LAG: homepage or /data/home.json did not match the GitHub snapshot after 12 attempts (~4 minutes).")
-              sys.exit(1)
-          PY
+      - name: Require exact public snapshot after bounded deployment grace
+        run: python automation/verify_public_home.py
 
       - name: Verify published feature CSS
         run: |
