@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-03T07:11:26.671536+00:00",
-  "catalog_generated_at": "2026-12-03T07:10:45.169557+00:00",
+  "checked_at": "2026-12-03T15:06:01.132366+00:00",
+  "catalog_generated_at": "2026-12-03T15:05:17.043342+00:00",
   "method_version": 1,
   "method": "Controlli su tutte le offerte dei cinque negozi; verifica indipendente a campione e a rotazione tramite variante JSON esatta o schema prodotto vincolato a SKU/GTIN. HTTP200, feed riuscito e nome simile non certificano identità, prezzo o stock. Campione non rappresentativo statisticamente; risposte inconcludenti non sono successi. Prezzi e date originali non modificati.",
   "stores": [
@@ -10,16 +10,16 @@
       "offers": 7202,
       "available": 7202,
       "with_valid_gtin": 6751,
-      "with_net_weight": 4491,
+      "with_net_weight": 4495,
       "quantity_unverified": 0,
       "field_issues": {
-        "conflicting_weight": 34
+        "conflicting_weight": 30
       },
       "page_verifications": [
         {
-          "id": "bauzaar:56820259127621",
-          "source": "https://www.bauzaar.it/products/oxbow-organic-maedow-hay.js",
-          "checked_at": "2026-12-02T10:59:46.276009+00:00",
+          "id": "bauzaar:56820265550149",
+          "source": "https://www.bauzaar.it/products/oxbow-western-timothy.js",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
           "status": "verified",
           "compared": [
             "price",
@@ -29,14 +29,158 @@
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 15.89,
-            "unit_price": 15.89,
+            "price": 23.98,
+            "unit_price": 23.98,
             "pack_count": 1,
             "available": true,
-            "gtin": "00744845960579",
-            "net_weight_kg": 1.33,
-            "variant_label": "1,33 kg",
-            "exact_variant": "56820259127621"
+            "gtin": "00744845402291",
+            "net_weight_kg": 2.25,
+            "variant_label": "2,25 kg",
+            "exact_variant": "56820265550149"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "bauzaar:56961986855237",
+          "source": "https://www.bauzaar.it/products/oxbow-hay-blends.js",
+          "checked_at": "2026-12-03T07:11:26.671536+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 14.89,
+            "unit_price": 14.89,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "00744845810065",
+            "net_weight_kg": 1.13,
+            "variant_label": "1,13 kg",
+            "exact_variant": "56961986855237"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "bauzaar:56961985544517",
+          "source": "https://www.bauzaar.it/products/oxbow-alfalfa-hay.js",
+          "checked_at": "2026-12-03T03:05:44.618373+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 6.61,
+            "unit_price": 6.61,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "00744845401072",
+            "net_weight_kg": 0.425,
+            "variant_label": "425 gr",
+            "exact_variant": "56961985544517"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "bauzaar:56820265517381",
+          "source": "https://www.bauzaar.it/products/oxbow-western-timothy.js",
+          "checked_at": "2026-12-03T07:11:26.671536+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 5.5,
+            "unit_price": 5.5,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "00744845401119",
+            "net_weight_kg": 0.425,
+            "variant_label": "425 gr",
+            "exact_variant": "56820265517381"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "bauzaar:56961719697733",
+          "source": "https://www.bauzaar.it/products/lettiera-naturale-natural-derma-pet.js",
+          "checked_at": "2026-12-02T19:15:30.303884+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 7.89,
+            "unit_price": 7.89,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "08388765850392",
+            "net_weight_kg": 2.8,
+            "variant_label": "6 lt (2,8 kg) Lavanda e Gelsomino",
+            "exact_variant": "56961719697733"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "bauzaar:56961166115141",
+          "source": "https://www.bauzaar.it/products/cat-e-rina-lettiera-cat-igienica.js",
+          "checked_at": "2026-12-03T03:05:44.618373+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 7.58,
+            "unit_price": 7.58,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "08011391147122",
+            "net_weight_kg": 3.8,
+            "variant_label": "12 lt (3,8 kg)",
+            "exact_variant": "56961166115141"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "bauzaar:56961770225989",
+          "source": "https://www.bauzaar.it/products/lindocat-advanced-super-premium-multi-cat-lettiera-agglomerante.js",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 9.12,
+            "unit_price": 9.12,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "08006455001366",
+            "net_weight_kg": 8.5,
+            "variant_label": "10 lt (8,5 kg)",
+            "exact_variant": "56961770225989"
           },
           "detected_discrepancies": []
         },
@@ -89,6 +233,30 @@
           "detected_discrepancies": []
         },
         {
+          "id": "bauzaar:56835245867333",
+          "source": "https://www.bauzaar.it/products/edgard-cooper-cat-adult-grain-free-salmone.js",
+          "checked_at": "2026-12-02T19:15:30.303884+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 5.99,
+            "unit_price": 5.99,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "05407009640292",
+            "net_weight_kg": 0.325,
+            "variant_label": "325 gr",
+            "exact_variant": "56835245867333"
+          },
+          "detected_discrepancies": []
+        },
+        {
           "id": "bauzaar:56961706066245",
           "source": "https://www.bauzaar.it/products/lettiera-agglomerante-con-carbone-attivo-catsan-active-fresh.js",
           "checked_at": "2026-12-02T10:59:46.276009+00:00",
@@ -113,9 +281,9 @@
           "detected_discrepancies": []
         },
         {
-          "id": "bauzaar:56961986855237",
-          "source": "https://www.bauzaar.it/products/oxbow-hay-blends.js",
-          "checked_at": "2026-12-03T07:11:26.671536+00:00",
+          "id": "bauzaar:58411845845317",
+          "source": "https://www.bauzaar.it/products/bunny-fieno-fresco-natura-pura.js",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
           "status": "verified",
           "compared": [
             "price",
@@ -125,69 +293,44 @@
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 14.89,
-            "unit_price": 14.89,
+            "price": 7.99,
+            "unit_price": 7.99,
             "pack_count": 1,
             "available": true,
-            "gtin": "00744845810065",
-            "net_weight_kg": 1.13,
-            "variant_label": "1,13 kg",
-            "exact_variant": "56961986855237"
+            "gtin": "04018761711253",
+            "net_weight_kg": 0.75,
+            "variant_label": "750 gr",
+            "exact_variant": "58411845845317"
           },
           "detected_discrepancies": []
         },
         {
-          "id": "bauzaar:56835245769029",
-          "source": "https://www.bauzaar.it/products/edgard-cooper-cat-adult-grain-free-pollo-e-tacchino.js",
-          "checked_at": "2026-12-03T07:11:26.671536+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "gtin"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 5.99,
-            "unit_price": 5.99,
-            "pack_count": 1,
-            "available": true,
-            "gtin": "05407009640308",
-            "net_weight_kg": 0.325,
-            "variant_label": "325 gr",
-            "exact_variant": "56835245769029"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "bauzaar:56961719697733",
-          "source": "https://www.bauzaar.it/products/lettiera-naturale-natural-derma-pet.js",
+          "id": "bauzaar:56961527021893",
+          "source": "https://www.bauzaar.it/products/hari-tropimix-cockatiels-and-lovebirds.js",
           "checked_at": "2026-12-02T19:15:30.303884+00:00",
           "status": "verified",
           "compared": [
             "price",
-            "available",
-            "gtin"
+            "available"
           ],
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 7.89,
-            "unit_price": 7.89,
+            "price": 9.99,
+            "unit_price": 9.99,
             "pack_count": 1,
             "available": true,
-            "gtin": "08388765850392",
-            "net_weight_kg": 2.8,
-            "variant_label": "6 lt (2,8 kg) Lavanda e Gelsomino",
-            "exact_variant": "56961719697733"
+            "gtin": "",
+            "net_weight_kg": 0.908,
+            "variant_label": "908 gr",
+            "exact_variant": "56961527021893"
           },
           "detected_discrepancies": []
         },
         {
-          "id": "bauzaar:58411843322181",
-          "source": "https://www.bauzaar.it/products/natural-code-lettiera-bentonite.js",
-          "checked_at": "2026-12-02T02:19:26.993003+00:00",
+          "id": "bauzaar:56820259127621",
+          "source": "https://www.bauzaar.it/products/oxbow-organic-maedow-hay.js",
+          "checked_at": "2026-12-02T10:59:46.276009+00:00",
           "status": "verified",
           "compared": [
             "price",
@@ -197,14 +340,14 @@
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 4.68,
-            "unit_price": 4.68,
+            "price": 15.89,
+            "unit_price": 15.89,
             "pack_count": 1,
             "available": true,
-            "gtin": "08033837555148",
-            "net_weight_kg": 4.0,
-            "variant_label": "5 lt (4 kg) Lavanda",
-            "exact_variant": "58411843322181"
+            "gtin": "00744845960579",
+            "net_weight_kg": 1.33,
+            "variant_label": "1,33 kg",
+            "exact_variant": "56820259127621"
           },
           "detected_discrepancies": []
         },
@@ -233,9 +376,9 @@
           "detected_discrepancies": []
         },
         {
-          "id": "bauzaar:56961985544517",
-          "source": "https://www.bauzaar.it/products/oxbow-alfalfa-hay.js",
-          "checked_at": "2026-12-03T03:05:44.618373+00:00",
+          "id": "bauzaar:56961250951493",
+          "source": "https://www.bauzaar.it/products/ever-clean-multiple-cat.js",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
           "status": "verified",
           "compared": [
             "price",
@@ -245,86 +388,14 @@
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 6.61,
-            "unit_price": 6.61,
+            "price": 16.82,
+            "unit_price": 16.82,
             "pack_count": 1,
             "available": true,
-            "gtin": "00744845401072",
-            "net_weight_kg": 0.425,
-            "variant_label": "425 gr",
-            "exact_variant": "56961985544517"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "bauzaar:56961166115141",
-          "source": "https://www.bauzaar.it/products/cat-e-rina-lettiera-cat-igienica.js",
-          "checked_at": "2026-12-03T03:05:44.618373+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "gtin"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 7.58,
-            "unit_price": 7.58,
-            "pack_count": 1,
-            "available": true,
-            "gtin": "08011391147122",
-            "net_weight_kg": 3.8,
-            "variant_label": "12 lt (3,8 kg)",
-            "exact_variant": "56961166115141"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "bauzaar:56820265517381",
-          "source": "https://www.bauzaar.it/products/oxbow-western-timothy.js",
-          "checked_at": "2026-12-03T07:11:26.671536+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "gtin"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 5.5,
-            "unit_price": 5.5,
-            "pack_count": 1,
-            "available": true,
-            "gtin": "00744845401119",
-            "net_weight_kg": 0.425,
-            "variant_label": "425 gr",
-            "exact_variant": "56820265517381"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "bauzaar:56961165099333",
-          "source": "https://www.bauzaar.it/products/cat-rina-lettiera-al-tofu-con-carboni-attivi.js",
-          "checked_at": "2026-12-02T10:59:46.276009+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "gtin"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 8.78,
-            "unit_price": 8.78,
-            "pack_count": 1,
-            "available": true,
-            "gtin": "08011391147825",
-            "net_weight_kg": 2.5,
-            "variant_label": "5,5 lt (2,5 kg) Thè verde",
-            "exact_variant": "56961165099333"
+            "gtin": "05060255492253",
+            "net_weight_kg": 8.3,
+            "variant_label": "10 lt (8,3 kg) Mulitiple",
+            "exact_variant": "56961250951493"
           },
           "detected_discrepancies": []
         },
@@ -353,9 +424,9 @@
           "detected_discrepancies": []
         },
         {
-          "id": "bauzaar:56961770094917",
-          "source": "https://www.bauzaar.it/products/lindocat-advanced-lettiera-multicat.js",
-          "checked_at": "2026-12-02T02:19:26.993003+00:00",
+          "id": "bauzaar:56961165099333",
+          "source": "https://www.bauzaar.it/products/cat-rina-lettiera-al-tofu-con-carboni-attivi.js",
+          "checked_at": "2026-12-02T10:59:46.276009+00:00",
           "status": "verified",
           "compared": [
             "price",
@@ -365,21 +436,21 @@
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 11.98,
-            "unit_price": 11.98,
+            "price": 8.78,
+            "unit_price": 8.78,
             "pack_count": 1,
             "available": true,
-            "gtin": "08006455001151",
-            "net_weight_kg": 10.2,
-            "variant_label": "12 lt (10,2 kg)",
-            "exact_variant": "56961770094917"
+            "gtin": "08011391147825",
+            "net_weight_kg": 2.5,
+            "variant_label": "5,5 lt (2,5 kg) Thè verde",
+            "exact_variant": "56961165099333"
           },
           "detected_discrepancies": []
         },
         {
-          "id": "bauzaar:56820048396613",
-          "source": "https://www.bauzaar.it/products/cat-rina-lettiera-al-tofu-con-carboni-attivi.js",
-          "checked_at": "2026-12-02T02:19:26.993003+00:00",
+          "id": "bauzaar:56835245769029",
+          "source": "https://www.bauzaar.it/products/edgard-cooper-cat-adult-grain-free-pollo-e-tacchino.js",
+          "checked_at": "2026-12-03T07:11:26.671536+00:00",
           "status": "verified",
           "compared": [
             "price",
@@ -389,14 +460,14 @@
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 7.88,
-            "unit_price": 7.88,
+            "price": 5.99,
+            "unit_price": 5.99,
             "pack_count": 1,
             "available": true,
-            "gtin": "08011391147801",
-            "net_weight_kg": 2.5,
-            "variant_label": "5,5 lt (2,5 kg) Classic",
-            "exact_variant": "56820048396613"
+            "gtin": "05407009640308",
+            "net_weight_kg": 0.325,
+            "variant_label": "325 gr",
+            "exact_variant": "56835245769029"
           },
           "detected_discrepancies": []
         },
@@ -423,77 +494,6 @@
             "exact_variant": "56961454833989"
           },
           "detected_discrepancies": []
-        },
-        {
-          "id": "bauzaar:56835245867333",
-          "source": "https://www.bauzaar.it/products/edgard-cooper-cat-adult-grain-free-salmone.js",
-          "checked_at": "2026-12-02T19:15:30.303884+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "gtin"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 5.99,
-            "unit_price": 5.99,
-            "pack_count": 1,
-            "available": true,
-            "gtin": "05407009640292",
-            "net_weight_kg": 0.325,
-            "variant_label": "325 gr",
-            "exact_variant": "56835245867333"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "bauzaar:56961527021893",
-          "source": "https://www.bauzaar.it/products/hari-tropimix-cockatiels-and-lovebirds.js",
-          "checked_at": "2026-12-02T19:15:30.303884+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 9.99,
-            "unit_price": 9.99,
-            "pack_count": 1,
-            "available": true,
-            "gtin": "",
-            "net_weight_kg": 0.908,
-            "variant_label": "908 gr",
-            "exact_variant": "56961527021893"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "bauzaar:56961772650821",
-          "source": "https://www.bauzaar.it/products/lindocat-natural-white.js",
-          "checked_at": "2026-12-02T02:19:26.993003+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "gtin"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 11.94,
-            "unit_price": 11.94,
-            "pack_count": 1,
-            "available": true,
-            "gtin": "08006455001038",
-            "net_weight_kg": 14.0,
-            "variant_label": "15 lt (14 kg)",
-            "exact_variant": "56961772650821"
-          },
-          "detected_discrepancies": []
         }
       ],
       "sample_verified": 20,
@@ -505,7 +505,7 @@
       "source_status": "ok",
       "offers": 1772,
       "available": 1169,
-      "with_valid_gtin": 432,
+      "with_valid_gtin": 431,
       "with_net_weight": 99,
       "quantity_unverified": 0,
       "field_issues": {},
@@ -557,9 +557,9 @@
           "detected_discrepancies": []
         },
         {
-          "id": "webpet:53161189572948",
-          "source": "https://www.webpet.it/products/aqpetfriends-nappy-pet-basic-tappetino-assorbente-con-strisce-adesive-180-pz.js",
-          "checked_at": "2026-12-02T02:19:26.993003+00:00",
+          "id": "webpet:53980748153172",
+          "source": "https://www.webpet.it/products/aqpetfriends-smarty-copridivano-imbottito-impermeabile-trapuntato-diversi-modelli.js",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
           "status": "verified",
           "compared": [
             "price",
@@ -568,14 +568,37 @@
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 44.9,
-            "unit_price": 44.9,
+            "price": 23.9,
+            "unit_price": 23.9,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "08050327301597",
+            "net_weight_kg": null,
+            "variant_label": "2 Posti - 180x220 cm / Marrone",
+            "exact_variant": "53980748153172"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "webpet:54125561577812",
+          "source": "https://www.webpet.it/products/aqpetfriends-nappy-pet-basic-tappetino-assorbente-con-strisce-adesive-30-pz.js",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 11.5,
+            "unit_price": 11.5,
             "pack_count": 1,
             "available": true,
             "gtin": "",
             "net_weight_kg": null,
-            "variant_label": "60x90",
-            "exact_variant": "53161189572948"
+            "variant_label": "60x90 cm",
+            "exact_variant": "54125561577812"
           },
           "detected_discrepancies": []
         },
@@ -623,52 +646,6 @@
             "net_weight_kg": null,
             "variant_label": "11 Watt",
             "exact_variant": "52569381929300"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "webpet:52569363611988",
-          "source": "https://www.webpet.it/products/aqpet-filter-line-organic-remover-materiale-filtrante-per-acquari.js",
-          "checked_at": "2026-12-01T21:33:24.755210+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 9.9,
-            "unit_price": 9.9,
-            "pack_count": 1,
-            "available": false,
-            "gtin": "08050327302419",
-            "net_weight_kg": null,
-            "variant_label": "250 ml",
-            "exact_variant": "52569363611988"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "webpet:52569352438100",
-          "source": "https://www.webpet.it/products/aqpet-ricambio-cartuccia-carbone-impianto-osmosi-a-bicchiere-uso-professionale.js",
-          "checked_at": "2026-12-01T21:33:24.755210+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 14.9,
-            "unit_price": 14.9,
-            "pack_count": 1,
-            "available": false,
-            "gtin": "08050327302105",
-            "net_weight_kg": null,
-            "variant_label": "Default Title",
-            "exact_variant": "52569352438100"
           },
           "detected_discrepancies": []
         },
@@ -765,29 +742,6 @@
           "detected_discrepancies": []
         },
         {
-          "id": "webpet:52916444922196",
-          "source": "https://www.webpet.it/products/aquamedic-mega-mag-puliscivetri-magnetici-per-vetri-acquario.js",
-          "checked_at": "2026-12-02T02:19:26.993003+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 16.9,
-            "unit_price": 16.9,
-            "pack_count": 1,
-            "available": false,
-            "gtin": "04025901132854",
-            "net_weight_kg": null,
-            "variant_label": "Mag S",
-            "exact_variant": "52916444922196"
-          },
-          "detected_discrepancies": []
-        },
-        {
           "id": "webpet:52916621869396",
           "source": "https://www.webpet.it/products/zolux-campana-aspirarifiuti-manuale-per-pulizia-acquari-25-28-45-cm.js",
           "checked_at": "2026-12-03T07:11:26.671536+00:00",
@@ -832,6 +786,30 @@
             "net_weight_kg": null,
             "variant_label": "Default Title",
             "exact_variant": "52569123389780"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "webpet:52569121161556",
+          "source": "https://www.webpet.it/products/leopet-elastici-ricambio-brandina-pieghevole-per-cani.js",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 6.9,
+            "unit_price": 6.9,
+            "pack_count": 1,
+            "available": false,
+            "gtin": "08056734745207",
+            "net_weight_kg": null,
+            "variant_label": "55x90 cm",
+            "exact_variant": "52569121161556"
           },
           "detected_discrepancies": []
         },
@@ -905,52 +883,6 @@
           "detected_discrepancies": []
         },
         {
-          "id": "webpet:52569057821012",
-          "source": "https://www.webpet.it/products/dashi-stripes3-arancione-nero-neomesh-pettorina-reversibile-per-cani.js",
-          "checked_at": "2026-12-02T02:19:26.993003+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 30.99,
-            "unit_price": 30.99,
-            "pack_count": 1,
-            "available": true,
-            "gtin": "05600969113886",
-            "net_weight_kg": null,
-            "variant_label": "XXLarge",
-            "exact_variant": "52569057821012"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "webpet:52569053888852",
-          "source": "https://www.webpet.it/products/dashi-donut-pettorina-ad-h-per-cani.js",
-          "checked_at": "2026-12-01T21:33:24.755210+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 12.99,
-            "unit_price": 12.99,
-            "pack_count": 1,
-            "available": false,
-            "gtin": "05600969102934",
-            "net_weight_kg": null,
-            "variant_label": "XSmall",
-            "exact_variant": "52569053888852"
-          },
-          "detected_discrepancies": []
-        },
-        {
           "id": "webpet:52569053331796",
           "source": "https://www.webpet.it/products/dashi-classy-betty-pettorina-ad-h-per-cani.js",
           "checked_at": "2026-12-02T19:15:30.303884+00:00",
@@ -974,27 +906,25 @@
           "detected_discrepancies": []
         },
         {
-          "id": "webpet:52568971936084",
-          "source": "https://www.webpet.it/products/prolife-snack-sensitive-grain-free-fish-alimento-complementare-ricco-in-salmone-per-cani-adulti-di-tutte-le-taglie-90gr.js",
-          "checked_at": "2026-12-01T21:33:24.755210+00:00",
+          "id": "webpet:52569023938900",
+          "source": "https://www.webpet.it/products/aqpetfriends-genius-paletta-igienica.js",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
           "status": "verified",
           "compared": [
             "price",
-            "available",
-            "gtin",
-            "weight_kg"
+            "available"
           ],
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 3.8,
-            "unit_price": 3.8,
+            "price": 14.9,
+            "unit_price": 14.9,
             "pack_count": 1,
             "available": true,
-            "gtin": "08015579046559",
-            "net_weight_kg": 0.09,
+            "gtin": "08050327301689",
+            "net_weight_kg": null,
             "variant_label": "Default Title",
-            "exact_variant": "52568971936084"
+            "exact_variant": "52569023938900"
           },
           "detected_discrepancies": []
         },
@@ -1018,29 +948,6 @@
             "net_weight_kg": null,
             "variant_label": "XSmall",
             "exact_variant": "52568962990420"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "webpet:52568960729428",
-          "source": "https://www.webpet.it/products/8in1-delights-pro-dental-bones-osso-dentali-da-masticare-al-pollo-per-cani.js",
-          "checked_at": "2026-12-02T02:19:26.993003+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 4.9,
-            "unit_price": 4.9,
-            "pack_count": 1,
-            "available": true,
-            "gtin": "04048422102656",
-            "net_weight_kg": null,
-            "variant_label": "Medium",
-            "exact_variant": "52568960729428"
           },
           "detected_discrepancies": []
         },
@@ -1069,45 +976,20 @@
           "detected_discrepancies": []
         }
       ],
-      "sample_verified": 24,
+      "sample_verified": 20,
       "sample_inconclusive": 0,
       "sample_discrepancies": 0
     },
     {
       "id": "animaliapet",
       "source_status": "ok",
-      "offers": 3589,
-      "available": 3486,
-      "with_valid_gtin": 1234,
+      "offers": 3594,
+      "available": 3491,
+      "with_valid_gtin": 1215,
       "with_net_weight": 1806,
       "quantity_unverified": 0,
       "field_issues": {},
       "page_verifications": [
-        {
-          "id": "animaliapet:46976586973527",
-          "source": "https://www.animaliapet.eu/products/biokats-bianco-fresh-lettiera-10kg-per-gatti.js",
-          "checked_at": "2026-12-01T21:33:24.755210+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "gtin",
-            "weight_kg"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 15.9,
-            "unit_price": 15.9,
-            "pack_count": 1,
-            "available": true,
-            "gtin": "04002064617107",
-            "net_weight_kg": 10.0,
-            "variant_label": "Default Title",
-            "exact_variant": "46976586973527"
-          },
-          "detected_discrepancies": []
-        },
         {
           "id": "animaliapet:55558989709655",
           "source": "https://www.animaliapet.eu/products/farmina-matisse-mousse-merluzzo-85g-lattina-gatti-adulti.js",
@@ -1181,31 +1063,6 @@
           "detected_discrepancies": []
         },
         {
-          "id": "animaliapet:46976543424855",
-          "source": "https://www.animaliapet.eu/products/monge-jelly-pezzetti-di-tonno-con-salmone-lattina-80g-gatti-adulti.js",
-          "checked_at": "2026-12-01T21:33:24.755210+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "gtin",
-            "weight_kg"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 1.15,
-            "unit_price": 1.15,
-            "pack_count": 1,
-            "available": true,
-            "gtin": "08009470007108",
-            "net_weight_kg": 0.08,
-            "variant_label": "Default Title",
-            "exact_variant": "46976543424855"
-          },
-          "detected_discrepancies": []
-        },
-        {
           "id": "animaliapet:46976553746775",
           "source": "https://www.animaliapet.eu/products/trixie-premium-guinzaglio-addestramento-nero-m-l-2m-20mm.js",
           "checked_at": "2026-12-03T07:11:26.671536+00:00",
@@ -1225,30 +1082,6 @@
             "net_weight_kg": null,
             "variant_label": "Default Title",
             "exact_variant": "46976553746775"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "animaliapet:46976722338135",
-          "source": "https://www.animaliapet.eu/products/farmina-vetlife-obesity-2kg-crocchette-gatti-adulti.js",
-          "checked_at": "2026-12-02T02:19:26.993003+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "weight_kg"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 25.9,
-            "unit_price": 25.9,
-            "pack_count": 1,
-            "available": true,
-            "gtin": "08010276025258",
-            "net_weight_kg": 2.0,
-            "variant_label": "Default Title",
-            "exact_variant": "46976722338135"
           },
           "detected_discrepancies": []
         },
@@ -1394,29 +1227,6 @@
           "detected_discrepancies": []
         },
         {
-          "id": "animaliapet:48775507181911",
-          "source": "https://www.animaliapet.eu/products/ferplast-tiragraffi-per-gatti-double-face-con-erba-gatta-inclusa-small-12-5x2xh38cm.js",
-          "checked_at": "2026-12-01T21:33:24.755210+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 5.9,
-            "unit_price": 5.9,
-            "pack_count": 1,
-            "available": true,
-            "gtin": "08010690156156",
-            "net_weight_kg": null,
-            "variant_label": "Default Title",
-            "exact_variant": "48775507181911"
-          },
-          "detected_discrepancies": []
-        },
-        {
           "id": "animaliapet:47981522944343",
           "source": "https://www.animaliapet.eu/products/ferplast-trip-zaino-blu-o-viola-per-cani-e-gatti.js",
           "checked_at": "2026-12-03T07:11:26.671536+00:00",
@@ -1460,30 +1270,6 @@
             "net_weight_kg": null,
             "variant_label": "Default Title",
             "exact_variant": "46976705691991"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "animaliapet:46976727548247",
-          "source": "https://www.animaliapet.eu/products/ferplast-daytona-p-cross-nero-xs-pettorina-per-cani.js",
-          "checked_at": "2026-12-01T21:33:24.755210+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "gtin"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 27.9,
-            "unit_price": 27.9,
-            "pack_count": 1,
-            "available": true,
-            "gtin": "08010690175607",
-            "net_weight_kg": null,
-            "variant_label": "Default Title",
-            "exact_variant": "46976727548247"
           },
           "detected_discrepancies": []
         },
@@ -1536,27 +1322,71 @@
           "detected_discrepancies": []
         },
         {
-          "id": "animaliapet:46976716931415",
-          "source": "https://www.animaliapet.eu/products/natua-natural-tonnetto-e-dentice-in-jelly-lattina-85g-kitten.js",
-          "checked_at": "2026-12-02T02:19:26.993003+00:00",
+          "id": "animaliapet:47782258016599",
+          "source": "https://www.animaliapet.eu/products/mordo-coffee-wood-xs-10-12cm-20-30g-snack-cani.js",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
           "status": "verified",
           "compared": [
             "price",
-            "available",
-            "gtin",
-            "weight_kg"
+            "available"
           ],
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 1.35,
-            "unit_price": 1.35,
+            "price": 3.9,
+            "unit_price": 3.9,
             "pack_count": 1,
             "available": true,
-            "gtin": "08057507370220",
-            "net_weight_kg": 0.085,
+            "gtin": "08052691741160",
+            "net_weight_kg": null,
             "variant_label": "Default Title",
-            "exact_variant": "46976716931415"
+            "exact_variant": "47782258016599"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "animaliapet:46976626426199",
+          "source": "https://www.animaliapet.eu/products/ferribiella-ciotola-saturno-in-plastica-s-450ml-per-cani-e-gatti.js",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 6.9,
+            "unit_price": 6.9,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "08014302237981",
+            "net_weight_kg": null,
+            "variant_label": "Default Title",
+            "exact_variant": "46976626426199"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "animaliapet:47307243225431",
+          "source": "https://www.animaliapet.eu/products/trixie-bradipo-di-natale-peluche-corda-30cm-peluche-per-cani.js",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 9.9,
+            "unit_price": 9.9,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "04011905925936",
+            "net_weight_kg": null,
+            "variant_label": "Default Title",
+            "exact_variant": "47307243225431"
           },
           "detected_discrepancies": []
         },
@@ -1584,9 +1414,9 @@
           "detected_discrepancies": []
         },
         {
-          "id": "animaliapet:46976620233047",
-          "source": "https://www.animaliapet.eu/products/trixie-premium-collare-foresta-xxs-xs-15-25cm-10mm.js",
-          "checked_at": "2026-12-02T02:19:26.993003+00:00",
+          "id": "animaliapet:46976672956759",
+          "source": "https://www.animaliapet.eu/products/tre-ponti-pettorina-easy-fit-rete-mimetico-verde-mis-1-5-cani-e-cuccioli.js",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
           "status": "verified",
           "compared": [
             "price",
@@ -1595,37 +1425,14 @@
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 2.99,
-            "unit_price": 2.99,
+            "price": 22.9,
+            "unit_price": 22.9,
             "pack_count": 1,
             "available": true,
-            "gtin": "04053032020993",
+            "gtin": "08031430016059",
             "net_weight_kg": null,
             "variant_label": "Default Title",
-            "exact_variant": "46976620233047"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "animaliapet:46976593101143",
-          "source": "https://www.animaliapet.eu/products/gimborn-gimdog-natural-solution-shampoo-pelo-lungo-250ml-cani.js",
-          "checked_at": "2026-12-02T02:19:26.993003+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 8.9,
-            "unit_price": 8.9,
-            "pack_count": 1,
-            "available": true,
-            "gtin": "04002064504735",
-            "net_weight_kg": null,
-            "variant_label": "Default Title",
-            "exact_variant": "46976593101143"
+            "exact_variant": "46976672956759"
           },
           "detected_discrepancies": []
         },
@@ -1655,7 +1462,7 @@
           "detected_discrepancies": []
         }
       ],
-      "sample_verified": 24,
+      "sample_verified": 20,
       "sample_inconclusive": 0,
       "sample_discrepancies": 0
     },
@@ -1723,25 +1530,6 @@
             "available": true,
             "gtin": "",
             "exact_product": "000159118"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "isola-dei-tesori:000163025",
-          "source": "https://www.isoladeitesori.it/prodotto/petup-cuccia-space-77-grigio-chiaro/000163025.html",
-          "checked_at": "2026-12-01T21:33:24.755210+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 27.93,
-            "available": true,
-            "gtin": "",
-            "exact_product": "000163025"
           },
           "detected_discrepancies": []
         },
@@ -1841,9 +1629,9 @@
           "detected_discrepancies": []
         },
         {
-          "id": "isola-dei-tesori:000190494",
-          "source": "https://www.isoladeitesori.it/prodotto/leo-pet-cuscino-nettuno-verde-e-bianco-105x70-cm/000190494.html",
-          "checked_at": "2026-12-01T21:33:24.755210+00:00",
+          "id": "isola-dei-tesori:000463479",
+          "source": "https://www.isoladeitesori.it/prodotto/tre-ponti-pettorina-easy-fit-sottopancia-regolabile-mesh-per-cani-tg-3-nero/000463479.html",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
           "status": "verified",
           "compared": [
             "price",
@@ -1852,10 +1640,10 @@
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 32.99,
+            "price": 33.99,
             "available": true,
             "gtin": "",
-            "exact_product": "000190494"
+            "exact_product": "000463479"
           },
           "detected_discrepancies": []
         },
@@ -1917,6 +1705,25 @@
           "detected_discrepancies": []
         },
         {
+          "id": "isola-dei-tesori:000128134",
+          "source": "https://www.isoladeitesori.it/prodotto/monge-vetsolution-diet-dog-hypo-monoprotein-tonno-400-gr/000128134.html",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 3.79,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000128134"
+          },
+          "detected_discrepancies": []
+        },
+        {
           "id": "isola-dei-tesori:000154920",
           "source": "https://www.isoladeitesori.it/prodotto/hunter-guinzaglio-retriever-freestyle-10%2F170-rosso/000154920.html",
           "checked_at": "2026-12-02T10:59:46.276009+00:00",
@@ -1951,6 +1758,25 @@
             "available": true,
             "gtin": "",
             "exact_product": "000650238"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "isola-dei-tesori:000650045",
+          "source": "https://www.isoladeitesori.it/prodotto/candioli-evexia-fast-compresse-per-cani-30-pz/000650045.html",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 35.89,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000650045"
           },
           "detected_discrepancies": []
         },
@@ -2010,9 +1836,28 @@
             "exact_product": "000153865"
           },
           "detected_discrepancies": []
+        },
+        {
+          "id": "isola-dei-tesori:000110592",
+          "source": "https://www.isoladeitesori.it/prodotto/camon-gioco-gatto-topino-in-tessuto-8-cm/000110592.html",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 2.99,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000110592"
+          },
+          "detected_discrepancies": []
         }
       ],
-      "sample_verified": 18,
+      "sample_verified": 20,
       "sample_inconclusive": 0,
       "sample_discrepancies": 0
     },
@@ -2021,15 +1866,15 @@
       "source_status": "ok",
       "offers": 1245,
       "available": 925,
-      "with_valid_gtin": 146,
-      "with_net_weight": 146,
-      "quantity_unverified": 1099,
+      "with_valid_gtin": 137,
+      "with_net_weight": 137,
+      "quantity_unverified": 1108,
       "field_issues": {},
       "page_verifications": [
         {
-          "id": "paco:6196",
-          "source": "https://www.pacopetshop.it/it/natural-code/6196-natural-code-k31-training-snack-per-cani.htm",
-          "checked_at": "2026-12-01T21:33:24.755210+00:00",
+          "id": "paco:5359",
+          "source": "https://www.pacopetshop.it/it/icf/5359-icf-stomodine-gel-per-cani-e-gatti.htm",
+          "checked_at": "2026-12-02T19:15:30.303884+00:00",
           "status": "verified",
           "compared": [
             "price",
@@ -2039,43 +1884,31 @@
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 1.99,
+            "price": 12.29,
             "available": false,
-            "gtin": "08033837551904",
-            "exact_product": "6196",
-            "net_weight_kg": 0.12,
-            "variant_label": "Confezione da 120 gr · Pollame e Manzo",
+            "gtin": "08009722000260",
+            "exact_product": "5359",
+            "net_weight_kg": 0.03,
+            "variant_label": "Tubo da 30 gr",
             "quantity_verified": true
           },
           "detected_discrepancies": []
         },
         {
-          "id": "paco:4699",
-          "source": "https://www.pacopetshop.it/it/marpet/4699-aequilibriavet-struvite-cibo-umido-per-gatti.htm",
-          "checked_at": "2026-12-02T02:19:26.993003+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "gtin"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 33.59,
-            "available": true,
-            "gtin": "08031701202228",
-            "exact_product": "4699",
-            "net_weight_kg": 2.04,
-            "variant_label": "24x85 gr",
-            "quantity_verified": true
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "paco:3007",
-          "source": "https://www.pacopetshop.it/it/acana/3007-acana-dog-adult-large-breed-recipe-per-cani.htm",
+          "id": "paco:5837",
+          "source": "https://www.pacopetshop.it/it/kattovit/5837-kattovit-urinary-cibo-secco-per-gatti.htm",
           "checked_at": "2026-12-03T07:11:26.671536+00:00",
+          "status": "inconclusive",
+          "compared": [],
+          "discrepancies": [],
+          "reason": "selected_pack_not_bound_to_feed_barcode",
+          "evidence": {},
+          "detected_discrepancies": []
+        },
+        {
+          "id": "paco:1354",
+          "source": "https://www.pacopetshop.it/it/farmina-vet-life/1354-farmina-vet-life-struvite-per-cani.htm",
+          "checked_at": "2026-12-02T10:59:46.276009+00:00",
           "status": "verified",
           "compared": [
             "price",
@@ -2085,36 +1918,12 @@
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 74.45,
+            "price": 94.9,
             "available": true,
-            "gtin": "00064992521110",
-            "exact_product": "3007",
-            "net_weight_kg": 11.4,
-            "variant_label": "Sacco da 11,4 kg",
-            "quantity_verified": true
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "paco:3830",
-          "source": "https://www.pacopetshop.it/it/farmina-nd/3830-farmina-nd-urinary-adult-con-anatra-e-quinoa-per-gatti.htm",
-          "checked_at": "2026-12-03T03:05:44.618373+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "gtin",
-            "weight_kg"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 24.9,
-            "available": true,
-            "gtin": "08010276035820",
-            "exact_product": "3830",
-            "net_weight_kg": 1.5,
-            "variant_label": "Sacco da 1,5 kg",
+            "gtin": "08010276025371",
+            "exact_product": "1354",
+            "net_weight_kg": 12.0,
+            "variant_label": "Sacco da 12 kg",
             "quantity_verified": true
           },
           "detected_discrepancies": []
@@ -2142,155 +1951,9 @@
           "detected_discrepancies": []
         },
         {
-          "id": "paco:5070",
-          "source": "https://www.pacopetshop.it/it/acana/5070-acana-homestead-harvest-per-gatti.htm",
-          "checked_at": "2026-12-03T03:05:44.618373+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "gtin"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 21.19,
-            "available": true,
-            "gtin": "00064992714369",
-            "exact_product": "5070",
-            "net_weight_kg": 1.8,
-            "variant_label": "Sacco da 1,8 kg",
-            "quantity_verified": true
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "paco:2930",
-          "source": "https://www.pacopetshop.it/it/camon/2930-camon-tappetino-igienico-lavabile-riutilizzabile-per-cani-e-gatti.htm",
+          "id": "paco:4111",
+          "source": "https://www.pacopetshop.it/it/edgard-cooper/4111-edgard-e-cooper-crocchette-per-cani-agnello-da-pascolo-barbabietola-e-mirtillo-per-cani.htm",
           "checked_at": "2026-12-03T07:11:26.671536+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "gtin"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 19.9,
-            "available": true,
-            "gtin": "08019808170077",
-            "exact_product": "2930"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "paco:1354",
-          "source": "https://www.pacopetshop.it/it/farmina-vet-life/1354-farmina-vet-life-struvite-per-cani.htm",
-          "checked_at": "2026-12-02T10:59:46.276009+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "gtin"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 94.9,
-            "available": true,
-            "gtin": "08010276025371",
-            "exact_product": "1354",
-            "net_weight_kg": 12.0,
-            "variant_label": "Sacco da 12 kg",
-            "quantity_verified": true
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "paco:815",
-          "source": "https://www.pacopetshop.it/it/royal-canin/815-royal-canin-breed-health-nutrition-golden-retriever-adult-crocchette.htm",
-          "checked_at": "2026-12-03T03:05:44.618373+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "gtin"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 80.43,
-            "available": true,
-            "gtin": "03182550743440",
-            "exact_product": "815",
-            "net_weight_kg": 12.0,
-            "variant_label": "Sacco da 12 kg",
-            "quantity_verified": true
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "paco:5359",
-          "source": "https://www.pacopetshop.it/it/icf/5359-icf-stomodine-gel-per-cani-e-gatti.htm",
-          "checked_at": "2026-12-02T19:15:30.303884+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "gtin"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 12.29,
-            "available": false,
-            "gtin": "08009722000260",
-            "exact_product": "5359",
-            "net_weight_kg": 0.03,
-            "variant_label": "Tubo da 30 gr",
-            "quantity_verified": true
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "paco:987",
-          "source": "https://www.pacopetshop.it/it/royal-canin-v-diet/987-royal-canin-veterinary-diet-calm-crocchette-gatto.htm",
-          "checked_at": "2026-12-01T21:33:24.755210+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "gtin"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 35.18,
-            "available": true,
-            "gtin": "03182550765350",
-            "exact_product": "987",
-            "net_weight_kg": 2.0,
-            "variant_label": "Sacco da 2 kg",
-            "quantity_verified": true
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "paco:3911",
-          "source": "https://www.pacopetshop.it/it/camon/3911-dynamic-dog-pettorina-per-cani-nero.htm",
-          "checked_at": "2026-12-01T21:33:24.755210+00:00",
-          "status": "inconclusive",
-          "compared": [],
-          "discrepancies": [],
-          "reason": "selected_pack_not_bound_to_feed_barcode",
-          "evidence": {},
-          "detected_discrepancies": []
-        },
-        {
-          "id": "paco:6118",
-          "source": "https://www.pacopetshop.it/it/marpet/6118-marpet-lettiera-naturale-per-gatti.htm",
-          "checked_at": "2026-12-02T02:19:26.993003+00:00",
           "status": "inconclusive",
           "compared": [],
           "discrepancies": [],
@@ -2322,9 +1985,9 @@
           "detected_discrepancies": []
         },
         {
-          "id": "paco:5619",
-          "source": "https://www.pacopetshop.it/it/acana/5619-acana-premium-pate-kitten-cibo-umido-per-gattini.htm",
-          "checked_at": "2026-12-01T21:33:24.755210+00:00",
+          "id": "paco:5070",
+          "source": "https://www.pacopetshop.it/it/acana/5070-acana-homestead-harvest-per-gatti.htm",
+          "checked_at": "2026-12-03T03:05:44.618373+00:00",
           "status": "verified",
           "compared": [
             "price",
@@ -2334,12 +1997,147 @@
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 16.79,
+            "price": 21.19,
             "available": true,
-            "gtin": "00064992719791",
-            "exact_product": "5619",
-            "net_weight_kg": 1.02,
-            "variant_label": "12x85 gr",
+            "gtin": "00064992714369",
+            "exact_product": "5070",
+            "net_weight_kg": 1.8,
+            "variant_label": "Sacco da 1,8 kg",
+            "quantity_verified": true
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "paco:5689",
+          "source": "https://www.pacopetshop.it/it/life-dog/5689-life-dog-mixer-crocc-insaporitore-per-crocchette-per-cani.htm",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
+          "status": "inconclusive",
+          "compared": [],
+          "discrepancies": [],
+          "reason": "selected_pack_not_bound_to_feed_barcode",
+          "evidence": {},
+          "detected_discrepancies": []
+        },
+        {
+          "id": "paco:815",
+          "source": "https://www.pacopetshop.it/it/royal-canin/815-royal-canin-breed-health-nutrition-golden-retriever-adult-crocchette.htm",
+          "checked_at": "2026-12-03T03:05:44.618373+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 80.43,
+            "available": true,
+            "gtin": "03182550743440",
+            "exact_product": "815",
+            "net_weight_kg": 12.0,
+            "variant_label": "Sacco da 12 kg",
+            "quantity_verified": true
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "paco:6402",
+          "source": "https://www.pacopetshop.it/it/royal-canin/6402-royal-canin-canine-care-nutrition-maxi-digestive-care-crocchette-cane.htm",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 82.7,
+            "available": true,
+            "gtin": "03182550928687",
+            "exact_product": "6402",
+            "net_weight_kg": 12.0,
+            "variant_label": "Sacco da 12 kg",
+            "quantity_verified": true
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "paco:3007",
+          "source": "https://www.pacopetshop.it/it/acana/3007-acana-dog-adult-large-breed-recipe-per-cani.htm",
+          "checked_at": "2026-12-03T07:11:26.671536+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 74.45,
+            "available": true,
+            "gtin": "00064992521110",
+            "exact_product": "3007",
+            "net_weight_kg": 11.4,
+            "variant_label": "Sacco da 11,4 kg",
+            "quantity_verified": true
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "paco:2930",
+          "source": "https://www.pacopetshop.it/it/camon/2930-camon-tappetino-igienico-lavabile-riutilizzabile-per-cani-e-gatti.htm",
+          "checked_at": "2026-12-03T07:11:26.671536+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 19.9,
+            "available": true,
+            "gtin": "08019808170077",
+            "exact_product": "2930"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "paco:4038",
+          "source": "https://www.pacopetshop.it/it/leonardo/4038-leonardo-finest-selection-cibo-umido-per-gatti.htm",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
+          "status": "inconclusive",
+          "compared": [],
+          "discrepancies": [],
+          "reason": "selected_pack_not_bound_to_feed_barcode",
+          "evidence": {},
+          "detected_discrepancies": []
+        },
+        {
+          "id": "paco:3830",
+          "source": "https://www.pacopetshop.it/it/farmina-nd/3830-farmina-nd-urinary-adult-con-anatra-e-quinoa-per-gatti.htm",
+          "checked_at": "2026-12-03T03:05:44.618373+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin",
+            "weight_kg"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 24.9,
+            "available": true,
+            "gtin": "08010276035820",
+            "exact_product": "3830",
+            "net_weight_kg": 1.5,
+            "variant_label": "Sacco da 1,5 kg",
             "quantity_verified": true
           },
           "detected_discrepancies": []
@@ -2368,54 +2166,9 @@
           "detected_discrepancies": []
         },
         {
-          "id": "paco:4111",
-          "source": "https://www.pacopetshop.it/it/edgard-cooper/4111-edgard-e-cooper-crocchette-per-cani-agnello-da-pascolo-barbabietola-e-mirtillo-per-cani.htm",
-          "checked_at": "2026-12-03T07:11:26.671536+00:00",
-          "status": "inconclusive",
-          "compared": [],
-          "discrepancies": [],
-          "reason": "selected_pack_not_bound_to_feed_barcode",
-          "evidence": {},
-          "detected_discrepancies": []
-        },
-        {
-          "id": "paco:4925",
-          "source": "https://www.pacopetshop.it/it/chicopee/4925-chicopee-holistic-adult-struzzo-e-patate-per-cani.htm",
-          "checked_at": "2026-12-02T02:19:26.993003+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available",
-            "gtin"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 74.9,
-            "available": false,
-            "gtin": "04015598015653",
-            "exact_product": "4925",
-            "net_weight_kg": 12.0,
-            "variant_label": "Sacco da 12 kg",
-            "quantity_verified": true
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "paco:5366",
-          "source": "https://www.pacopetshop.it/it/brit-veterinary-diets/5366-brit-veterinary-diets-diabetes-umido-per-gatti.htm",
-          "checked_at": "2026-12-02T02:19:26.993003+00:00",
-          "status": "inconclusive",
-          "compared": [],
-          "discrepancies": [],
-          "reason": "selected_pack_not_bound_to_feed_barcode",
-          "evidence": {},
-          "detected_discrepancies": []
-        },
-        {
-          "id": "paco:5837",
-          "source": "https://www.pacopetshop.it/it/kattovit/5837-kattovit-urinary-cibo-secco-per-gatti.htm",
-          "checked_at": "2026-12-03T07:11:26.671536+00:00",
+          "id": "paco:4674",
+          "source": "https://www.pacopetshop.it/it/whimzees/4674-whimzees-spazzolino-snack-per-cani-da-masticare.htm",
+          "checked_at": "2026-12-03T15:06:01.132366+00:00",
           "status": "inconclusive",
           "compared": [],
           "discrepancies": [],
@@ -2435,18 +2188,67 @@
           "detected_discrepancies": []
         }
       ],
-      "sample_verified": 14,
+      "sample_verified": 10,
       "sample_inconclusive": 8,
       "sample_discrepancies": 0
     }
   ],
   "repairs": [
     {
-      "id": "bauzaar:56820259127621",
+      "id": "bauzaar:56820265550149",
       "fields": [
         "weight_kg"
       ],
-      "source": "https://www.bauzaar.it/products/oxbow-organic-maedow-hay.js"
+      "source": "https://www.bauzaar.it/products/oxbow-western-timothy.js"
+    },
+    {
+      "id": "bauzaar:56961986855237",
+      "fields": [
+        "weight_kg"
+      ],
+      "source": "https://www.bauzaar.it/products/oxbow-hay-blends.js"
+    },
+    {
+      "id": "bauzaar:56961985544517",
+      "fields": [
+        "weight_kg"
+      ],
+      "source": "https://www.bauzaar.it/products/oxbow-alfalfa-hay.js"
+    },
+    {
+      "id": "bauzaar:56820265517381",
+      "fields": [
+        "weight_kg"
+      ],
+      "source": "https://www.bauzaar.it/products/oxbow-western-timothy.js"
+    },
+    {
+      "id": "bauzaar:56961719697733",
+      "fields": [
+        "weight_kg"
+      ],
+      "source": "https://www.bauzaar.it/products/lettiera-naturale-natural-derma-pet.js"
+    },
+    {
+      "id": "bauzaar:56961166115141",
+      "fields": [
+        "weight_kg"
+      ],
+      "source": "https://www.bauzaar.it/products/cat-e-rina-lettiera-cat-igienica.js"
+    },
+    {
+      "id": "bauzaar:56961717797189",
+      "fields": [
+        "weight_kg"
+      ],
+      "source": "https://www.bauzaar.it/products/lettiera-igienica-bianca-gattiera-petup.js"
+    },
+    {
+      "id": "bauzaar:56961770225989",
+      "fields": [
+        "weight_kg"
+      ],
+      "source": "https://www.bauzaar.it/products/lindocat-advanced-super-premium-multi-cat-lettiera-agglomerante.js"
     },
     {
       "id": "bauzaar:56820096368965",
@@ -2456,20 +2258,6 @@
       "source": "https://www.bauzaar.it/products/versele-laga-morbidovo-pastoncino-morbido-giallo.js"
     },
     {
-      "id": "bauzaar:56820098892101",
-      "fields": [
-        "weight_kg"
-      ],
-      "source": "https://www.bauzaar.it/products/regal-lean-dog-recipe-tacchino-e-riso.js"
-    },
-    {
-      "id": "bauzaar:56961716060485",
-      "fields": [
-        "weight_kg"
-      ],
-      "source": "https://www.bauzaar.it/products/lettiera-ecologica-gattiera-petup.js"
-    },
-    {
       "id": "bauzaar:56961717272901",
       "fields": [
         "weight_kg"
@@ -2477,18 +2265,25 @@
       "source": "https://www.bauzaar.it/products/lettiera-igienica-agglomerante-profumata-bluefresh-petup.js"
     },
     {
-      "id": "bauzaar:56961706066245",
+      "id": "bauzaar:56820098892101",
       "fields": [
         "weight_kg"
       ],
-      "source": "https://www.bauzaar.it/products/lettiera-agglomerante-con-carbone-attivo-catsan-active-fresh.js"
+      "source": "https://www.bauzaar.it/products/regal-lean-dog-recipe-tacchino-e-riso.js"
     },
     {
-      "id": "bauzaar:56961717797189",
+      "id": "bauzaar:56820048396613",
       "fields": [
         "weight_kg"
       ],
-      "source": "https://www.bauzaar.it/products/lettiera-igienica-bianca-gattiera-petup.js"
+      "source": "https://www.bauzaar.it/products/cat-rina-lettiera-al-tofu-con-carboni-attivi.js"
+    },
+    {
+      "id": "bauzaar:56961716060485",
+      "fields": [
+        "weight_kg"
+      ],
+      "source": "https://www.bauzaar.it/products/lettiera-ecologica-gattiera-petup.js"
     },
     {
       "id": "bauzaar:56961717829957",
@@ -2505,25 +2300,53 @@
       "source": "https://www.bauzaar.it/products/mangime-per-tartarughe-d-acqua-dolce-tarta-shrimps-big-aqualovers.js"
     },
     {
-      "id": "bauzaar:56961986855237",
+      "id": "bauzaar:56835245867333",
       "fields": [
         "weight_kg"
       ],
-      "source": "https://www.bauzaar.it/products/oxbow-hay-blends.js"
+      "source": "https://www.bauzaar.it/products/edgard-cooper-cat-adult-grain-free-salmone.js"
     },
     {
-      "id": "bauzaar:56835245769029",
+      "id": "bauzaar:56961706066245",
       "fields": [
         "weight_kg"
       ],
-      "source": "https://www.bauzaar.it/products/edgard-cooper-cat-adult-grain-free-pollo-e-tacchino.js"
+      "source": "https://www.bauzaar.it/products/lettiera-agglomerante-con-carbone-attivo-catsan-active-fresh.js"
     },
     {
-      "id": "bauzaar:56961719697733",
+      "id": "bauzaar:58411845845317",
       "fields": [
         "weight_kg"
       ],
-      "source": "https://www.bauzaar.it/products/lettiera-naturale-natural-derma-pet.js"
+      "source": "https://www.bauzaar.it/products/bunny-fieno-fresco-natura-pura.js"
+    },
+    {
+      "id": "bauzaar:56961527021893",
+      "fields": [
+        "weight_kg"
+      ],
+      "source": "https://www.bauzaar.it/products/hari-tropimix-cockatiels-and-lovebirds.js"
+    },
+    {
+      "id": "bauzaar:56820259127621",
+      "fields": [
+        "weight_kg"
+      ],
+      "source": "https://www.bauzaar.it/products/oxbow-organic-maedow-hay.js"
+    },
+    {
+      "id": "bauzaar:56961772650821",
+      "fields": [
+        "weight_kg"
+      ],
+      "source": "https://www.bauzaar.it/products/lindocat-natural-white.js"
+    },
+    {
+      "id": "bauzaar:56962031976773",
+      "fields": [
+        "weight_kg"
+      ],
+      "source": "https://www.bauzaar.it/products/piccoli-amici-pate-per-uccelli-insettivori.js"
     },
     {
       "id": "bauzaar:58411843322181",
@@ -2540,20 +2363,6 @@
       "source": "https://www.bauzaar.it/products/natural-code-lettiera-bentonite.js"
     },
     {
-      "id": "bauzaar:56961985544517",
-      "fields": [
-        "weight_kg"
-      ],
-      "source": "https://www.bauzaar.it/products/oxbow-alfalfa-hay.js"
-    },
-    {
-      "id": "bauzaar:56961166115141",
-      "fields": [
-        "weight_kg"
-      ],
-      "source": "https://www.bauzaar.it/products/cat-e-rina-lettiera-cat-igienica.js"
-    },
-    {
       "id": "bauzaar:56819870269765",
       "fields": [
         "weight_kg"
@@ -2561,25 +2370,11 @@
       "source": "https://www.bauzaar.it/products/mangime-per-tartarughe-d-acqua-dolce-tarta-gammarus-aqualovers.js"
     },
     {
-      "id": "bauzaar:56820265517381",
+      "id": "bauzaar:56961250951493",
       "fields": [
         "weight_kg"
       ],
-      "source": "https://www.bauzaar.it/products/oxbow-western-timothy.js"
-    },
-    {
-      "id": "bauzaar:56962031976773",
-      "fields": [
-        "weight_kg"
-      ],
-      "source": "https://www.bauzaar.it/products/piccoli-amici-pate-per-uccelli-insettivori.js"
-    },
-    {
-      "id": "bauzaar:56961165099333",
-      "fields": [
-        "weight_kg"
-      ],
-      "source": "https://www.bauzaar.it/products/cat-rina-lettiera-al-tofu-con-carboni-attivi.js"
+      "source": "https://www.bauzaar.it/products/ever-clean-multiple-cat.js"
     },
     {
       "id": "bauzaar:56820048429381",
@@ -2589,18 +2384,18 @@
       "source": "https://www.bauzaar.it/products/cat-rina-lettiera-al-tofu-con-carboni-attivi.js"
     },
     {
-      "id": "bauzaar:56961770094917",
-      "fields": [
-        "weight_kg"
-      ],
-      "source": "https://www.bauzaar.it/products/lindocat-advanced-lettiera-multicat.js"
-    },
-    {
-      "id": "bauzaar:56820048396613",
+      "id": "bauzaar:56961165099333",
       "fields": [
         "weight_kg"
       ],
       "source": "https://www.bauzaar.it/products/cat-rina-lettiera-al-tofu-con-carboni-attivi.js"
+    },
+    {
+      "id": "bauzaar:56835245769029",
+      "fields": [
+        "weight_kg"
+      ],
+      "source": "https://www.bauzaar.it/products/edgard-cooper-cat-adult-grain-free-pollo-e-tacchino.js"
     },
     {
       "id": "bauzaar:56961454833989",
@@ -2610,25 +2405,11 @@
       "source": "https://www.bauzaar.it/products/gimbi-trucioli-di-legno.js"
     },
     {
-      "id": "bauzaar:56835245867333",
+      "id": "bauzaar:56961770094917",
       "fields": [
         "weight_kg"
       ],
-      "source": "https://www.bauzaar.it/products/edgard-cooper-cat-adult-grain-free-salmone.js"
-    },
-    {
-      "id": "bauzaar:56961527021893",
-      "fields": [
-        "weight_kg"
-      ],
-      "source": "https://www.bauzaar.it/products/hari-tropimix-cockatiels-and-lovebirds.js"
-    },
-    {
-      "id": "bauzaar:56961772650821",
-      "fields": [
-        "weight_kg"
-      ],
-      "source": "https://www.bauzaar.it/products/lindocat-natural-white.js"
+      "source": "https://www.bauzaar.it/products/lindocat-advanced-lettiera-multicat.js"
     },
     {
       "id": "webpet:53397704409428",
@@ -2643,6 +2424,13 @@
         "gtin"
       ],
       "source": "https://www.webpet.it/products/aqpond-raybox-sterilizzatrice-per-laghetto-e-acquari.js"
+    },
+    {
+      "id": "webpet:53980748153172",
+      "fields": [
+        "gtin"
+      ],
+      "source": "https://www.webpet.it/products/aqpetfriends-smarty-copridivano-imbottito-impermeabile-trapuntato-diversi-modelli.js"
     },
     {
       "id": "webpet:52569456476500",
@@ -2771,13 +2559,6 @@
       "source": "https://www.webpet.it/products/aqpet-bioneptune-s-250-filtro-interno-250l-h-per-acquari-con-materiali-filtranti.js"
     },
     {
-      "id": "webpet:52569268715860",
-      "fields": [
-        "gtin"
-      ],
-      "source": "https://www.webpet.it/products/aqpet-zen-stone-seiryu-roccia-naturale-per-arredo-in-acquario.js"
-    },
-    {
       "id": "webpet:52569258492244",
       "fields": [
         "gtin"
@@ -2790,13 +2571,6 @@
         "gtin"
       ],
       "source": "https://www.webpet.it/products/aquamedic-mega-mag-puliscivetri-magnetici-per-vetri-acquario.js"
-    },
-    {
-      "id": "webpet:52569166348628",
-      "fields": [
-        "gtin"
-      ],
-      "source": "https://www.webpet.it/products/aqpet-cabinet-120-supporto-in-legno-per-acquari.js"
     },
     {
       "id": "webpet:52569144459604",
@@ -2825,13 +2599,6 @@
         "gtin"
       ],
       "source": "https://www.webpet.it/products/dashi-dogtanian-ciotola-per-cani.js"
-    },
-    {
-      "id": "webpet:52569069715796",
-      "fields": [
-        "gtin"
-      ],
-      "source": "https://www.webpet.it/products/aqpetfriends-ciotola-nature-in-acciaio-inox-con-supporto-in-legno.js"
     },
     {
       "id": "webpet:52569069781332",
@@ -2902,6 +2669,13 @@
         "gtin"
       ],
       "source": "https://www.webpet.it/products/dashi-classy-betty-collare-per-cani.js"
+    },
+    {
+      "id": "webpet:52569023938900",
+      "fields": [
+        "gtin"
+      ],
+      "source": "https://www.webpet.it/products/aqpetfriends-genius-paletta-igienica.js"
     },
     {
       "id": "webpet:52569004835156",
@@ -3128,13 +2902,6 @@
       "source": "https://www.animaliapet.eu/products/dr-zoo-licks-salmone-creamy-snack-per-cani-4x15g.js"
     },
     {
-      "id": "animaliapet:46976547750231",
-      "fields": [
-        "gtin"
-      ],
-      "source": "https://www.animaliapet.eu/products/camon-palla-gomma-piena-o-7cm-gioco-per-cani-e-cuccioli.js"
-    },
-    {
       "id": "animaliapet:50322790744407",
       "fields": [
         "gtin"
@@ -3212,6 +2979,20 @@
       "source": "https://www.animaliapet.eu/products/ferplast-vip-c-25-45-collare-marrone-in-cuoio-per-cani.js"
     },
     {
+      "id": "animaliapet:46976728695127",
+      "fields": [
+        "gtin"
+      ],
+      "source": "https://www.animaliapet.eu/products/ferplast-daytona-p-cross-nero-m-l-pettorina-per-cani.js"
+    },
+    {
+      "id": "animaliapet:46976727548247",
+      "fields": [
+        "gtin"
+      ],
+      "source": "https://www.animaliapet.eu/products/ferplast-daytona-p-cross-nero-xs-pettorina-per-cani.js"
+    },
+    {
       "id": "animaliapet:46976615973207",
       "fields": [
         "gtin"
@@ -3247,11 +3028,25 @@
       "source": "https://www.animaliapet.eu/products/gimcat-nutri-pockets-catnip-e-multivitamine-60g-snack-per-gatti.js"
     },
     {
+      "id": "animaliapet:47782258016599",
+      "fields": [
+        "gtin"
+      ],
+      "source": "https://www.animaliapet.eu/products/mordo-coffee-wood-xs-10-12cm-20-30g-snack-cani.js"
+    },
+    {
       "id": "animaliapet:47635457573207",
       "fields": [
         "gtin"
       ],
       "source": "https://www.animaliapet.eu/products/colley-ciotola-in-acciaio-nera-con-zampa-rosa-1200ml-per-cani-e-gatti.js"
+    },
+    {
+      "id": "animaliapet:46976626426199",
+      "fields": [
+        "gtin"
+      ],
+      "source": "https://www.animaliapet.eu/products/ferribiella-ciotola-saturno-in-plastica-s-450ml-per-cani-e-gatti.js"
     },
     {
       "id": "animaliapet:46976687538519",
@@ -3282,6 +3077,13 @@
       "source": "https://www.animaliapet.eu/products/trixie-babbo-natale-peluche-con-squittio-54cm-peluche-per-cani.js"
     },
     {
+      "id": "animaliapet:47307243225431",
+      "fields": [
+        "gtin"
+      ],
+      "source": "https://www.animaliapet.eu/products/trixie-bradipo-di-natale-peluche-corda-30cm-peluche-per-cani.js"
+    },
+    {
       "id": "animaliapet:47181628211543",
       "fields": [
         "gtin"
@@ -3294,6 +3096,13 @@
         "gtin"
       ],
       "source": "https://www.animaliapet.eu/products/airyvest-pet-house-cuccia-multiuso-2in1-tg-s-blue-per-cani-e-gatti.js"
+    },
+    {
+      "id": "animaliapet:46976672956759",
+      "fields": [
+        "gtin"
+      ],
+      "source": "https://www.animaliapet.eu/products/tre-ponti-pettorina-easy-fit-rete-mimetico-verde-mis-1-5-cani-e-cuccioli.js"
     },
     {
       "id": "animaliapet:46976650019159",
@@ -3331,12 +3140,20 @@
       "source": "https://www.animaliapet.eu/products/monge-dog-natural-pollo-con-manzo-lattina-95g-cani-adulti.js"
     },
     {
-      "id": "paco:5134",
+      "id": "paco:4871",
       "fields": [
         "gtin",
         "weight_kg"
       ],
-      "source": "https://www.pacopetshop.it/it/naturina/5134-naturina-elite-adult-coat-plus-grain-free-con-salmone-per-cani.htm"
+      "source": "https://www.pacopetshop.it/it/natural-code/4871-natural-code-dog-umido-in-bustine-per-cani.htm"
+    },
+    {
+      "id": "paco:4897",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/veg-vegan-ethical-gourmet/4897-veg-vegan-cat-crocchette-vegetali-complete-per-gatti.htm"
     },
     {
       "id": "paco:5723",
@@ -3355,6 +3172,38 @@
       "source": "https://www.pacopetshop.it/it/terra-canis/4821-terra-canis-canireo-al-pollo-per-cani.htm"
     },
     {
+      "id": "paco:4731",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/lily-s-kitchen/4731-lily-s-kitchen-anatra-salmone-e-cervo-wild-woodland-per-cani.htm"
+    },
+    {
+      "id": "paco:1354",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/farmina-vet-life/1354-farmina-vet-life-struvite-per-cani.htm"
+    },
+    {
+      "id": "paco:3103",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/orme-naturali/3103-orme-naturali-aequilibriavet-sospensione-orale-per-cani-e-gatti.htm"
+    },
+    {
+      "id": "paco:5056",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/primordial/5056-primordial-crocchette-grain-free-pollo-e-pesce-per-cani-cuccioli.htm"
+    },
+    {
       "id": "paco:6151",
       "fields": [
         "gtin",
@@ -3363,12 +3212,108 @@
       "source": "https://www.pacopetshop.it/it/aldog/6151-aldog-super-premium-lamb-adult-mini-con-agnello-e-riso-per-cani-small.htm"
     },
     {
-      "id": "paco:3007",
+      "id": "paco:4699",
       "fields": [
         "gtin",
         "weight_kg"
       ],
-      "source": "https://www.pacopetshop.it/it/acana/3007-acana-dog-adult-large-breed-recipe-per-cani.htm"
+      "source": "https://www.pacopetshop.it/it/marpet/4699-aequilibriavet-struvite-cibo-umido-per-gatti.htm"
+    },
+    {
+      "id": "paco:86",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/royal-canin-v-diet/86-royal-canin-veterinary-diet-hypoallergenic-crocchette-gatto.htm"
+    },
+    {
+      "id": "paco:987",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/royal-canin-v-diet/987-royal-canin-veterinary-diet-calm-crocchette-gatto.htm"
+    },
+    {
+      "id": "paco:5619",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/acana/5619-acana-premium-pate-kitten-cibo-umido-per-gattini.htm"
+    },
+    {
+      "id": "paco:6402",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/royal-canin/6402-royal-canin-canine-care-nutrition-maxi-digestive-care-crocchette-cane.htm"
+    },
+    {
+      "id": "paco:6409",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/royal-canin/6409-royal-canin-feline-care-nutrition-appetite-control-care-crocchette-gatto.htm"
+    },
+    {
+      "id": "paco:6414",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/royal-canin/6414-royal-canin-veterinary-diet-gastrointestinal-high-fibre-bocconcini-cane.htm"
+    },
+    {
+      "id": "paco:5264",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/drn/5264-drn-solo-quaglia-per-cani-e-gatti-.htm"
+    },
+    {
+      "id": "paco:3895",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/camon/3895-bauveg-snack-senza-cereali-per-cani.htm"
+    },
+    {
+      "id": "paco:6196",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/natural-code/6196-natural-code-k31-training-snack-per-cani.htm"
+    },
+    {
+      "id": "paco:5134",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/naturina/5134-naturina-elite-adult-coat-plus-grain-free-con-salmone-per-cani.htm"
+    },
+    {
+      "id": "paco:5160",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/monge/5160-monge-bwild-terrine-grain-free-cibo-umido-per-gatti.htm"
+    },
+    {
+      "id": "paco:5676",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/farmina-vet-life/5676-farmina-vet-life-obesity-cibo-umido-per-gatti.htm"
     },
     {
       "id": "paco:3851",
@@ -3387,6 +3332,14 @@
       "source": "https://www.pacopetshop.it/it/drclauder-s/6237-drclauders-hyposensitive-cervo-e-patate-cibo-secco-per-cani-adulti.htm"
     },
     {
+      "id": "paco:4925",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/chicopee/4925-chicopee-holistic-adult-struzzo-e-patate-per-cani.htm"
+    },
+    {
       "id": "paco:6068",
       "fields": [
         "gtin",
@@ -3395,139 +3348,19 @@
       "source": "https://www.pacopetshop.it/it/naxos/6068-naxos-wellness-valle-bruna-con-manzo-bufalo-e-agnello-adult-maxi-per-cani.htm"
     },
     {
-      "id": "paco:5264",
-      "fields": [
-        "gtin",
-        "weight_kg"
-      ],
-      "source": "https://www.pacopetshop.it/it/drn/5264-drn-solo-quaglia-per-cani-e-gatti-.htm"
-    },
-    {
-      "id": "paco:1354",
-      "fields": [
-        "gtin",
-        "weight_kg"
-      ],
-      "source": "https://www.pacopetshop.it/it/farmina-vet-life/1354-farmina-vet-life-struvite-per-cani.htm"
-    },
-    {
-      "id": "paco:5270",
-      "fields": [
-        "gtin",
-        "weight_kg"
-      ],
-      "source": "https://www.pacopetshop.it/it/drn/5270-drn-solo-tacchino-per-cani-e-gatti.htm"
-    },
-    {
-      "id": "paco:6409",
-      "fields": [
-        "gtin",
-        "weight_kg"
-      ],
-      "source": "https://www.pacopetshop.it/it/royal-canin/6409-royal-canin-feline-care-nutrition-appetite-control-care-crocchette-gatto.htm"
-    },
-    {
-      "id": "paco:86",
-      "fields": [
-        "gtin",
-        "weight_kg"
-      ],
-      "source": "https://www.pacopetshop.it/it/royal-canin-v-diet/86-royal-canin-veterinary-diet-hypoallergenic-crocchette-gatto.htm"
-    },
-    {
-      "id": "paco:5160",
-      "fields": [
-        "gtin",
-        "weight_kg"
-      ],
-      "source": "https://www.pacopetshop.it/it/monge/5160-monge-bwild-terrine-grain-free-cibo-umido-per-gatti.htm"
-    },
-    {
-      "id": "paco:987",
-      "fields": [
-        "gtin",
-        "weight_kg"
-      ],
-      "source": "https://www.pacopetshop.it/it/royal-canin-v-diet/987-royal-canin-veterinary-diet-calm-crocchette-gatto.htm"
-    },
-    {
-      "id": "paco:6414",
-      "fields": [
-        "gtin",
-        "weight_kg"
-      ],
-      "source": "https://www.pacopetshop.it/it/royal-canin/6414-royal-canin-veterinary-diet-gastrointestinal-high-fibre-bocconcini-cane.htm"
-    },
-    {
-      "id": "paco:5676",
-      "fields": [
-        "gtin",
-        "weight_kg"
-      ],
-      "source": "https://www.pacopetshop.it/it/farmina-vet-life/5676-farmina-vet-life-obesity-cibo-umido-per-gatti.htm"
-    },
-    {
-      "id": "paco:3895",
-      "fields": [
-        "gtin",
-        "weight_kg"
-      ],
-      "source": "https://www.pacopetshop.it/it/camon/3895-bauveg-snack-senza-cereali-per-cani.htm"
-    },
-    {
-      "id": "paco:4731",
-      "fields": [
-        "gtin",
-        "weight_kg"
-      ],
-      "source": "https://www.pacopetshop.it/it/lily-s-kitchen/4731-lily-s-kitchen-anatra-salmone-e-cervo-wild-woodland-per-cani.htm"
-    },
-    {
       "id": "paco:4145",
       "fields": [
         "gtin",
         "weight_kg"
       ],
       "source": "https://www.pacopetshop.it/it/brit-fresh/4145-brit-fresh-puppy-large-manzo-con-zucca-per-cuccioli.htm"
-    },
-    {
-      "id": "paco:4871",
-      "fields": [
-        "gtin",
-        "weight_kg"
-      ],
-      "source": "https://www.pacopetshop.it/it/natural-code/4871-natural-code-dog-umido-in-bustine-per-cani.htm"
-    },
-    {
-      "id": "paco:3103",
-      "fields": [
-        "gtin",
-        "weight_kg"
-      ],
-      "source": "https://www.pacopetshop.it/it/orme-naturali/3103-orme-naturali-aequilibriavet-sospensione-orale-per-cani-e-gatti.htm"
-    },
-    {
-      "id": "paco:4897",
-      "fields": [
-        "gtin",
-        "weight_kg"
-      ],
-      "source": "https://www.pacopetshop.it/it/veg-vegan-ethical-gourmet/4897-veg-vegan-cat-crocchette-vegetali-complete-per-gatti.htm"
-    },
-    {
-      "id": "paco:5056",
-      "fields": [
-        "gtin",
-        "weight_kg"
-      ],
-      "source": "https://www.pacopetshop.it/it/primordial/5056-primordial-crocchette-grain-free-pollo-e-pesce-per-cani-cuccioli.htm"
     }
   ],
   "commercial_suppression": {
-    "checked_at": "2026-12-03T07:11:26.671536+00:00",
+    "checked_at": "2026-12-03T15:06:01.132366+00:00",
     "evidence_max_age_hours": 24,
-    "input_offers": 18010,
-    "published_offers": 18010,
+    "input_offers": 18015,
+    "published_offers": 18015,
     "withheld": [],
     "method": "Only exact-identity price/stock contradictions, or API-confirmed missing variants corroborated by the exact main product HTML, with matching source and row fingerprint, verified within 24 hours. Raw fields are retained here without rewriting. No Amazon evidence is collected or applied. Expiry or a changed row requires a new check; uncorroborated absence and inconclusive evidence are not contradictions."
   }
