@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T14:59:22.163769+00:00",
+  "generated_at": "2026-12-05T20:27:42.661344+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
@@ -7,10 +7,10 @@
   "at_target": 5,
   "with_third_store_lead": 38,
   "categories": {
-    "umido": 129,
-    "crocchette": 114,
+    "umido": 128,
+    "crocchette": 117,
     "lettiere": 8,
-    "snack": 49
+    "snack": 47
   },
   "priority_offer_ids": [
     "animaliapet:46976533692759",
@@ -112,7 +112,6 @@
     "animaliapet:47403696030039",
     "animaliapet:47555389129047",
     "animaliapet:47739940831575",
-    "animaliapet:47844597727575",
     "animaliapet:48188453060951",
     "animaliapet:48188458041687",
     "animaliapet:48254980784471",
@@ -272,6 +271,8 @@
     "bauzaar:56961696661829",
     "bauzaar:56961706066245",
     "bauzaar:56961716584773",
+    "bauzaar:56961727496517",
+    "bauzaar:56961728381253",
     "bauzaar:56961730511173",
     "bauzaar:56961731658053",
     "bauzaar:56961733493061",
@@ -327,6 +328,7 @@
     "bauzaar:57296531980613",
     "bauzaar:57296532144453",
     "bauzaar:57336637194565",
+    "bauzaar:57356130746693",
     "bauzaar:57356131074373",
     "bauzaar:57356131991877",
     "bauzaar:57356132122949",
@@ -447,7 +449,6 @@
     "isola-dei-tesori:000150008",
     "isola-dei-tesori:000150011",
     "isola-dei-tesori:000150012",
-    "isola-dei-tesori:000150032",
     "isola-dei-tesori:000150078",
     "isola-dei-tesori:000150079",
     "isola-dei-tesori:000150080",
@@ -567,10 +568,13 @@
     "paco:6071",
     "paco:6076",
     "paco:6140",
+    "paco:6142",
     "paco:6144",
     "paco:6149",
     "paco:6182",
     "paco:62",
+    "paco:6225",
+    "paco:6226",
     "paco:6230",
     "paco:6231",
     "paco:6358",
@@ -5594,26 +5598,6 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
-      "product_id": "p-7bdf216a89e52fc621c9",
-      "name": "DRN Solo Quaglia Per Cani E Gatti · 8x100 gr",
-      "brand": "DRN",
-      "category": "umido",
-      "species": "cane e gatto",
-      "format": "800 g",
-      "url": "https://offerte4zampe.it/prodotto/drn-solo-quaglia-per-cani-e-gatti-8x100-gr-08032644300040-c621c9",
-      "verified_shops": 1,
-      "target_shops": 3,
-      "missing_shops": 2,
-      "offer_ids": [
-        "paco:5264"
-      ],
-      "candidate_offer_ids": [
-        "bauzaar:56820104495429"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
       "product_id": "p-bf7b7bac807919058d63",
       "name": "DRN Solo Salmone Per Cani E Gatti · 8x100 gr",
       "brand": "DRN",
@@ -5992,46 +5976,6 @@
       ],
       "candidate_offer_ids": [
         "paco:2664"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-e2e4c2418960cc9b7ed4",
-      "name": "Gimcat Nutri Pockets con Catnip 60g Snack per Gatti",
-      "brand": "Gimborn",
-      "category": "snack",
-      "species": "gatto",
-      "format": "60 g",
-      "url": "https://offerte4zampe.it/prodotto/gimcat-nutri-pockets-con-catnip-60g-snack-per-gatti-04002064400723-9b7ed4",
-      "verified_shops": 1,
-      "target_shops": 3,
-      "missing_shops": 2,
-      "offer_ids": [
-        "animaliapet:47844597727575"
-      ],
-      "candidate_offer_ids": [
-        "isola-dei-tesori:000150032"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-f92c407859fa0f00cf3d",
-      "name": "GimCat Nutri Pocket Catnip&Menta 60 g",
-      "brand": "GimCat",
-      "category": "snack",
-      "species": "gatto",
-      "format": "60 g",
-      "url": "https://offerte4zampe.it/prodotto/gimcat-nutri-pocket-catnip-menta-60-g-04002064400723-00cf3d",
-      "verified_shops": 1,
-      "target_shops": 3,
-      "missing_shops": 2,
-      "offer_ids": [
-        "isola-dei-tesori:000150032"
-      ],
-      "candidate_offer_ids": [
-        "animaliapet:47844597727575"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
@@ -6472,6 +6416,66 @@
       ],
       "candidate_offer_ids": [
         "paco:5167"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-e840f5e455e74d740399",
+      "name": "Leonardo Cat food Adult Duck ricco di Anatra 7,5 kg",
+      "brand": "Leonardo",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "7,5 kg",
+      "url": "https://offerte4zampe.it/prodotto/leonardo-adult-classic-anatra-cibo-secco-per-gatti-sacco-da-7-5-kg-04002633758323-740399",
+      "verified_shops": 1,
+      "target_shops": 3,
+      "missing_shops": 2,
+      "offer_ids": [
+        "bauzaar:57356130746693"
+      ],
+      "candidate_offer_ids": [
+        "paco:6142"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-0f49591e6504853a6689",
+      "name": "Lev Cat Adult Serilised Anatra 1,5 kg",
+      "brand": "Lev",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "1,5 kg",
+      "url": "https://offerte4zampe.it/prodotto/lev-cat-adult-serilised-anatra-1-5-kg-1-5kg-09120067440296-3a6689",
+      "verified_shops": 1,
+      "target_shops": 3,
+      "missing_shops": 2,
+      "offer_ids": [
+        "bauzaar:56961727496517"
+      ],
+      "candidate_offer_ids": [
+        "paco:6225"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-75496583e1dc8188914d",
+      "name": "Lev Cat Adult Serilised Pollo e Tacchino 1,5 kg",
+      "brand": "Lev",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "1,5 kg",
+      "url": "https://offerte4zampe.it/prodotto/lev-cat-adult-serilised-pollo-e-tacchino-1-5-kg-scadenza-30-10-2026-09120067440289-88914d",
+      "verified_shops": 1,
+      "target_shops": 3,
+      "missing_shops": 2,
+      "offer_ids": [
+        "bauzaar:56961728381253"
+      ],
+      "candidate_offer_ids": [
+        "paco:6226"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
