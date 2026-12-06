@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T15:02:13.461147+00:00",
+  "generated_at": "2026-12-06T20:28:42.170928+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
@@ -7,10 +7,10 @@
   "at_target": 5,
   "with_third_store_lead": 37,
   "categories": {
-    "umido": 127,
+    "umido": 128,
     "crocchette": 116,
-    "snack": 49,
-    "lettiere": 8
+    "lettiere": 8,
+    "snack": 48
   },
   "priority_offer_ids": [
     "animaliapet:46976533692759",
@@ -61,8 +61,9 @@
     "animaliapet:46976602571095",
     "animaliapet:46976606601559",
     "animaliapet:46976631013719",
-    "animaliapet:46976631308631",
     "animaliapet:46976632488279",
+    "animaliapet:46976639435095",
+    "animaliapet:46976645136727",
     "animaliapet:46976649724247",
     "animaliapet:46976656310615",
     "animaliapet:46976657031511",
@@ -121,7 +122,6 @@
     "animaliapet:50442302816599",
     "animaliapet:50442319462743",
     "animaliapet:50442349183319",
-    "animaliapet:50451624657239",
     "animaliapet:51865136136535",
     "animaliapet:51865187385687",
     "animaliapet:52116099727703",
@@ -200,7 +200,6 @@
     "bauzaar:56820268400965",
     "bauzaar:56820269351237",
     "bauzaar:56820299465029",
-    "bauzaar:56820299530565",
     "bauzaar:56820299661637",
     "bauzaar:56820401471813",
     "bauzaar:56820407632197",
@@ -302,12 +301,13 @@
     "bauzaar:56962044821829",
     "bauzaar:56962045804869",
     "bauzaar:56962084766021",
+    "bauzaar:56962086109509",
     "bauzaar:56962086830405",
     "bauzaar:56962088304965",
     "bauzaar:56962088829253",
+    "bauzaar:56962089255237",
     "bauzaar:56962091057477",
     "bauzaar:56962093908293",
-    "bauzaar:56962094498117",
     "bauzaar:56962130051397",
     "bauzaar:56962141454661",
     "bauzaar:56962141552965",
@@ -443,6 +443,7 @@
     "isola-dei-tesori:000143979",
     "isola-dei-tesori:000143980",
     "isola-dei-tesori:000144422",
+    "isola-dei-tesori:000146125",
     "isola-dei-tesori:000150008",
     "isola-dei-tesori:000150011",
     "isola-dei-tesori:000150012",
@@ -570,16 +571,16 @@
     "paco:6225",
     "paco:6230",
     "paco:6231",
+    "paco:6357",
     "paco:6358",
+    "paco:6369",
     "paco:6381",
-    "paco:6383",
     "paco:718",
     "paco:88",
     "paco:882",
     "paco:955",
     "paco:961",
     "paco:964",
-    "paco:965",
     "paco:966",
     "webpet:52568955552084",
     "webpet:52568971936084",
@@ -1054,27 +1055,6 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
-      "product_id": "p-020ee6e13fdcbebb98e7",
-      "name": "Royal Canin Gastrointestinal Moderate Calorie 2Kg Crocchette Gatti Adulti",
-      "brand": "Royal Canin",
-      "category": "crocchette",
-      "species": "gatto",
-      "format": "2 kg",
-      "url": "https://offerte4zampe.it/prodotto/royal-canin-gastrointestinal-moderate-calorie-2kg-crocchette-gatti-adulti-03182550771290-bb98e7",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "animaliapet:46976631308631",
-        "bauzaar:56820299530565"
-      ],
-      "candidate_offer_ids": [
-        "paco:965"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
       "product_id": "p-03b22452d20253955751",
       "name": "Royal Canin Veterinary Diet Dog Hypoallergenic 400 g",
       "brand": "Royal Canin",
@@ -1112,6 +1092,27 @@
       ],
       "candidate_offer_ids": [
         "paco:310"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-11088e1dc3dabc401f25",
+      "name": "Royal Canin Veterinary Diet Renal Canine 1,5 kg",
+      "brand": "Royal Canin",
+      "category": "crocchette",
+      "species": "cane",
+      "format": "1,5 kg",
+      "url": "https://offerte4zampe.it/prodotto/royal-canin-renal-small-dog-1-5kg-crocchette-cani-mini-adult-03182550915359-401f25",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "bauzaar:56962089255237",
+        "animaliapet:46976639435095"
+      ],
+      "candidate_offer_ids": [
+        "paco:6357"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
@@ -1264,6 +1265,28 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
+      "product_id": "p-8556c7fe311de009b9ea",
+      "name": "Royal Canin Veterinary Diet Cat Diabetic 12x85 g",
+      "brand": "Royal Canin",
+      "category": "umido",
+      "species": "gatto",
+      "format": "1,02 kg",
+      "url": "https://offerte4zampe.it/prodotto/royal-canin-veterinary-diet-cat-diabetic-12x85-g-09003579011980-09b9ea",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "isola-dei-tesori:000146125",
+        "bauzaar:56962086109509"
+      ],
+      "candidate_offer_ids": [
+        "animaliapet:46976645136727",
+        "paco:6369"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
       "product_id": "p-a221c80cc4bce4d10bb8",
       "name": "Royal Canin Recovery 195g Lattina Cani e Gatti",
       "brand": "Royal Canin",
@@ -1344,27 +1367,6 @@
       ],
       "candidate_offer_ids": [
         "paco:62"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-c432a753f452ecbda953",
-      "name": "Royal Canin Treats Urinary 230g Snack Cani",
-      "brand": "Royal Canin",
-      "category": "snack",
-      "species": "cane",
-      "format": "230 g",
-      "url": "https://offerte4zampe.it/prodotto/royal-canin-treats-urinary-230g-snack-cani-03182551063363-bda953",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "animaliapet:50451624657239",
-        "bauzaar:56962094498117"
-      ],
-      "candidate_offer_ids": [
-        "paco:6383"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
