@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T07:27:38.969969+00:00",
+  "generated_at": "2026-12-06T15:02:13.461147+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
@@ -8,9 +8,9 @@
   "with_third_store_lead": 37,
   "categories": {
     "umido": 127,
-    "crocchette": 117,
-    "lettiere": 8,
-    "snack": 48
+    "crocchette": 116,
+    "snack": 49,
+    "lettiere": 8
   },
   "priority_offer_ids": [
     "animaliapet:46976533692759",
@@ -46,10 +46,8 @@
     "animaliapet:46976574882135",
     "animaliapet:46976576454999",
     "animaliapet:46976577077591",
-    "animaliapet:46976577667415",
     "animaliapet:46976581042519",
     "animaliapet:46976581566807",
-    "animaliapet:46976582320471",
     "animaliapet:46976583958871",
     "animaliapet:46976584810839",
     "animaliapet:46976584876375",
@@ -63,6 +61,7 @@
     "animaliapet:46976602571095",
     "animaliapet:46976606601559",
     "animaliapet:46976631013719",
+    "animaliapet:46976631308631",
     "animaliapet:46976632488279",
     "animaliapet:46976649724247",
     "animaliapet:46976656310615",
@@ -122,6 +121,7 @@
     "animaliapet:50442302816599",
     "animaliapet:50442319462743",
     "animaliapet:50442349183319",
+    "animaliapet:50451624657239",
     "animaliapet:51865136136535",
     "animaliapet:51865187385687",
     "animaliapet:52116099727703",
@@ -200,8 +200,8 @@
     "bauzaar:56820268400965",
     "bauzaar:56820269351237",
     "bauzaar:56820299465029",
+    "bauzaar:56820299530565",
     "bauzaar:56820299661637",
-    "bauzaar:56820304904517",
     "bauzaar:56820401471813",
     "bauzaar:56820407632197",
     "bauzaar:56820410843461",
@@ -211,7 +211,6 @@
     "bauzaar:56820411203909",
     "bauzaar:56820418150725",
     "bauzaar:56820420149573",
-    "bauzaar:56820423000389",
     "bauzaar:56820425916741",
     "bauzaar:56820434469189",
     "bauzaar:56820436042053",
@@ -308,6 +307,7 @@
     "bauzaar:56962088829253",
     "bauzaar:56962091057477",
     "bauzaar:56962093908293",
+    "bauzaar:56962094498117",
     "bauzaar:56962130051397",
     "bauzaar:56962141454661",
     "bauzaar:56962141552965",
@@ -518,7 +518,6 @@
     "paco:4820",
     "paco:4821",
     "paco:4902",
-    "paco:50",
     "paco:5045",
     "paco:5046",
     "paco:5047",
@@ -573,13 +572,14 @@
     "paco:6231",
     "paco:6358",
     "paco:6381",
+    "paco:6383",
     "paco:718",
     "paco:88",
     "paco:882",
-    "paco:923",
     "paco:955",
     "paco:961",
     "paco:964",
+    "paco:965",
     "paco:966",
     "webpet:52568955552084",
     "webpet:52568971936084",
@@ -1054,6 +1054,27 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
+      "product_id": "p-020ee6e13fdcbebb98e7",
+      "name": "Royal Canin Gastrointestinal Moderate Calorie 2Kg Crocchette Gatti Adulti",
+      "brand": "Royal Canin",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "2 kg",
+      "url": "https://offerte4zampe.it/prodotto/royal-canin-gastrointestinal-moderate-calorie-2kg-crocchette-gatti-adulti-03182550771290-bb98e7",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "animaliapet:46976631308631",
+        "bauzaar:56820299530565"
+      ],
+      "candidate_offer_ids": [
+        "paco:965"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
       "product_id": "p-03b22452d20253955751",
       "name": "Royal Canin Veterinary Diet Dog Hypoallergenic 400 g",
       "brand": "Royal Canin",
@@ -1328,43 +1349,22 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
-      "product_id": "p-d1a73a87d28548390293",
-      "name": "Royal Canin Hepatic 1.5Kg Crocchette Cani",
+      "product_id": "p-c432a753f452ecbda953",
+      "name": "Royal Canin Treats Urinary 230g Snack Cani",
       "brand": "Royal Canin",
-      "category": "crocchette",
+      "category": "snack",
       "species": "cane",
-      "format": "1,5 kg",
-      "url": "https://offerte4zampe.it/prodotto/royal-canin-hepatic-1-5kg-crocchette-cani-03182550771719-390293",
+      "format": "230 g",
+      "url": "https://offerte4zampe.it/prodotto/royal-canin-treats-urinary-230g-snack-cani-03182551063363-bda953",
       "verified_shops": 2,
       "target_shops": 3,
       "missing_shops": 1,
       "offer_ids": [
-        "animaliapet:46976577667415",
-        "bauzaar:56820304904517"
+        "animaliapet:50451624657239",
+        "bauzaar:56962094498117"
       ],
       "candidate_offer_ids": [
-        "paco:50"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-d21e6f197b3d1ddc6e74",
-      "name": "Royal Canin Sterilised 37 Cat Food 400 g · 0,4kg",
-      "brand": "Royal Canin",
-      "category": "crocchette",
-      "species": "gatto",
-      "format": "400 g",
-      "url": "https://offerte4zampe.it/prodotto/royal-canin-sterilised-37-cat-food-400-g-0-4kg-03182550737555-dc6e74",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "bauzaar:56820423000389",
-        "animaliapet:46976582320471"
-      ],
-      "candidate_offer_ids": [
-        "paco:923"
+        "paco:6383"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
