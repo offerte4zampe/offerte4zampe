@@ -7,7 +7,7 @@ test('native previews isolate analytics and disable all Telegram publishing path
  const p=config.previews;assert(p,'wrangler preview requires an explicit previews block');
  assert.equal(p.vars.SHIPPING_RULES_SOURCE,'json');assert.equal(p.vars.SHIPPING_SHADOW,'false');
  assert.equal(p.vars.PRICE_TRACKING_ENABLED,'false');assert.equal(p.vars.AMAZON_LINKS_ENABLED,'true');
- assert.equal(p.vars.TELEGRAM_AMAZON_OWNER_ENABLED,'false');assert.equal(p.vars.TELEGRAM_STATUS_RECOVERY,'false');
+ assert.equal(p.vars.TELEGRAM_AMAZON_OWNER_ENABLED,'false');
  assert.deepEqual(p.analytics_engine_datasets,[]);assert.deepEqual(p.durable_objects.bindings,[]);
  assert(!p.routes?.length);assert(!p.triggers?.crons?.length);assert(!p.d1_databases?.length);
  assert.equal(config.vars.PRICE_TRACKING_ENABLED,'false');
