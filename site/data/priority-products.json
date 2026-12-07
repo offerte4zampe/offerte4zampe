@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T07:02:40.198352+00:00",
+  "generated_at": "2026-12-07T08:02:59.032097+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
@@ -46,9 +46,10 @@
     "animaliapet:46976574882135",
     "animaliapet:46976576454999",
     "animaliapet:46976577077591",
+    "animaliapet:46976577667415",
     "animaliapet:46976581042519",
     "animaliapet:46976581566807",
-    "animaliapet:46976581763415",
+    "animaliapet:46976582320471",
     "animaliapet:46976583958871",
     "animaliapet:46976584810839",
     "animaliapet:46976584876375",
@@ -62,7 +63,6 @@
     "animaliapet:46976602571095",
     "animaliapet:46976606601559",
     "animaliapet:46976631013719",
-    "animaliapet:46976631308631",
     "animaliapet:46976632488279",
     "animaliapet:46976649724247",
     "animaliapet:46976656310615",
@@ -200,8 +200,8 @@
     "bauzaar:56820268400965",
     "bauzaar:56820269351237",
     "bauzaar:56820299465029",
-    "bauzaar:56820299530565",
     "bauzaar:56820299661637",
+    "bauzaar:56820304904517",
     "bauzaar:56820401471813",
     "bauzaar:56820407632197",
     "bauzaar:56820410843461",
@@ -211,6 +211,7 @@
     "bauzaar:56820411203909",
     "bauzaar:56820418150725",
     "bauzaar:56820420149573",
+    "bauzaar:56820423000389",
     "bauzaar:56820425916741",
     "bauzaar:56820434469189",
     "bauzaar:56820436042053",
@@ -376,7 +377,6 @@
     "bauzaar:58411853152581",
     "bauzaar:58411853185349",
     "bauzaar:58411853939013",
-    "bauzaar:58411854496069",
     "bauzaar:58411854594373",
     "bauzaar:58411855348037",
     "bauzaar:58411855806789",
@@ -517,6 +517,7 @@
     "paco:4820",
     "paco:4821",
     "paco:4902",
+    "paco:50",
     "paco:5045",
     "paco:5046",
     "paco:5047",
@@ -570,14 +571,13 @@
     "paco:6231",
     "paco:6358",
     "paco:6381",
-    "paco:6395",
     "paco:718",
     "paco:88",
     "paco:882",
+    "paco:923",
     "paco:955",
     "paco:961",
     "paco:964",
-    "paco:965",
     "paco:966",
     "webpet:52568955552084",
     "webpet:52568971936084",
@@ -1052,27 +1052,6 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
-      "product_id": "p-020ee6e13fdcbebb98e7",
-      "name": "Royal Canin Gastrointestinal Moderate Calorie 2Kg Crocchette Gatti Adulti",
-      "brand": "Royal Canin",
-      "category": "crocchette",
-      "species": "gatto",
-      "format": "2 kg",
-      "url": "https://offerte4zampe.it/prodotto/royal-canin-gastrointestinal-moderate-calorie-2kg-crocchette-gatti-adulti-03182550771290-bb98e7",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "animaliapet:46976631308631",
-        "bauzaar:56820299530565"
-      ],
-      "candidate_offer_ids": [
-        "paco:965"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
       "product_id": "p-03b22452d20253955751",
       "name": "Royal Canin Veterinary Diet Dog Hypoallergenic 400 g",
       "brand": "Royal Canin",
@@ -1262,27 +1241,6 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
-      "product_id": "p-8099ba6d47ac0c592333",
-      "name": "Royal Canin Extra-Small Puppy 1,5 kg",
-      "brand": "Royal Canin",
-      "category": "crocchette",
-      "species": "cane",
-      "format": "1,5 kg",
-      "url": "https://offerte4zampe.it/prodotto/royal-canin-extra-small-puppy-1-5-kg-1-5kg-03182550793612-592333",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "bauzaar:58411854496069",
-        "animaliapet:46976581763415"
-      ],
-      "candidate_offer_ids": [
-        "paco:6395"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
       "product_id": "p-a221c80cc4bce4d10bb8",
       "name": "Royal Canin Recovery 195g Lattina Cani e Gatti",
       "brand": "Royal Canin",
@@ -1363,6 +1321,48 @@
       ],
       "candidate_offer_ids": [
         "paco:62"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-d1a73a87d28548390293",
+      "name": "Royal Canin Hepatic 1.5Kg Crocchette Cani",
+      "brand": "Royal Canin",
+      "category": "crocchette",
+      "species": "cane",
+      "format": "1,5 kg",
+      "url": "https://offerte4zampe.it/prodotto/royal-canin-hepatic-1-5kg-crocchette-cani-03182550771719-390293",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "animaliapet:46976577667415",
+        "bauzaar:56820304904517"
+      ],
+      "candidate_offer_ids": [
+        "paco:50"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-d21e6f197b3d1ddc6e74",
+      "name": "Royal Canin Sterilised 37 Cat Food 400 g · 0,4kg",
+      "brand": "Royal Canin",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "400 g",
+      "url": "https://offerte4zampe.it/prodotto/royal-canin-sterilised-37-cat-food-400-g-0-4kg-03182550737555-dc6e74",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "bauzaar:56820423000389",
+        "animaliapet:46976582320471"
+      ],
+      "candidate_offer_ids": [
+        "paco:923"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
