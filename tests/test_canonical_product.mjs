@@ -13,6 +13,18 @@ test('canonical HTML contains actual prices, totals and Product schema without c
  assert(html.includes('Shop A'));assert(html.includes('Shop B'));assert(html.includes('21,00'));assert(html.includes('26,00'));assert(html.includes('AggregateOffer'));assert(html.includes('index,follow'));assert(!html.includes('assets/product.js'));assert(html.includes('<base href="/">'));
  assert(html.indexOf('Shop A')<html.indexOf('Shop B'),'total includes shipping, not just product price');
 });
+test('intro shows the best delivered total and qualifies incomplete comparisons',()=>{
+ const exact=content(product,view(product,rules,now)).body;
+ const intro=exact.slice(0,exact.indexOf('<h2 id="offerte-negozi">'));
+ assert.match(intro, /data-best-delivered-total><strong>21,00\s€ · Shop A/);
+ assert.match(intro, /Totale più basso verificabile per 1 confezione/);
+ assert.match(intro, /href="#offerte-negozi"/);
+ const partial={checked_at:'2026-10-28',merchants:{a:{fee:1}}};
+ const partialBody=content(product,view(product,partial,now)).body;
+ assert.match(partialBody, /Totale verificabile per 1 confezione/);
+ assert.match(partialBody, /Per alcune offerte il totale resta da verificare/);
+ assert.doesNotMatch(content(product,view(product,rules,now,1,'special')).body,/data-best-delivered-total/);
+});
 test('canonical page removes relative and root-relative fingerprinted legacy entrypoints only',async()=>{
  for(const src of ['assets/product.js?v=1','/assets/product.js?v=1','assets/product.abcdef123456.js?v=1','/assets/product.abcdef123456.js?v=1']){
   const base=env(),fetch=base.ASSETS.fetch;
