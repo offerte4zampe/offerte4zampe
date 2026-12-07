@@ -36,11 +36,3 @@ jobs:
             git commit -m "content: weekly offers article and social drafts"
             git push
           fi
-      - name: Validate and send only when enabled
-        env:
-          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
-          BREVO_LIST_ID: ${{ vars.BREVO_LIST_ID }}
-          BREVO_SEND_ENABLED: 'true'
-          BREVO_SENDER: capobranco@offerte4zampe.it
-          NEWSLETTER_PAYLOAD: newsletter-approved.json
-        run: python3 -m automation.send_brevo_newsletter
