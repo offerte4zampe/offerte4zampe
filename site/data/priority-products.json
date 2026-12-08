@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T19:04:16.455962+00:00",
+  "generated_at": "2026-12-08T01:58:15.912823+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
@@ -8,9 +8,9 @@
   "with_third_store_lead": 37,
   "categories": {
     "umido": 128,
-    "crocchette": 117,
+    "crocchette": 116,
     "lettiere": 8,
-    "snack": 47
+    "snack": 48
   },
   "priority_offer_ids": [
     "animaliapet:46976533692759",
@@ -160,7 +160,6 @@
     "bauzaar:56820043776325",
     "bauzaar:56820043874629",
     "bauzaar:56820044824901",
-    "bauzaar:56820052656453",
     "bauzaar:56820056457541",
     "bauzaar:56820058784069",
     "bauzaar:56820058816837",
@@ -328,6 +327,7 @@
     "bauzaar:57296530768197",
     "bauzaar:57296531980613",
     "bauzaar:57336637194565",
+    "bauzaar:57356131074373",
     "bauzaar:57356131991877",
     "bauzaar:57356132122949",
     "bauzaar:57741776388421",
@@ -517,7 +517,6 @@
     "paco:4744",
     "paco:4809",
     "paco:4820",
-    "paco:4821",
     "paco:4902",
     "paco:50",
     "paco:5045",
@@ -526,6 +525,7 @@
     "paco:5048",
     "paco:5094",
     "paco:5131",
+    "paco:5167",
     "paco:5203",
     "paco:5206",
     "paco:5207",
@@ -4396,25 +4396,6 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
-      "product_id": "p-588d8ff98afbb2a01447",
-      "name": "Terra Canis secco Canireo Grain Free al Manzo 2,5 kg",
-      "brand": "Terra Canis",
-      "category": "crocchette",
-      "species": "cane",
-      "format": "2,5 kg",
-      "url": "https://offerte4zampe.it/prodotto/terra-canis-secco-canireo-grain-free-al-manzo-2-5-kg-2-5kg-04260109622275-a01447",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "bauzaar:56820052656453",
-        "paco:4821"
-      ],
-      "candidate_offer_ids": [],
-      "next_action": "find_additional_store",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
       "product_id": "p-741fc9a358a9d5ede07c",
       "name": "Trixie Mini Schoko Cioccolato Snack per Cani 30g",
       "brand": "Trixie",
@@ -6465,6 +6446,26 @@
       ],
       "candidate_offer_ids": [
         "paco:5806"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-4176742b836c7f361761",
+      "name": "Leonardo Cat food Adult Drinks in brodo 40 g Manzo - confezione da 20 pezzi",
+      "brand": "Leonardo",
+      "category": "snack",
+      "species": "gatto",
+      "format": "800 g",
+      "url": "https://offerte4zampe.it/prodotto/leonardo-cat-food-adult-drinks-in-brodo-40-g-manzo-confezione-da-20-pezzi-04002633756602-361761",
+      "verified_shops": 1,
+      "target_shops": 3,
+      "missing_shops": 2,
+      "offer_ids": [
+        "bauzaar:57356131074373"
+      ],
+      "candidate_offer_ids": [
+        "paco:5167"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
