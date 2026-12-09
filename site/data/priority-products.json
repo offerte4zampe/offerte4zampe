@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-08T18:17:26.855851+00:00",
+  "generated_at": "2026-12-09T03:05:52.781707+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
   "brand_cap": 15,
   "at_target": 5,
-  "with_third_store_lead": 37,
+  "with_third_store_lead": 36,
   "categories": {
-    "umido": 128,
-    "crocchette": 117,
+    "umido": 126,
+    "crocchette": 119,
     "lettiere": 8,
     "snack": 47
   },
@@ -63,6 +63,7 @@
     "animaliapet:46976606601559",
     "animaliapet:46976631013719",
     "animaliapet:46976632488279",
+    "animaliapet:46976642679127",
     "animaliapet:46976649724247",
     "animaliapet:46976656310615",
     "animaliapet:46976657031511",
@@ -97,7 +98,6 @@
     "animaliapet:46976711491927",
     "animaliapet:46976712769879",
     "animaliapet:46976714670423",
-    "animaliapet:46976722338135",
     "animaliapet:46976722731351",
     "animaliapet:46976728727895",
     "animaliapet:46976729153879",
@@ -169,7 +169,6 @@
     "bauzaar:56820094271813",
     "bauzaar:56820094533957",
     "bauzaar:56820095582533",
-    "bauzaar:56820104331589",
     "bauzaar:56820104429893",
     "bauzaar:56820104495429",
     "bauzaar:56820104528197",
@@ -217,7 +216,6 @@
     "bauzaar:56820451115333",
     "bauzaar:56820451803461",
     "bauzaar:56820452131141",
-    "bauzaar:56820452688197",
     "bauzaar:56820452819269",
     "bauzaar:56820456849733",
     "bauzaar:56820467859781",
@@ -254,6 +252,7 @@
     "bauzaar:56961249706309",
     "bauzaar:56961263993157",
     "bauzaar:56961266712901",
+    "bauzaar:56961268908357",
     "bauzaar:56961300988229",
     "bauzaar:56961307279685",
     "bauzaar:56961307509061",
@@ -268,6 +267,8 @@
     "bauzaar:56961706066245",
     "bauzaar:56961716584773",
     "bauzaar:56961727496517",
+    "bauzaar:56961728381253",
+    "bauzaar:56961728414021",
     "bauzaar:56961730511173",
     "bauzaar:56961731658053",
     "bauzaar:56961733493061",
@@ -480,7 +481,6 @@
     "paco:1245",
     "paco:1342",
     "paco:1343",
-    "paco:1351",
     "paco:1353",
     "paco:1406",
     "paco:1446",
@@ -531,7 +531,6 @@
     "paco:5251",
     "paco:5264",
     "paco:5267",
-    "paco:5268",
     "paco:5269",
     "paco:5431",
     "paco:5432",
@@ -566,7 +565,9 @@
     "paco:6149",
     "paco:6182",
     "paco:62",
+    "paco:6221",
     "paco:6225",
+    "paco:6226",
     "paco:6230",
     "paco:6231",
     "paco:6358",
@@ -795,27 +796,6 @@
       ],
       "candidate_offer_ids": [
         "bauzaar:56961105068357"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-02abecae3d260cfe667b",
-      "name": "Farmina Vetlife Obesity 2Kg Crocchette Cani Adulti",
-      "brand": "Farmina",
-      "category": "crocchette",
-      "species": "cane",
-      "format": "2 kg",
-      "url": "https://offerte4zampe.it/prodotto/farmina-vet-life-canine-obesity-2-kg-scadenza-15-01-2027-08010276025258-fe667b",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "animaliapet:46976722338135",
-        "bauzaar:56820452688197"
-      ],
-      "candidate_offer_ids": [
-        "paco:1351"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
@@ -2204,6 +2184,25 @@
       "offer_ids": [
         "bauzaar:56820452131141",
         "paco:1342"
+      ],
+      "candidate_offer_ids": [],
+      "next_action": "find_additional_store",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-63a257a37fc43947d3e2",
+      "name": "Farmina N&D Ocean Salmone Merluzzo Melone 2,5kg Crocchette Cani Mini Adult",
+      "brand": "Farmina",
+      "category": "crocchette",
+      "species": "cane",
+      "format": "2,5 kg",
+      "url": "https://offerte4zampe.it/prodotto/farmina-n-d-ocean-canine-adult-mini-salmone-merluzzo-e-melone-cantalupo-2-5-kg-08010276039309-47d3e2",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "animaliapet:46976642679127",
+        "bauzaar:56961268908357"
       ],
       "candidate_offer_ids": [],
       "next_action": "find_additional_store",
@@ -5450,26 +5449,6 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
-      "product_id": "p-05a2a67a238ca75b22da",
-      "name": "DRN Solo Cervo Per Cani E Gatti · 8x100 gr",
-      "brand": "DRN",
-      "category": "umido",
-      "species": "cane e gatto",
-      "format": "800 g",
-      "url": "https://offerte4zampe.it/prodotto/drn-solo-cervo-per-cani-e-gatti-8x100-gr-08032644300002-5b22da",
-      "verified_shops": 1,
-      "target_shops": 3,
-      "missing_shops": 2,
-      "offer_ids": [
-        "paco:5268"
-      ],
-      "candidate_offer_ids": [
-        "bauzaar:56820104331589"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
       "product_id": "p-257ce6d0a4f21d11b8ba",
       "name": "DRN Solo alimento monoproteico cane e gatto 100 g Maiale - confezione da 6 pezzi - Umido monoproteico cane",
       "brand": "DRN",
@@ -5505,26 +5484,6 @@
       ],
       "candidate_offer_ids": [
         "paco:4327"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-33a190fa90a403394c2d",
-      "name": "DRN Solo alimento monoproteico cane e gatto 100 g Cervo - confezione da 6 pezzi - Umido monoproteico cane",
-      "brand": "DRN",
-      "category": "umido",
-      "species": "cane e gatto",
-      "format": "600 g",
-      "url": "https://offerte4zampe.it/prodotto/drn-solo-alimento-monoproteico-cane-e-gatto-100-g-cervo-confezione-da-6-pezzi-umido-monoproteico-cane-08032644300002-394c2d",
-      "verified_shops": 1,
-      "target_shops": 3,
-      "missing_shops": 2,
-      "offer_ids": [
-        "bauzaar:56820104331589"
-      ],
-      "candidate_offer_ids": [
-        "paco:5268"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
@@ -6468,6 +6427,46 @@
       ],
       "candidate_offer_ids": [
         "paco:6225"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-75496583e1dc8188914d",
+      "name": "Lev Cat Adult Serilised Pollo e Tacchino 1,5 kg",
+      "brand": "Lev",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "1,5 kg",
+      "url": "https://offerte4zampe.it/prodotto/lev-cat-adult-serilised-pollo-e-tacchino-1-5-kg-scadenza-30-10-2026-09120067440289-88914d",
+      "verified_shops": 1,
+      "target_shops": 3,
+      "missing_shops": 2,
+      "offer_ids": [
+        "bauzaar:56961728381253"
+      ],
+      "candidate_offer_ids": [
+        "paco:6226"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-ac38875b0d9f130b6e0e",
+      "name": "Lev Cat Adult Serilised Salmone 1,5 kg",
+      "brand": "Lev",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "1,5 kg",
+      "url": "https://offerte4zampe.it/prodotto/lev-cat-adult-serilised-salmone-1-5-kg-1-5kg-09120067440272-0b6e0e",
+      "verified_shops": 1,
+      "target_shops": 3,
+      "missing_shops": 2,
+      "offer_ids": [
+        "bauzaar:56961728414021"
+      ],
+      "candidate_offer_ids": [
+        "paco:6221"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
