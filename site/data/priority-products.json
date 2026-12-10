@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T11:02:26.506188+00:00",
+  "generated_at": "2026-12-10T19:03:10.392527+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
@@ -7,8 +7,8 @@
   "at_target": 3,
   "with_third_store_lead": 36,
   "categories": {
-    "umido": 125,
-    "crocchette": 120,
+    "umido": 127,
+    "crocchette": 118,
     "lettiere": 9,
     "snack": 46
   },
@@ -85,6 +85,7 @@
     "animaliapet:46976687571287",
     "animaliapet:46976689078615",
     "animaliapet:46976689471831",
+    "animaliapet:46976690815319",
     "animaliapet:46976692027735",
     "animaliapet:46976693371223",
     "animaliapet:46976693961047",
@@ -108,6 +109,7 @@
     "animaliapet:47343990604119",
     "animaliapet:47344005284183",
     "animaliapet:47359220220247",
+    "animaliapet:47392275661143",
     "animaliapet:47403696030039",
     "animaliapet:47555389129047",
     "animaliapet:47739940831575",
@@ -143,6 +145,7 @@
     "bauzaar:56818660442437",
     "bauzaar:56818663555397",
     "bauzaar:56818664046917",
+    "bauzaar:56819013976389",
     "bauzaar:56819016335685",
     "bauzaar:56819033702725",
     "bauzaar:56819869909317",
@@ -293,12 +296,10 @@
     "bauzaar:56961933640005",
     "bauzaar:56961945305413",
     "bauzaar:56961946059077",
-    "bauzaar:56961946124613",
     "bauzaar:56961946288453",
     "bauzaar:56961947238725",
     "bauzaar:56961947337029",
     "bauzaar:56961978466629",
-    "bauzaar:56961978532165",
     "bauzaar:56961978597701",
     "bauzaar:56961999143237",
     "bauzaar:56962038104389",
@@ -354,6 +355,7 @@
     "bauzaar:58411832246597",
     "bauzaar:58411832312133",
     "bauzaar:58411834179909",
+    "bauzaar:58411835818309",
     "bauzaar:58411836670277",
     "bauzaar:58411838308677",
     "bauzaar:58411842961733",
@@ -544,14 +546,12 @@
     "paco:5935",
     "paco:5953",
     "paco:5954",
-    "paco:5955",
     "paco:5963",
     "paco:5974",
     "paco:5975",
     "paco:5976",
     "paco:5978",
     "paco:5991",
-    "paco:5992",
     "paco:5993",
     "paco:6065",
     "paco:6066",
@@ -3634,25 +3634,6 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
-      "product_id": "p-6e7cc12756850341cee4",
-      "name": "Naxos Monoprotein Adult Medium Maiale E Melagrana Per Cani · Sacco da 12 kg",
-      "brand": "Naxos",
-      "category": "crocchette",
-      "species": "cane",
-      "format": "12 kg",
-      "url": "https://offerte4zampe.it/prodotto/naxos-monoprotein-adult-medium-maiale-e-melagrana-per-cani-sacco-da-12-kg-08025844809123-41cee4",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "paco:5992",
-        "bauzaar:56961946124613"
-      ],
-      "candidate_offer_ids": [],
-      "next_action": "find_additional_store",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
       "product_id": "p-9d624e86f275e729e0d4",
       "name": "Naxos Monoprotein Adult Medium Bufalo E Fico D'india Per Cani · Sacco da 12 kg",
       "brand": "Naxos",
@@ -3818,25 +3799,6 @@
       "offer_ids": [
         "paco:5954",
         "bauzaar:56961978597701"
-      ],
-      "candidate_offer_ids": [],
-      "next_action": "find_additional_store",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-fc1c091a28bfcaaddbc7",
-      "name": "Ownat Classic Monoproteic Iberian Pork Per Cani · Sacco da 12 kg",
-      "brand": "Ownat",
-      "category": "crocchette",
-      "species": "cane",
-      "format": "12 kg",
-      "url": "https://offerte4zampe.it/prodotto/ownat-classic-monoproteic-iberian-pork-per-cani-sacco-da-12-kg-08429037001828-addbc7",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "paco:5955",
-        "bauzaar:56961978532165"
       ],
       "candidate_offer_ids": [],
       "next_action": "find_additional_store",
@@ -6473,6 +6435,46 @@
       ],
       "candidate_offer_ids": [
         "isola-dei-tesori:000181482"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-06a3f83e64c61e7329e3",
+      "name": "Natua Natural Pollo in Jelly Lattina 150g Gatti",
+      "brand": "Natua",
+      "category": "umido",
+      "species": "cane e gatto",
+      "format": "150 g",
+      "url": "https://offerte4zampe.it/prodotto/natua-natural-pollo-in-jelly-lattina-150g-gatti-08057507371036-7329e3",
+      "verified_shops": 1,
+      "target_shops": 3,
+      "missing_shops": 2,
+      "offer_ids": [
+        "animaliapet:47392275661143"
+      ],
+      "candidate_offer_ids": [
+        "bauzaar:56819013976389"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-0eb865275a90370ee1ae",
+      "name": "Natua Natural Cat Adult in Jelly cottura al vapore 70 g Tonnetto e pesce azzurro - confezione da 24 pezzi",
+      "brand": "Natua",
+      "category": "umido",
+      "species": "gatto",
+      "format": "1,68 kg",
+      "url": "https://offerte4zampe.it/prodotto/natua-natural-cat-adult-in-jelly-cottura-al-vapore-70-g-tonnetto-e-pesce-azzurro-confezione-da-24-pezzi-08057507370664-0ee1ae",
+      "verified_shops": 1,
+      "target_shops": 3,
+      "missing_shops": 2,
+      "offer_ids": [
+        "bauzaar:58411835818309"
+      ],
+      "candidate_offer_ids": [
+        "animaliapet:46976690815319"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
