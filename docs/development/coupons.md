@@ -45,3 +45,14 @@ Prova reale nel browser: Monopro biscotti Dog Adult All Breeds Grain Free 100 g,
 ## 12 novembre 2026 — scadenza della verifica MP20
 
 MP20 escluso automaticamente dal 12/11 00:00 UTC per raggiungimento delle 48 ore; controllo HTTP pubblico conferma assenza della scheda MP20 e presenza di CIOTOLA30. Nessun rinnovo di verified_at e nessuna nuova prova nel carrello effettuata. Fonte Bauzaar continua a dichiarare la promozione fino al 13/11: questo non rinnova l'evidenza. Otto test coupon superati; rigenerazione locale include solo CIOTOLA30. Nessuna modifica alla pagina necessaria: esclusione già online. Fonti pubbliche Isola e Paco consultate; rilettura dettagli Paco bloccata da HTTP 403. Pannelli affiliati non verificati e candidati non testati ancora esclusi. Nessun acquisto, account, newsletter o messaggio.
+
+
+## 11 dicembre 2026 — nuova prova OLIFE20, non pubblicata
+
+Browser autorizzato: O-life Dog Adult biscotti 200 g, Agnello ortica e semi di lino, variante 56819870925125, acquisto singolo quantità 1. Prima 4,20 EUR, dopo 3,36 EUR, OLIFE20 visibile sulla riga e totale con riduzione 0,84 EUR. Codice rimosso, prezzo tornato 4,20 EUR; articolo rimosso e carrello vuoto confermato. Nessun checkout/acquisto/account/newsletter. Fonte ufficiale prodotto mostra OLIFE20 -20%; condizioni e scadenza complete non riverificate in questa prova, quindi nessun rinnovo di verified_at né pubblicazione automatica. PR123 resta aperta e non integrata. Fonti ufficiali Paco offerte-a-tempo e homepage Isola lette; nessuna prova carrello idonea per i loro codici. Pannelli affiliati non verificati.
+
+Fonte ufficiale promozioni riletta successivamente nella stessa esecuzione: OLIFE20 -20% O-life, senza spesa minima, non cumulabile, scorte limitate, scadenza15/12/2026. La prova positiva11dic è distinta da quelle precedenti. Nessuna pubblicazione o rinnovo automatico effettuato in questa esecuzione.
+
+
+## 12 dicembre 2026 — prova reale OLIFE20 non pubblicata
+Browser autorizzato circa08:07 Europe/Rome: O-life Dog Adult biscotti200g Agnello/ortica/semi di lino variante56819870925125 quantità1 acquisto singolo, 4,20→3,36EUR; OLIFE20 sulla riga e totale, riduzione0,84EUR. Codice rimosso prezzo4,20; articolo rimosso carrello vuoto confermato. Nessun checkout/acquisto/account/newsletter. Badge prodotto OLIFE20-20% attuale, condizioni complete/scadenza non rilette oggi: verified_at e pubblicazione invariati. PR123 aperta non integrata; mergeable false alla lettura corrente, nessun conflitto risolto automaticamente. Gli altri coupon non hanno nuova prova in questo controllo.
