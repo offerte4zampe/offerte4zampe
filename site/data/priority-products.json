@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T21:28:33.713061+00:00",
+  "generated_at": "2026-12-14T07:03:07.035820+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
@@ -7,8 +7,8 @@
   "at_target": 3,
   "with_third_store_lead": 38,
   "categories": {
-    "umido": 131,
-    "crocchette": 119,
+    "umido": 132,
+    "crocchette": 118,
     "lettiere": 8,
     "snack": 42
   },
@@ -31,7 +31,6 @@
     "animaliapet:46976546406743",
     "animaliapet:46976546505047",
     "animaliapet:46976547357015",
-    "animaliapet:46976548602199",
     "animaliapet:46976563413335",
     "animaliapet:46976566165847",
     "animaliapet:46976569213271",
@@ -142,6 +141,7 @@
     "bauzaar:56820022542661",
     "bauzaar:56820022575429",
     "bauzaar:56820022837573",
+    "bauzaar:56820031390021",
     "bauzaar:56820043776325",
     "bauzaar:56820043874629",
     "bauzaar:56820044824901",
@@ -183,7 +183,6 @@
     "bauzaar:56820245233989",
     "bauzaar:56820255097157",
     "bauzaar:56820266205509",
-    "bauzaar:56820267712837",
     "bauzaar:56820299465029",
     "bauzaar:56820299661637",
     "bauzaar:56820401471813",
@@ -528,6 +527,7 @@
     "paco:5603",
     "paco:5621",
     "paco:5675",
+    "paco:5689",
     "paco:5690",
     "paco:5801",
     "paco:5802",
@@ -1973,25 +1973,6 @@
       "offer_ids": [
         "bauzaar:56820452131141",
         "paco:1342"
-      ],
-      "candidate_offer_ids": [],
-      "next_action": "find_additional_store",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-87ba688cf5ca7d1db3cb",
-      "name": "Farmina N&D Pumpkin Agnello Mirtilli 2,5Kg Crocchette Cani Medium Maxi",
-      "brand": "Farmina",
-      "category": "crocchette",
-      "species": "cane",
-      "format": "2,5 kg",
-      "url": "https://offerte4zampe.it/prodotto/farmina-n-d-grain-free-pumpkin-adult-medium-maxi-agnello-e-mirtillo-2-5-kg-08010276033284-1db3cb",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "animaliapet:46976548602199",
-        "bauzaar:56820267712837"
       ],
       "candidate_offer_ids": [],
       "next_action": "find_additional_store",
@@ -6480,6 +6461,26 @@
       ],
       "candidate_offer_ids": [
         "paco:6077"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-0e72c32c4e49041bf1b9",
+      "name": "Life Dog Umido Mixer Crocc Grain Free 150 g Tonno - confezione da 12 pezzi",
+      "brand": "Life Dog",
+      "category": "umido",
+      "species": "cane",
+      "format": "1,8 kg",
+      "url": "https://offerte4zampe.it/prodotto/life-dog-umido-mixer-crocc-grain-free-150-g-tonno-confezione-da-12-pezzi-08034105424067-1bf1b9",
+      "verified_shops": 1,
+      "target_shops": 3,
+      "missing_shops": 2,
+      "offer_ids": [
+        "bauzaar:56820031390021"
+      ],
+      "candidate_offer_ids": [
+        "paco:5689"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
