@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T07:00:50.249233+00:00",
+  "generated_at": "2026-12-15T13:54:16.429593+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
@@ -7,10 +7,10 @@
   "at_target": 3,
   "with_third_store_lead": 38,
   "categories": {
-    "umido": 131,
+    "umido": 132,
     "crocchette": 117,
-    "snack": 43,
-    "lettiere": 9
+    "lettiere": 9,
+    "snack": 42
   },
   "priority_offer_ids": [
     "animaliapet:46976536215895",
@@ -92,6 +92,7 @@
     "animaliapet:46976728727895",
     "animaliapet:46976729153879",
     "animaliapet:46976730038615",
+    "animaliapet:47097010159959",
     "animaliapet:47343969141079",
     "animaliapet:47343990604119",
     "animaliapet:47344005284183",
@@ -110,7 +111,6 @@
     "animaliapet:50442302816599",
     "animaliapet:50442319462743",
     "animaliapet:50442349183319",
-    "animaliapet:50451624657239",
     "animaliapet:51865187385687",
     "animaliapet:52116099727703",
     "animaliapet:52116150026583",
@@ -294,12 +294,12 @@
     "bauzaar:56962044821829",
     "bauzaar:56962045804869",
     "bauzaar:56962084766021",
+    "bauzaar:56962086830405",
     "bauzaar:56962088304965",
     "bauzaar:56962088829253",
     "bauzaar:56962089058629",
     "bauzaar:56962091057477",
     "bauzaar:56962093908293",
-    "bauzaar:56962094498117",
     "bauzaar:56962130051397",
     "bauzaar:56962141454661",
     "bauzaar:56962141552965",
@@ -565,7 +565,7 @@
     "paco:6226",
     "paco:6231",
     "paco:6358",
-    "paco:6383",
+    "paco:6381",
     "paco:718",
     "paco:820",
     "paco:88",
@@ -1323,6 +1323,27 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
+      "product_id": "p-a8dad2e978233279b2a5",
+      "name": "Royal Canin V-diet - Royal Canin Veterinary Diet Gastrointestinal Fibre Response Umido Gatto · 12x85 gr",
+      "brand": "Royal Canin",
+      "category": "umido",
+      "species": "gatto",
+      "format": "1,02 kg",
+      "url": "https://offerte4zampe.it/prodotto/royal-canin-veterinary-diet-gastrointestinal-fibre-response-in-salsa-multipack-12x85-g-ricetta-in-salsa-12ct-09003579023778-79b2a5",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "paco:6381",
+        "bauzaar:56962086830405"
+      ],
+      "candidate_offer_ids": [
+        "animaliapet:47097010159959"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
       "product_id": "p-afe184ac67f8af67782a",
       "name": "Royal Canin V-diet - Royal Canin Veterinary Diet Satiety Weight Management Umido Gatto · 12x85 gr",
       "brand": "Royal Canin",
@@ -1360,27 +1381,6 @@
       ],
       "candidate_offer_ids": [
         "paco:62"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-c432a753f452ecbda953",
-      "name": "Royal Canin Treats Urinary 230g Snack Cani",
-      "brand": "Royal Canin",
-      "category": "snack",
-      "species": "cane",
-      "format": "230 g",
-      "url": "https://offerte4zampe.it/prodotto/royal-canin-treats-urinary-230g-snack-cani-03182551063363-bda953",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "animaliapet:50451624657239",
-        "bauzaar:56962094498117"
-      ],
-      "candidate_offer_ids": [
-        "paco:6383"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
