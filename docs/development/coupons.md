@@ -45,3 +45,7 @@ Prova reale nel browser: Monopro biscotti Dog Adult All Breeds Grain Free 100 g,
 ## 12 novembre 2026 — scadenza della verifica MP20
 
 MP20 escluso automaticamente dal 12/11 00:00 UTC per raggiungimento delle 48 ore; controllo HTTP pubblico conferma assenza della scheda MP20 e presenza di CIOTOLA30. Nessun rinnovo di verified_at e nessuna nuova prova nel carrello effettuata. Fonte Bauzaar continua a dichiarare la promozione fino al 13/11: questo non rinnova l'evidenza. Otto test coupon superati; rigenerazione locale include solo CIOTOLA30. Nessuna modifica alla pagina necessaria: esclusione già online. Fonti pubbliche Isola e Paco consultate; rilettura dettagli Paco bloccata da HTTP 403. Pannelli affiliati non verificati e candidati non testati ancora esclusi. Nessun acquisto, account, newsletter o messaggio.
+
+## 18 dicembre 2026 — GR20
+
+Prova nel carrello Bauzaar su Grandorf Dog Adult All Breeds 400 g, Manzo e tacchino, variante 56820042367301, 6 × 400 g. Prezzo da 21,30 € a 17,04 €, sconto di 4,26 € visibile sulla riga. Codice e articolo rimossi, senza acquisto. Fonte ufficiale: https://www.bauzaar.it/pages/promozioni. Sconto non cumulabile, senza minimo, fino al 29 dicembre e a esaurimento scorte. Termine della prova il 20 dicembre alle 00:00 UTC. Gli altri candidati restano esclusi in assenza di prova.
