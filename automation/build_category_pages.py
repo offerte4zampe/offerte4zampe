@@ -1,5 +1,7 @@
 """Generate crawlable category pages from the same merchant catalog used by the UI."""
 import gzip, json, re
+from collections import Counter
+from datetime import datetime
 from pathlib import Path
 from html import escape as h
 from urllib.parse import quote
@@ -17,8 +19,10 @@ except ImportError:
 
 try:
     from .product_link import product_url
+    from .build_home_data import DEMAND_CHECKED, DEMAND_EXPIRES, DEMAND_PRODUCTS
 except ImportError:
     from product_link import product_url
+    from build_home_data import DEMAND_CHECKED, DEMAND_EXPIRES, DEMAND_PRODUCTS
 
 # Search-specific navigation uses the existing comparator; no thin landing pages.
 SEARCH_INTENTS = {
@@ -65,12 +69,73 @@ CATEGORIES = [
  ('crocchette-gatti', 'Crocchette per gatti: prezzi e offerte', 'crocchette gatti', ('gatti > cibo > secco', 'crocchette gatti'), 'Prima di confrontare il prezzo, controlla ricetta, fascia di età e quantità della confezione. Adult, kitten e alimenti veterinari non sono prodotti intercambiabili. Il prezzo al chilo aiuta a confrontare formati dello stesso alimento, ma non descrive il costo giornaliero senza conoscere la razione.'),
  ('lettiere-gatti', 'Lettiere per gatti: prezzi e offerte', 'lettiera', ('lettier',), 'Confronta tipo di materiale, volume o peso e numero di confezioni. Litri e chilogrammi non sono equivalenti: non convertiamo automaticamente le unità. Prima di comprare verifica anche il costo di spedizione, che può incidere sul prezzo finale delle confezioni pesanti.')]
 
+CATEGORY_FORMATS = {
+    'crocchette-cani': ('crocchette', 'cane'),
+    'crocchette-gatti': ('crocchette', 'gatto'),
+    'lettiere-gatti': ('lettiere', 'gatto'),
+}
+
+
+def select_comparisons(model, slug, generated_at):
+    """Choose existing comparable formats using the catalog's verified shop counts."""
+    if model.get('generated_at') != generated_at:
+        return []
+    category, species = CATEGORY_FORMATS[slug]
+    stamp = datetime.fromisoformat(generated_at)
+    demand = {}
+    if DEMAND_CHECKED <= stamp.date().isoformat() and stamp < datetime.fromisoformat(DEMAND_EXPIRES):
+        demand = {key: position for position, key in enumerate(DEMAND_PRODUCTS)}
+
+    def order(product):
+        quantity = product['quantity']
+        key = (product.get('gtin'), quantity.get('value'))
+        priority = demand.get(key, len(demand)) if quantity.get('unit') == 'kg' else len(demand)
+        return priority, -product['verified_shop_count'], product['name'].casefold(), product['slug']
+
+    candidates = [
+        p for p in model['products']
+        if p.get('category') == category and p.get('species') == species
+        and p.get('indexable') and p.get('verified_shop_count', 0) >= 2
+        and p.get('quantity', {}).get('verified') is True
+        and re.fullmatch(r'[a-z0-9-]{1,200}', p.get('slug', ''))
+    ]
+    selected = []
+    brands = Counter()
+    for product in sorted(candidates, key=order):
+        brand = product['brand'].casefold()
+        if brands[brand] == 2:
+            continue
+        selected.append(product)
+        brands[brand] += 1
+        if len(selected) == 6:
+            break
+    return selected
+
+
+def comparison_html(products):
+    if not products:
+        return ''
+    entries = ''.join(
+        f'<li><a href="/prodotto/{p["slug"]}">{h(p["name"])}</a>'
+        f' · {h(p["format"])} · {p["verified_shop_count"]} negozi al rilevamento</li>'
+        for p in products
+    )
+    return (
+        '<section class="panel" aria-labelledby="confronta-formati">'
+        '<h2 id="confronta-formati">Confronta lo stesso formato in più negozi</h2>'
+        '<p>Apri la scheda per vedere prezzi, disponibilità e totale con spedizione, quando calcolabile.</p>'
+        f'<ul>{entries}</ul></section>'
+    )
+
+
 def matches(offer, needles):
     category = offer.get('category', '').casefold()
     return any(n in category for n in needles)
 
 def build():
     catalog=json.loads(gzip.decompress((ROOT/'site/data/catalog.json.gz').read_bytes()))
+    model_path = ROOT / 'site/data/product-catalog.json.gz'
+    model = json.loads(gzip.decompress(model_path.read_bytes())) if model_path.is_file() else {}
     template=(ROOT/'site/chi-siamo.html').read_text()
     date=catalog['generated_at'][:10]
     for slug,title,query,needles,guide in CATEGORIES:
@@ -88,7 +153,15 @@ def build():
             unit=f" · {o['price']/o['weight_kg']:.2f} €/kg".replace('.',',') if o.get('weight_kg') else ''
             cards.append(f'<article class="panel"><p class="micro">{h(o["merchant"])} · {h(o.get("brand", ""))}</p><h2 style="font-size:1.1rem"><a class="product-title-link" href="{h(product_url(o),quote=True)}">{h(o["title"])}</a></h2><p>{h(o.get("variant", ""))}</p><p><strong>{price} €</strong>{unit}</p><p class="micro">Rilevato il {h(o["checked_at"][:10])} · spedizione esclusa</p><a class="btn" href="confronta-cibo.html?q={quote(o["title"])}">Confronta le offerte →</a> <a href="{h(o.get("affiliate_url") or o["url"],quote=True)}" rel="sponsored noopener noreferrer" target="_blank">Vedi nel negozio ↗</a>{error_link(o)}</article>')
         links=' · '.join(f'<a href="{s}.html">{h(t)}</a>' for s,t,*_ in CATEGORIES if s!=slug)
-        body=f'<main id="main"><section class="pagehero"><div class="wrap"><span class="eyebrow">Cataloghi reali · aggiornamento automatico</span><h1>{h(title)}</h1><p>{h(guide)}</p><a class="btn" href="confronta-cibo.html?q={quote(query)}">Cerca nel comparatore →</a></div></section><section class="section"><div class="wrap"><p>Catalogo aggiornato il {date}. {len(candidates)} offerte disponibili in questa categoria tra i negozi importati. Qui mostriamo fino a 24 offerte, alternate per negozio e ordinate per nome: non è una classifica di convenienza.</p><p class="notice">Prezzi e disponibilità possono cambiare. Verifica ricetta, formato, spedizione e prezzo finale nel negozio. Non confrontiamo tutto il mercato. I link Bauzaar e Isola dei Tesori sono commerciali: possiamo ricevere una commissione, senza costi aggiuntivi per te.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px">{"".join(cards) or "<p>Nessuna offerta disponibile in questa rilevazione. Usa il comparatore per controllare il catalogo.</p>"}</div>{intent_html(slug)}<h2>Altre categorie</h2><p>{links}</p><h2>Come leggiamo i prezzi</h2><p>Usiamo feed ufficiali e cataloghi pubblici dei negozi. Non presumiamo che due nomi simili indichino lo stesso prodotto e non inventiamo pesi mancanti. La selezione viene rigenerata insieme al catalogo ogni sei ore. <a href="chi-siamo.html">Leggi il metodo</a>.</p></div></section></main>'
+        comparisons = comparison_html(select_comparisons(model, slug, catalog['generated_at']))
+        body = (
+            f'<main id="main"><section class="pagehero"><div class="wrap"><span class="eyebrow">Cataloghi reali · aggiornamento automatico</span><h1>{h(title)}</h1><p>{h(guide)}</p><a class="btn" href="confronta-cibo.html?q={quote(query)}">Cerca nel comparatore →</a></div></section>'
+            f'<section class="section"><div class="wrap">{comparisons}'
+            f'<p>Catalogo aggiornato il {date}. {len(candidates)} offerte disponibili in questa categoria tra i negozi importati. Qui mostriamo fino a 24 offerte, alternate per negozio e ordinate per nome: non è una classifica di convenienza.</p>'
+            '<p class="notice">Prezzi e disponibilità possono cambiare. Verifica ricetta, formato, spedizione e prezzo finale nel negozio. Non confrontiamo tutto il mercato. I link Bauzaar e Isola dei Tesori sono commerciali: possiamo ricevere una commissione, senza costi aggiuntivi per te.</p>'
+            f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px">{"".join(cards) or "<p>Nessuna offerta disponibile in questa rilevazione. Usa il comparatore per controllare il catalogo.</p>"}</div>'
+            f'{intent_html(slug)}<h2>Altre categorie</h2><p>{links}</p><h2>Come leggiamo i prezzi</h2><p>Usiamo feed ufficiali e cataloghi pubblici dei negozi. Non presumiamo che due nomi simili indichino lo stesso prodotto e non inventiamo pesi mancanti. La selezione viene rigenerata insieme al catalogo ogni sei ore. <a href="chi-siamo.html">Leggi il metodo</a>.</p></div></section></main>'
+        )
         page=re.sub(r'<main\b.*?</main>',lambda _:body,template,flags=re.S)
         page=re.sub(r'<title>.*?</title>',f'<title>{h(title)} | Offerte a 4 Zampe</title>',page)
         page=re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*',lambda m:m[1]+h(guide,quote=True),page)
