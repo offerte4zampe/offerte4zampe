@@ -5,7 +5,24 @@ const opts={token:'secret-test',accountId:'a'.repeat(32),now:Date.parse('2026-11
 const meta=[{name:'merchant',type:'String'},{name:'captured_redirects',type:'UInt64'}];
 const reply=data=>new Response(JSON.stringify({meta,data}),{headers:{'content-type':'application/json'}});
 test('fixed readonly query returns weighted merchant aggregates and no raw fields',async()=>{
- const r=await outboundMetrics({...opts,transport:async(url,o)=>{assert.match(url,/analytics_engine\/sql$/);assert.equal(o.redirect,'manual');assert.equal(o.method,'POST');assert.match(o.body,/SUM\(_sample_interval\)/);assert.match(o.body,/2026-11-09 16:00:00/);assert.match(o.body,/timestamp < '2026-11-16 16:00:00'/);assert.doesNotMatch(o.body,/blob[2-9]|double|INSERT|DELETE|UPDATE/);return reply([{merchant:'bauzaar',captured_redirects:'12'},{merchant:'paco',captured_redirects:3}]);}});
+ const r = await outboundMetrics({
+  ...opts,
+  transport: async (target, options) => {
+   const url = new URL(target);
+   assert.equal(url.origin, 'https://api.cloudflare.com');
+   assert.equal(url.pathname, `/client/v4/accounts/${opts.accountId}/analytics_engine/sql`);
+   assert.deepEqual([...url.searchParams.keys()], ['query']);
+   assert.equal(options.redirect, 'manual');
+   assert.equal(options.method, 'GET');
+   assert.equal(options.body, undefined);
+   const query = url.searchParams.get('query');
+   assert.match(query, /^SELECT blob1 AS merchant, SUM\(_sample_interval\) AS captured_redirects FROM offerte4zampe_outbound/);
+   assert.match(query, /timestamp >= '2026-11-09 16:00:00' AND timestamp < '2026-11-16 16:00:00'/);
+   assert.match(query, /LIMIT 101 FORMAT JSON$/);
+   assert.doesNotMatch(query, /blob[2-9]|double|INSERT|DELETE|UPDATE/);
+   return reply([{merchant: 'bauzaar', captured_redirects: '12'}, {merchant: 'paco', captured_redirects: 3}]);
+  },
+ });
  assert.equal(r.captured_redirects_estimate,15);assert.equal(r.status,'outbound_available');assert.ok(!JSON.stringify(r).includes('secret-test'));
 });
 test('empty response remains no_rows without asserting zero all clicks',async()=>{const r=await outboundMetrics({...opts,transport:async()=>reply([])});assert.equal(r.status,'outbound_no_rows');assert.ok(!('captured_redirects_estimate' in r));});

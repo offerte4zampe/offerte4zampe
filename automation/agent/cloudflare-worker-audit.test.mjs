@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {auditCloudflareWorker} from './cloudflare-worker-audit.mjs';
+import {auditCloudflareWorker, publicAuditSummary} from './cloudflare-worker-audit.mjs';
 const ACCOUNT='a'.repeat(32);
 const reply=v=>new Response(JSON.stringify(v),{status:200,headers:{'content-type':'application/json'}});
 const tool=(id,value)=>({jsonrpc:'2.0',id,result:{content:[{type:'text',text:JSON.stringify(value)}]}});
@@ -60,4 +60,23 @@ test('outbound defaults off and uses verified account when enabled',async()=>{
  assert.equal(calls,1);assert.equal(on.outbound.captured_redirects_estimate,4);
  const denied=await auditCloudflareWorker({token:'fake',transport:transport().fetch,enableOutbound:true,outboundTransport:async()=>new Response('',{status:403})});
  assert.equal(denied.status,'worker_verified');assert.equal(denied.outbound.status,'outbound_not_authorized');
+});
+test('public monitor output reports outbound status only', () => {
+ const summary = publicAuditSummary({
+  status: 'worker_verified',
+  workers_dev_host: 'zampachiara.private.workers.dev',
+  metrics: {status: 'available', alert: false},
+  outbound: {
+   status: 'outbound_available',
+   captured_redirects_estimate: 42,
+   window_start: '2026-11-09T16:00:00Z',
+   merchants: [{merchant: 'paco', captured_redirects_estimate: 42}],
+  },
+ });
+ assert.deepEqual(summary, {
+  status: 'worker_verified',
+  workers_dev_host: 'configured',
+  metrics: {status: 'available', alert: false},
+  outbound: {status: 'outbound_available'},
+ });
 });

@@ -92,9 +92,16 @@ export async function auditCloudflareWorker({token,accountId,transport=fetch,met
   return {status:s==='not_authorized'?'not_authorized':'audit_failed'};
  }
 }
+export function publicAuditSummary({outbound, workers_dev_host, ...audit}) {
+ return {
+  ...audit,
+  workers_dev_host: workers_dev_host ? 'configured' : null,
+  ...(outbound && {outbound: {status: outbound.status}}),
+ };
+}
 if(process.argv[1]&&import.meta.url===new URL('file://'+process.argv[1]).href){
  const r=await auditCloudflareWorker({token:process.env.CLOUDFLARE_MCP_TOKEN,accountId:process.env.CLOUDFLARE_ACCOUNT_ID,enableMetrics:true,enableOutbound:true});
- console.log(JSON.stringify({...r,workers_dev_host:r.workers_dev_host?'configured':null}));
+ console.log(JSON.stringify(publicAuditSummary(r)));
  if(r.status==='worker_verified'&&r.outbound?.status!=='outbound_available')console.log('::warning::Outbound aggregates unknown or empty; no merchant-click or revenue claim.');
  if(r.status!=='worker_verified'||r.metrics?.alert===true||r.deploy_status==='no_deployments')process.exitCode=1;
  if(r.status==='worker_verified'){
