@@ -29,6 +29,22 @@ export async function checkGuides(page, origin) {
     assert(await page.$('[data-canonical-product]'));
   }
   const canonicalRoutes=new Set(JSON.parse(await fs.readFile(new URL('../site/data/canonical-route-list.json',import.meta.url),'utf8')));
+  for (const slug of ['crocchette-cani','crocchette-gatti','lettiere-gatti']) {
+    await page.goto(origin+'/', {waitUntil:'domcontentloaded'});
+    const shortcut='.popular-searches a[href="/'+slug+'"]';
+    await page.waitForSelector(shortcut,{visible:true});
+    await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),page.tap(shortcut)]);
+    assert.equal(new URL(page.url()).pathname,'/'+slug);
+    const links=await page.$$eval('[aria-labelledby="confronta-formati"] a',nodes=>nodes.map(a=>new URL(a.href).pathname));
+    assert(links.length<=6);
+    for (const link of links) assert(link.startsWith('/prodotto/')&&canonicalRoutes.has(link.slice('/prodotto/'.length)));
+    if(links.length){
+      await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),page.tap('[aria-labelledby="confronta-formati"] a')]);
+      assert.equal(new URL(page.url()).pathname,links[0]);
+      assert(await page.$('[data-canonical-product]'));
+    }
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1),'Category path causes overflow');
+  }
   for (const slug of ['costo-crocchette-cane', 'confrontare-prezzi-lettiere', 'prezzo-confezione-o-prezzo-kg', 'spedizione-gratuita-conviene', 'leggere-storico-prezzi', 'stesso-prodotto-formato-gtin']) {
     await page.goto(origin+'/'+slug+'.html', {waitUntil:'domcontentloaded'});
     assert.equal(await page.$$eval('main h1', es=>es.length),1);
