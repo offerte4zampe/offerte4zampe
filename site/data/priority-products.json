@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T17:19:37.043633+00:00",
+  "generated_at": "2026-12-20T21:34:38.127981+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
@@ -7,8 +7,8 @@
   "at_target": 4,
   "with_third_store_lead": 38,
   "categories": {
-    "umido": 128,
-    "crocchette": 114,
+    "umido": 127,
+    "crocchette": 115,
     "lettiere": 8,
     "snack": 50
   },
@@ -266,7 +266,6 @@
     "bauzaar:56961696661829",
     "bauzaar:56961706066245",
     "bauzaar:56961716584773",
-    "bauzaar:56961730511173",
     "bauzaar:56961731658053",
     "bauzaar:56961733493061",
     "bauzaar:56961736835397",
@@ -321,6 +320,7 @@
     "bauzaar:57356130746693",
     "bauzaar:57356131074373",
     "bauzaar:57356131991877",
+    "bauzaar:57356132122949",
     "bauzaar:57356132254021",
     "bauzaar:57742292943173",
     "bauzaar:57822525915461",
@@ -535,7 +535,6 @@
     "paco:5264",
     "paco:5267",
     "paco:5269",
-    "paco:5431",
     "paco:5432",
     "paco:5566",
     "paco:5603",
@@ -567,6 +566,7 @@
     "paco:6077",
     "paco:6140",
     "paco:6142",
+    "paco:6144",
     "paco:6149",
     "paco:6182",
     "paco:62",
@@ -2661,25 +2661,6 @@
       "offer_ids": [
         "bauzaar:57356130746693",
         "paco:6142"
-      ],
-      "candidate_offer_ids": [],
-      "next_action": "find_additional_store",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-aca9cc3109b89dd231f7",
-      "name": "Lev Kitten Pouch Cibo Umido Per Gattini · Tonnetto · 24x60 gr",
-      "brand": "Lev",
-      "category": "umido",
-      "species": "gatto",
-      "format": "1,44 kg",
-      "url": "https://offerte4zampe.it/prodotto/lev-kitten-pouch-cibo-umido-per-gattini-tonnetto-24x60-gr-09120067442078-d231f7",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "paco:5431",
-        "bauzaar:56961730511173"
       ],
       "candidate_offer_ids": [],
       "next_action": "find_additional_store",
@@ -6479,6 +6460,26 @@
       ],
       "candidate_offer_ids": [
         "paco:6140"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-e2edde9d886a81162bdc",
+      "name": "Leonardo Cat food Adult Fish ricco di Salmone 7,5 kg",
+      "brand": "Leonardo",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "7,5 kg",
+      "url": "https://offerte4zampe.it/prodotto/leonardo-adult-classic-pesce-cibo-secco-per-gatti-sacco-da-7-5-kg-04002633758422-162bdc",
+      "verified_shops": 1,
+      "target_shops": 3,
+      "missing_shops": 2,
+      "offer_ids": [
+        "bauzaar:57356132122949"
+      ],
+      "candidate_offer_ids": [
+        "paco:6144"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
