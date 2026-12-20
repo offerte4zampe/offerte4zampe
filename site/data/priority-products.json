@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T04:56:08.223416+00:00",
+  "generated_at": "2026-12-20T12:09:03.171460+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
@@ -38,6 +38,7 @@
     "animaliapet:46976573374807",
     "animaliapet:46976574325079",
     "animaliapet:46976574882135",
+    "animaliapet:46976576454999",
     "animaliapet:46976577077591",
     "animaliapet:46976577667415",
     "animaliapet:46976581042519",
@@ -46,7 +47,6 @@
     "animaliapet:46976583958871",
     "animaliapet:46976584810839",
     "animaliapet:46976584876375",
-    "animaliapet:46976586318167",
     "animaliapet:46976586482007",
     "animaliapet:46976586973527",
     "animaliapet:46976589136215",
@@ -106,6 +106,7 @@
     "animaliapet:48587011850583",
     "animaliapet:48727702667607",
     "animaliapet:48893252370775",
+    "animaliapet:49026210857303",
     "animaliapet:50322990465367",
     "animaliapet:50440341913943",
     "animaliapet:50442257236311",
@@ -191,6 +192,7 @@
     "bauzaar:56820266139973",
     "bauzaar:56820266205509",
     "bauzaar:56820266664261",
+    "bauzaar:56820299465029",
     "bauzaar:56820299661637",
     "bauzaar:56820304904517",
     "bauzaar:56820401471813",
@@ -203,7 +205,6 @@
     "bauzaar:56820418150725",
     "bauzaar:56820420149573",
     "bauzaar:56820423000389",
-    "bauzaar:56820423098693",
     "bauzaar:56820425785669",
     "bauzaar:56820434469189",
     "bauzaar:56820436042053",
@@ -251,6 +252,7 @@
     "bauzaar:56961249706309",
     "bauzaar:56961288536389",
     "bauzaar:56961301905733",
+    "bauzaar:56961318289733",
     "bauzaar:56961324745029",
     "bauzaar:56961406533957",
     "bauzaar:56961408303429",
@@ -542,7 +544,6 @@
     "paco:5802",
     "paco:5833",
     "paco:5885",
-    "paco:59",
     "paco:5935",
     "paco:5953",
     "paco:5954",
@@ -577,6 +578,7 @@
     "paco:955",
     "paco:961",
     "paco:964",
+    "paco:966",
     "webpet:52568955552084",
     "webpet:52568971936084",
     "webpet:52569129189716",
@@ -1113,6 +1115,27 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
+      "product_id": "p-1644bfcc6ef9f617e78b",
+      "name": "Royal Canin Veterinary Diet Gastrointestinal Fibre Response 2 kg",
+      "brand": "Royal Canin",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "2 kg",
+      "url": "https://offerte4zampe.it/prodotto/royal-canin-gastroinstestinal-fibre-response-2kg-crocchette-gatti-03182550771337-17e78b",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "bauzaar:56820299465029",
+        "animaliapet:46976576454999"
+      ],
+      "candidate_offer_ids": [
+        "paco:966"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
       "product_id": "p-406b92bff0afb4b3f299",
       "name": "Royal Canin Urinary S/O 2Kg Crocchette Cani Adulti",
       "brand": "Royal Canin",
@@ -1362,27 +1385,6 @@
       ],
       "candidate_offer_ids": [
         "paco:923"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-f7a1ad5f195c5f04e7ff",
-      "name": "Royal Canin Sensible 33 400g Crocchette Gatti",
-      "brand": "Royal Canin",
-      "category": "crocchette",
-      "species": "gatto",
-      "format": "400 g",
-      "url": "https://offerte4zampe.it/prodotto/royal-canin-sensible-33-cat-food-400-g-0-4kg-03182550702263-04e7ff",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "animaliapet:46976586318167",
-        "bauzaar:56820423098693"
-      ],
-      "candidate_offer_ids": [
-        "paco:59"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
@@ -1975,25 +1977,6 @@
       "offer_ids": [
         "animaliapet:47231296176471",
         "bauzaar:56961301905733"
-      ],
-      "candidate_offer_ids": [],
-      "next_action": "find_additional_store",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-563fe8a54af96d4a1239",
-      "name": "Farmina Vet Life Feline Gastro Intestinal 2 kg",
-      "brand": "Farmina",
-      "category": "crocchette",
-      "species": "gatto",
-      "format": "2 kg",
-      "url": "https://offerte4zampe.it/prodotto/farmina-vet-life-feline-gastro-intestinal-2-kg-08010276025340-4a1239",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "bauzaar:56820452131141",
-        "paco:1342"
       ],
       "candidate_offer_ids": [],
       "next_action": "find_additional_store",
@@ -5718,6 +5701,26 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
+      "product_id": "p-563fe8a54af96d4a1239",
+      "name": "Farmina Vet Life Feline Gastro Intestinal 2 kg",
+      "brand": "Farmina",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "2 kg",
+      "url": "https://offerte4zampe.it/prodotto/farmina-vet-life-feline-gastro-intestinal-2-kg-08010276025340-4a1239",
+      "verified_shops": 1,
+      "target_shops": 3,
+      "missing_shops": 2,
+      "offer_ids": [
+        "bauzaar:56820452131141"
+      ],
+      "candidate_offer_ids": [
+        "paco:1342"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
       "product_id": "p-9ae54ff19d73e6a30eda",
       "name": "Farmina N&D Pumpkin Grain Free Neutered Feline Quaglia Zucca e Melograno 5 kg",
       "brand": "Farmina",
@@ -5733,6 +5736,26 @@
       ],
       "candidate_offer_ids": [
         "paco:3847"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-9c2131831f70c07802e6",
+      "name": "Farmina Vet Life Canine UltraHypo Wet Food 300 g - confezione da 6 pezzi",
+      "brand": "Farmina",
+      "category": "umido",
+      "species": "cane",
+      "format": "1,8 kg",
+      "url": "https://offerte4zampe.it/prodotto/farmina-vet-life-canine-ultrahypo-wet-food-300-g-confezione-da-6-pezzi-08606014106404-7802e6",
+      "verified_shops": 1,
+      "target_shops": 3,
+      "missing_shops": 2,
+      "offer_ids": [
+        "bauzaar:56961318289733"
+      ],
+      "candidate_offer_ids": [
+        "animaliapet:49026210857303"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
@@ -5758,6 +5781,26 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
+      "product_id": "p-ebbe0759fb29a3842e94",
+      "name": "Farmina UltaHypo 300g Lattina Cani",
+      "brand": "Farmina",
+      "category": "umido",
+      "species": "cane",
+      "format": "300 g",
+      "url": "https://offerte4zampe.it/prodotto/farmina-ultahypo-300g-lattina-cani-08606014106404-842e94",
+      "verified_shops": 1,
+      "target_shops": 3,
+      "missing_shops": 2,
+      "offer_ids": [
+        "animaliapet:49026210857303"
+      ],
+      "candidate_offer_ids": [
+        "bauzaar:56961318289733"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
       "product_id": "p-efe12573e79ebce2d993",
       "name": "Farmina Vet Life Feline Hepatic 85 g - confezione da 12 pezzi",
       "brand": "Farmina",
@@ -5773,26 +5816,6 @@
       ],
       "candidate_offer_ids": [
         "paco:5675"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-febfbe7d0d01132283f3",
-      "name": "Farmina Vet Life - Farmina Vet Life Renal Cibo Umido Per Gatti · Pollo · 24x85 gr",
-      "brand": "Farmina",
-      "category": "umido",
-      "species": "gatto",
-      "format": "2,04 kg",
-      "url": "https://offerte4zampe.it/prodotto/farmina-vet-life-farmina-vet-life-renal-cibo-umido-per-gatti-pollo-24x85-gr-08606014102864-2283f3",
-      "verified_shops": 1,
-      "target_shops": 3,
-      "missing_shops": 2,
-      "offer_ids": [
-        "paco:3136"
-      ],
-      "candidate_offer_ids": [
-        "bauzaar:56961324745029"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
@@ -6256,26 +6279,6 @@
       ],
       "candidate_offer_ids": [
         "paco:4549"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-55ebe01979eebccb5403",
-      "name": "Italianway - Italianway Sterilized Cibo Umido Per Gatti · 14x85 gr · Maiale e Mirtilli",
-      "brand": "Italian Way",
-      "category": "umido",
-      "species": "gatto",
-      "format": "1,19 kg",
-      "url": "https://offerte4zampe.it/prodotto/italianway-italianway-sterilized-cibo-umido-per-gatti-14x85-gr-maiale-e-mirtilli-08011789610597-cb5403",
-      "verified_shops": 1,
-      "target_shops": 3,
-      "missing_shops": 2,
-      "offer_ids": [
-        "paco:5603"
-      ],
-      "candidate_offer_ids": [
-        "bauzaar:58411836670277"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
