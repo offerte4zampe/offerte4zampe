@@ -49,3 +49,7 @@ MP20 escluso automaticamente dal 12/11 00:00 UTC per raggiungimento delle 48 ore
 ## 18 dicembre 2026 — GR20
 
 Prova nel carrello Bauzaar su Grandorf Dog Adult All Breeds 400 g, Manzo e tacchino, variante 56820042367301, 6 × 400 g. Prezzo da 21,30 € a 17,04 €, sconto di 4,26 € visibile sulla riga. Codice e articolo rimossi, senza acquisto. Fonte ufficiale: https://www.bauzaar.it/pages/promozioni. Sconto non cumulabile, senza minimo, fino al 29 dicembre e a esaurimento scorte. Termine della prova il 20 dicembre alle 00:00 UTC. Gli altri candidati restano esclusi in assenza di prova.
+
+## 20 dicembre 2026 — nuova prova GR20
+
+Nel carrello Bauzaar, una confezione Grandorf Dog Adult All Breeds Manzo e tacchino, 6 × 400 g, variante 56820042367301, è passata da 21,30 € a 17,04 €. GR20 ha applicato 4,26 € di sconto prima della spedizione. Codice e articolo rimossi, senza acquisto. La pagina promozioni Bauzaar indica il termine del 29 dicembre, scorte limitate, nessun minimo dichiarato e nessuna cumulabilità. La prova è valida fino al 22 dicembre alle 00:00 UTC secondo la finestra conservativa di 48 ore. Gli altri candidati restano esclusi in assenza di prova.
