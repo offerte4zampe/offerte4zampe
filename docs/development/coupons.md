@@ -45,3 +45,8 @@ Prova reale nel browser: Monopro biscotti Dog Adult All Breeds Grain Free 100 g,
 ## 12 novembre 2026 — scadenza della verifica MP20
 
 MP20 escluso automaticamente dal 12/11 00:00 UTC per raggiungimento delle 48 ore; controllo HTTP pubblico conferma assenza della scheda MP20 e presenza di CIOTOLA30. Nessun rinnovo di verified_at e nessuna nuova prova nel carrello effettuata. Fonte Bauzaar continua a dichiarare la promozione fino al 13/11: questo non rinnova l'evidenza. Otto test coupon superati; rigenerazione locale include solo CIOTOLA30. Nessuna modifica alla pagina necessaria: esclusione già online. Fonti pubbliche Isola e Paco consultate; rilettura dettagli Paco bloccata da HTTP 403. Pannelli affiliati non verificati e candidati non testati ancora esclusi. Nessun acquisto, account, newsletter o messaggio.
+
+
+## 17 dicembre 2026 — EDG20
+
+Bauzaar indica il 20% sui prodotti Edgard & Cooper, senza spesa minima, fino al 29 dicembre e a esaurimento scorte. Sul carrello di prova, riga Edgard & Cooper Bocconcini in salsa Grain free Cat Adult 85 g, Pollo, variante 60526021706053, quantità 1, da 1,32 € a 1,06 €. Il carrello ha mostrato EDG20 sulla riga. Codice e articolo rimossi dopo il test. La prova editoriale scade il 19 dicembre alle 00:00 UTC.
