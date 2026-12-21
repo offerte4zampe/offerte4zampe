@@ -72,5 +72,36 @@ test('demand selection is measured only for marked internal products after conse
  }
 });
 
+test('canonical product clicks use GA4 link dimensions without duplicating Worker metrics',()=>{
+ const href='https://offerte4zampe.it/go/bauzaar%3A1?from=product';
+ const dataset={merchantPosition:'product_offer_list',merchantHost:'www.bauzaar.it'};
+ const cases=[
+  {expected:1},
+  {type:'auxclick',button:1,expected:1},
+  {type:'auxclick',button:2,expected:0},
+  {defaultPrevented:true,expected:0},
+  {consent:'no',expected:0},
+  {privacy:{globalPrivacyControl:true},expected:0},
+  {privacy:{doNotTrack:'1'},expected:0},
+  {url:href.replace('offerte4zampe.it','outside.test'),expected:0},
+  {url:href.replace('from=product','from=home'),expected:0},
+  {data:{},expected:0},
+ ];
+ for(const {expected,consent='yes',privacy={},type='click',button=0,defaultPrevented=false,url=href,data=dataset} of cases){
+  const callbacks={},requests=[],window={};
+  const location={pathname:'/prodotto/canonical-product',origin:'https://offerte4zampe.it',href:'https://offerte4zampe.it/prodotto/canonical-product'};
+  const document={head:{appendChild(){}},querySelector:selector=>selector.includes('[data-canonical-product]')?{}:null,createElement:()=>({}),addEventListener:(name,cb)=>{callbacks[name]=cb}};
+  vm.runInNewContext(fs.readFileSync(new URL('../site/assets/metrics.js',import.meta.url),'utf8'),{
+   URL,window,location,document,navigator:privacy,localStorage:{getItem:()=>consent},
+   fetch:(path,options)=>{requests.push(JSON.parse(options.body));return Promise.resolve()}
+  });
+  callbacks[type]({type,button,defaultPrevented,target:{closest:tag=>tag==='a'?{href:url,dataset:data}:null}});
+  const clicks=(window.dataLayer||[]).filter(event=>event[1]==='product_merchant_click');
+  assert.equal(clicks.length,expected);
+  if(expected)assert.deepEqual({...clicks[0][2]},{link_id:'product_offer_list',link_domain:'www.bauzaar.it'});
+  assert.equal(requests.filter(event=>event.event==='merchant_click').length,0);
+ }
+});
+
 // Run the consent and GA4-specific regression checks with the existing metrics CI suite.
 await import('./check_ga4_consent.mjs');

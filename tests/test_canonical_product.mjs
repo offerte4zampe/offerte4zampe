@@ -11,6 +11,7 @@ function env(p=product){return {ASSETS:{fetch:async req=>{const path=new URL(req
 test('canonical HTML contains actual prices, totals and Product schema without client rendering',async()=>{
  const r=await canonicalProduct(new Request('https://offerte4zampe.it/prodotto/'+product.slug),env(),now);const html=await r.text();assert.equal(r.status,200);
  assert(html.includes('Shop A'));assert(html.includes('Shop B'));assert(html.includes('21,00'));assert(html.includes('26,00'));assert(html.includes('AggregateOffer'));assert(html.includes('index,follow'));assert(!html.includes('assets/product.js'));assert(html.includes('<base href="/">'));
+ assert.match(html,/href="\/go\/a%3A1\?from=product" data-merchant-host="shop.test" data-merchant-position="product_offer_list"/);
  assert(html.indexOf('Shop A')<html.indexOf('Shop B'),'total includes shipping, not just product price');
 });
 test('intro shows the best delivered total and qualifies incomplete comparisons',()=>{
