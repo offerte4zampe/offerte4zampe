@@ -1,0 +1,3 @@
+# Controllo catalogo del 21 dicembre 2026
+
+Alle 04:02 ora di Roma, entrambi i JSON di `main` (`4c89ffdadeb8f5d4c5bda5402c8c8751b3286678`) indicavano `2026-12-20T21:34:38.127981+00:00`, circa 5 ore e 28 minuti prima. Il workflow `Verify public homepage release` 50684390690 risultava riuscito sullo stesso SHA. Questa è una prova CI indiretta della pubblicazione. GET diretti con gli header richiesti e scrittura nella regia privata indisponibili senza un esecutore HTTP. Coda globale dei refresh non verificabile dal connettore. La regola PR122 per main fresco e pubblico non verificabile richiede controllo del deploy, senza nuova importazione. Nessuna azione in produzione.
