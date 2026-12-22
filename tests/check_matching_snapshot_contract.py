@@ -20,6 +20,7 @@ import tempfile
 
 ROOT=Path(__file__).resolve().parents[1]
 from check_matching_merchant_review import verify as verify_merchant_manifest
+from site_snapshot_parity import documents, verify_documents
 
 MANIFEST=ROOT/'tests/matching-join-manifest.json'
 HOLD_MANIFEST=ROOT/'tests/matching-review-hold-manifest.json'
@@ -124,11 +125,15 @@ def verify_models(base,actual,expected,joins,holds=None):
     return {'offers':len(left),'exact_identity_moves':len(moved),'expected_offers_fingerprint':fingerprint(expected['offers']),'expected_products_fingerprint':fingerprint(expected['products'])}
 
 
-def files(root):
-    site=root/'site';paths=list(site.rglob('*.html'))+list(site.glob('sitemap*.xml'))
+def routing_files(root):
+    site=root/'site';paths=[]
     for folder in ('canonical-products','canonical-routes'):paths+=list((site/'data'/folder).glob('*.json'))
     paths += [site/'data/canonical-sitemap.json',site/'data/canonical-route-list.json',site/'_redirects']
     return {str(p.relative_to(site)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+
+
+def files(root):
+    return documents(root) | routing_files(root)
 
 
 def worker_build(root,base_resolver,joins,holds=None,comparison_policy=None):
@@ -187,7 +192,8 @@ def main():
             if (base_tree/'automation/comparison_review.py').exists():shutil.copyfile(base_tree/'automation/comparison_review.py',common/'automation/comparison_review.py')
             inputs=['site/data/catalog.json.gz','site/data/price-history.json.gz','automation/product-registry.json']
             for p in inputs:assert len({(tree/p).read_bytes() for tree in trees})==1, 'Input snapshot differs: '+p
-            assert files(base_tree)==files(actual), 'Static input HTML/sitemap/shards differ'
+            verify_documents(base_tree,actual)
+            assert routing_files(base_tree)==routing_files(actual), 'Static input routing/shards differ'
             catalog=json.loads(gzip.decompress((base_tree/inputs[0]).read_bytes()))
             input_rows={o['id']:o for o in catalog['offers']}
             # Resolve only explicitly documented dormant records against this
@@ -212,7 +218,8 @@ def main():
                 for gen in GENERATORS:subprocess.run([sys.executable,gen],cwd=tree,env=env,check=True,stdout=subprocess.DEVNULL)
             b,c,a,e=[json.loads(gzip.decompress((tree/'contract-model.json.gz').read_bytes())) for tree in trees]
             for field in ('offers','products','registry'):assert b[field]==c[field], 'Legacy isolation model differs: '+field
-            assert files(base_tree)==files(common), 'Legacy isolation HTML/sitemap/shards differ'
+            verify_documents(base_tree,common,build_time=verification_now)
+            assert routing_files(base_tree)==routing_files(common), 'Legacy routing/shards differ'
             issues=[];result={'base_sha':base,'head_sha':head,'snapshot':catalog['generated_at'],'verification_as_of':verification_now,'offers':len(a['offers']),'legacy_isolation':'passed','merchant_review':manifest['merchant_review']['status'],'merge_ready':False,'dormant_join_states':review_plan['dormant_states']}
             base_ids={o['id']:o['product_id'] for o in b['offers']}
             diagnostic={**initial,'actual_moved':sorted(o['id'] for o in a['offers'] if base_ids[o['id']]!=o['product_id']),'manifest_sources':sorted(pair[0] for pair in joins),'explicit_review_holds':sorted(holds)}
