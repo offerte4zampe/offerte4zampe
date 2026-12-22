@@ -10,7 +10,7 @@ test('native previews isolate analytics and disable all Telegram publishing path
  assert.equal(p.vars.TELEGRAM_AMAZON_OWNER_ENABLED,'false');
  assert.deepEqual(p.analytics_engine_datasets,[]);assert.deepEqual(p.durable_objects.bindings,[]);
  assert(!p.routes?.length);assert(!p.triggers?.crons?.length);assert(!p.d1_databases?.length);
- assert.equal(config.vars.PRICE_TRACKING_ENABLED,'false');
+ assert.equal(config.vars.PRICE_TRACKING_ENABLED,'true');
  assert.equal(config.analytics_engine_datasets[0].dataset,'offerte4zampe_outbound');
  assert.equal(config.durable_objects.bindings[0].name,'TELEGRAM_PUBLISHER');
 });

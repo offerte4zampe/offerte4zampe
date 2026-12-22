@@ -1,8 +1,8 @@
 /* Observations only. Missing days are not interpolated. No historical discount claim. */
 (function(root){'use strict';
 const DAY=86400000;
-const ALLOWED_MERCHANTS=new Set(['bauzaar','isola-dei-tesori','paco','webpet','animaliapet']);
-function allowedOffer(id){return typeof id==='string'&&id.includes(':')&&ALLOWED_MERCHANTS.has(id.split(':',1)[0].toLowerCase());}
+const trade=typeof module==='object'&&module.exports?require('./trade.js'):root.O4ZTrade;
+const allowedOffer=id=>trade?.historicalOfferAllowed(id)===true;
 function summarize(rows,days,now=Date.now()){
  days=[30,90,180].includes(Number(days))?Number(days):30;
  const today=Math.floor(now/DAY)*DAY,cutoff=today-(days-1)*DAY;

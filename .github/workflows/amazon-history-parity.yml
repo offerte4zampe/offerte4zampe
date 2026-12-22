@@ -28,19 +28,18 @@ jobs:
           BASE="$(git merge-base HEAD origin/main)"
           git worktree add --detach "$RUNNER_TEMP/amazon-history-main" "$BASE"
           BASE_DIR="$RUNNER_TEMP/amazon-history-main" PR_DIR="$GITHUB_WORKSPACE" python - <<'PY'
-          import gzip, hashlib, json, os, pathlib, subprocess
+          import gzip, hashlib, json, os, pathlib, subprocess, sys
           base=pathlib.Path(os.environ['BASE_DIR'])
           pr=pathlib.Path(os.environ['PR_DIR'])
           def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-          def files(root):
-              return {str(p.relative_to(root/'site')):sha(p) for p in (root/'site').rglob('*.html')} | {str(p.relative_to(root/'site')):sha(p) for p in (root/'site').glob('sitemap*.xml')}
+          sys.path.insert(0,str(pr/'tests'))
+          from site_snapshot_parity import verify_documents
           def load(root,name):
               return json.loads(gzip.decompress((root/'site/data'/name).read_bytes()))
           # Prove the inputs really are the exact same tracked snapshot.
           for path in ['site/data/catalog.json.gz','site/data/price-history.json.gz','automation/product-registry.json']:
               assert sha(base/path)==sha(pr/path),f'Input snapshot mismatch: {path}'
-          tracked_before=files(base)
-          assert tracked_before==files(pr),'Tracked HTML/sitemaps differ before build'
+          verify_documents(base,pr)
           catalog=load(pr,'catalog.json.gz')
           assert len(catalog['offers'])>100,'Real snapshot missing; refusing fixture-only parity'
           # Freeze wall clock for both builds: sitemap lastmod must not drift
@@ -62,7 +61,7 @@ jobs:
               '  return cls.now(_d.timezone.utc).replace(tzinfo=None)\n'
               '_d.datetime=_Frozen\n')
           # Offline compatibility check only: exercise preserved non-Amazon history.
-          # Production defaults remain false; the separate safety job audits the disabled build.
+          # The separate safety job exercises the global off switch.
           env={**os.environ,'PRICE_TRACKING_ENABLED':'true','SNAPSHOT_FIXED_NOW':fixed_now,
                'PYTHONPATH':str(clock_dir)+os.pathsep+os.environ.get('PYTHONPATH','')}
           for root in [base,pr]:
@@ -84,11 +83,8 @@ jobs:
           for oid,rows in old_history.items():
               if merchant_by_id.get(oid) not in ('amazon','amazon.it','amazon_italy'):
                   assert new_history.get(oid)==rows,f'Non-Amazon history changed: {oid}'
-          actual=files(pr)
-          before=files(base)
-          changes=[p for p in sorted(set(actual)|set(before)) if actual.get(p)!=before.get(p)]
-          assert not changes,f'Generated HTML/sitemap parity failure, first 20: {changes[:20]}'
-          summary=(f'## Real snapshot parity\n- Catalog offers: {len(catalog["offers"])}\n- Canonical offers identical: {len(pr_model["offers"])}\n- HTML and sitemap files identical byte-for-byte: {len(actual)}\n- Non-Amazon observed history: unchanged\n')
+          comparison=verify_documents(base,pr,build_time=fixed_now)
+          summary=(f'## Real snapshot parity\n- Catalog offers: {len(catalog["offers"])}\n- Canonical offers identical: {len(pr_model["offers"])}\n- HTML and sitemap files identical byte-for-byte: {comparison["byte_identical"]}\n- Reviewed presentation pages: {", ".join(comparison["presentation_pages"])}\n- Guide lastmod checked: {", ".join(comparison["sitemap_metadata"])}\n- Non-Amazon observed history: unchanged\n')
           print(summary)
           if os.environ.get('GITHUB_STEP_SUMMARY'):
               with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:f.write(summary)

@@ -1,5 +1,26 @@
 (function(root){'use strict';
 const metadata=typeof module!=='undefined'&&module.exports?require('./catalog-metadata.js'):root.O4ZMetadata;
+const HISTORY_MERCHANTS = new Set(['bauzaar','isola-dei-tesori','paco','webpet','animaliapet','hygge']);
+const AMAZON_ORIGINS = new Set(['amazon','amazon.it','amazon_italy']);
+const merchantKey = value => String(value ?? '').trim().toLowerCase();
+function priceHistoryAllowed(merchantId){
+ return typeof merchantId==='string' && HISTORY_MERCHANTS.has(merchantKey(merchantId));
+}
+function historicalOfferAllowed(offerId){
+ if(typeof offerId!=='string')return false;
+ const split=offerId.indexOf(':');
+ return split>0 && split<offerId.length-1 && priceHistoryAllowed(offerId.slice(0,split));
+}
+function amazonOfferOrigin(offer){
+ const prefix=typeof offer?.id==='string'?offer.id.split(':',1)[0]:'';
+ return [prefix,offer?.merchant_id,offer?.merchant,offer?.source,offer?.source_type]
+  .some(value=>AMAZON_ORIGINS.has(merchantKey(value)));
+}
+function offerHistoryAllowed(offer){
+ return historicalOfferAllowed(offer?.id) &&
+  merchantKey(offer.id.split(':',1)[0])===merchantKey(offer.merchant_id) &&
+  !amazonOfferOrigin(offer);
+}
 // Data adapter only: all fee/threshold/weight calculations stay in shipping().
 function shippingRulesFromRows(rows,now=Date.now(),zone='IT'){
  const merchants=Object.create(null),selected=new Map();
@@ -120,5 +141,5 @@ function freshnessLabel(value,now=Date.now()){const t=Date.parse(value),hours=(n
 function productUrl(o){const slug=o?.product_slug;if(typeof slug==='string'&&/^[a-z0-9][a-z0-9-]{1,200}$/.test(slug))return '/prodotto/'+slug;const path=o?.product_url;return typeof path==='string'&&/^\/prodotto\/[a-z0-9][a-z0-9-]{1,200}$/.test(path)?path:'/confronta-cibo'}
 function goUrl(o,page='other'){return '/go/'+encodeURIComponent(o.id)+'?from='+(['home','catalog','product','basket','other'].includes(page)?page:'other')}
 function reportUrl(o){const p=new URLSearchParams();for(const [key,source,limit] of [['id','id',100],['title','title',240],['shop','merchant',100],['price','price',30],['checked','checked_at',60]])p.set(key,String(o[source]??'').slice(0,limit));return 'segnala-errore.html#'+p;}
-const api={quantityUnverified,merchantPromotion,merchantPromotionHTML,appendMerchantPromotion,formatTimestamp,relativeTime,freshnessLabel,productUrl,merchantUrl,goUrl,shippingRulesFromRows,shipping,discount,merchant,matchKey,groupOffers,reportUrl};if(typeof module!=='undefined')module.exports=api;else root.O4ZTrade=api;
+const api={quantityUnverified,priceHistoryAllowed,historicalOfferAllowed,offerHistoryAllowed,amazonOfferOrigin,merchantPromotion,merchantPromotionHTML,appendMerchantPromotion,formatTimestamp,relativeTime,freshnessLabel,productUrl,merchantUrl,goUrl,shippingRulesFromRows,shipping,discount,merchant,matchKey,groupOffers,reportUrl};if(typeof module!=='undefined')module.exports=api;else root.O4ZTrade=api;
 })(typeof window!=='undefined'?window:this);

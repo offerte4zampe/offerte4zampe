@@ -1,5 +1,7 @@
+import gzip
 import json
 import os
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,6 +10,46 @@ from unittest.mock import patch
 from automation.price_feature_gate import apply, redact_html
 
 class PriceFeatureGateTests(unittest.TestCase):
+    def test_templates_keep_complete_copy_when_price_features_are_disabled(self):
+        site = Path(__file__).resolve().parents[1] / 'site'
+        home, seasonal = (site / 'index.html').read_text(), (site / 'black-friday-animali.html').read_text()
+        self.assertIn('href="/leggere-storico-prezzi">Come leggere lo storico prezzi', home)
+        hidden_home = redact_html(home)
+        self.assertNotIn('Distingui le rilevazioni osservate', hidden_home)
+        self.assertNotIn('<h3></h3>', hidden_home)
+        self.assertNotIn('confrontato con altri negozi o con lo', hidden_home)
+        hidden_seasonal = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', redact_html(seasonal)))
+        self.assertIn('L’edizione 2026 è conclusa.', hidden_seasonal)
+        for fragment in ('con lo verificato', 'i minimi .', 'lo e il metodo'):
+            self.assertNotIn(fragment, hidden_seasonal)
+        self.assertIn('comparatore completo e il metodo di rilevazione', hidden_seasonal)
+        self.assertIn('rel="canonical" href="https://offerte4zampe.it/black-friday-animali"', seasonal)
+
+    def test_enabled_publication_filters_legacy_history_at_asset_boundary(self):
+        with tempfile.TemporaryDirectory() as td:
+            site = Path(td)
+            (site / 'data/canonical-products').mkdir(parents=True)
+            history = {'started_at':'2026-11-07', 'updated_at':'2026-11-08T07:00:00Z', 'retention_days':180,
+                       'offers':{'amazon:ASIN': [{'low':1}], 'unknown:1': [{'low':2}],
+                                 'bauzaar:1': [{'low':12}], 'hygge:1': [{'low':14}]}}
+            archive = site / 'data/price-history.json.gz'
+            archive.write_bytes(gzip.compress(json.dumps(history).encode()))
+            shard = site / 'data/canonical-products/00.json'
+            shard.write_text(json.dumps({
+                'mixed': {'offer_ids':['amazon:ASIN','bauzaar:1'], 'history':[{'low':1}]},
+                'allowed': {'offer_ids':['bauzaar:1'], 'history':[{'low':12}]},
+            }))
+            with patch.dict(os.environ, {'PRICE_TRACKING_ENABLED':'true'}):
+                apply(site)
+            self.assertEqual(set(json.loads(gzip.decompress(archive.read_bytes()))['offers']), {'bauzaar:1','hygge:1'})
+            published = {}
+            for path in (site / 'data/history').glob('*.json.gz'):
+                published.update(json.loads(gzip.decompress(path.read_bytes()))['offers'])
+            self.assertEqual(set(published), {'bauzaar:1','hygge:1'})
+            products = json.loads(shard.read_text())
+            self.assertNotIn('history', products['mixed'])
+            self.assertEqual(products['allowed']['history'], [{'low':12}])
+
     def test_disabled_build_excludes_deployed_history_without_touching_source(self):
         with tempfile.TemporaryDirectory() as td:
             site = Path(td)

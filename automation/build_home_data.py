@@ -8,6 +8,7 @@ import os
 import json
 import pathlib
 import re
+import subprocess
 
 
 try:
@@ -18,10 +19,11 @@ except ImportError:
     from product_link import product_url
 
 try:
-    from .price_merchant_policy import price_history_allowed
+    from .price_merchant_policy import offer_history_allowed
 except ImportError:
-    from price_merchant_policy import price_history_allowed
+    from price_merchant_policy import offer_history_allowed
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+SPOTLIGHT_MINIMUMS = None  # Pair of (euro cents, percent), pending the owner's selection.
 
 
 # Editorial demand evidence: product FAMILY popularity, not Google search volumes
@@ -93,7 +95,7 @@ def demand_selection(candidates, now, sources=None):
     return chosen
 
 
-def build(catalog, now=None, history=None):
+def build(catalog, now=None, history=None, shipping_rules=None, spotlight_minimums=SPOTLIGHT_MINIMUMS):
     try:
         from .merchant_promotions import annotate
     except ImportError:
@@ -142,7 +144,7 @@ def build(catalog, now=None, history=None):
             continue
         o = dict(original)
         past = []
-        for entry in (history_rows.get(o['id'], []) if price_history_allowed(o.get('merchant_id')) else []):
+        for entry in (history_rows.get(o['id'], []) if offer_history_allowed(o) else []):
             try:
                 day = datetime.date.fromisoformat(entry['day'])
                 value = entry['last']
@@ -199,19 +201,56 @@ def build(catalog, now=None, history=None):
         shops[shop] += 1
         if len(selected) >= 42:
             break
-    spotlight_pool = [o for o in selected if 'verified_discount_pct' in o or 'comparison_savings_pct' in o][:3]
-    daily_pick_id = spotlight_pool[today.toordinal() % len(spotlight_pool)]['id'] if spotlight_pool else None
     counts = collections.Counter(o['brand'] for o in rows if o.get('brand'))
     fields = ['id', 'title', 'merchant', 'merchant_id', 'brand', 'variant', 'price', 'weight_kg', 'image', 'image_local', 'url', 'affiliate_url', 'available', 'checked_at', 'canonical_title', 'canonical_format', 'canonical_shop_count', 'product_slug', 'product_url', 'unit_price', 'unit_price_unit', 'verified_before_price', 'verified_discount_pct', 'comparison_other_price', 'comparison_savings_pct', 'comparison_savings_eur', 'comparison_other_merchant', 'merchant_promotion', 'quantity_verified', 'weight_conflict', 'demand_valid_until']
+    spotlight = None
+    if shipping_rules and spotlight_minimums:
+        eligible = select_delivered_spotlights(candidates, sources, shipping_rules, now, spotlight_minimums)
+        if eligible:
+            winner = eligible[0]
+            offer = next(o for o in candidates if o['id'] == winner['offer_id'])
+            spotlight = {**winner, 'offer': {k: offer[k] for k in fields if k in offer}}
     return {k: catalog[k] for k in ['generated_at', 'refresh_hours', 'sources']} | {
         'stats': {'offers': len(catalog['offers']), 'brands': len({o.get('brand') for o in catalog['offers'] if o.get('brand')})},
         'top_brands': [brand for brand, count in counts.most_common(10)],
-        'daily_pick_id': daily_pick_id,
+        'daily_pick_id': spotlight['offer_id'] if spotlight else None,
+        'spotlight': spotlight,
         'demand_evidence': {'checked_at': DEMAND_CHECKED, 'expires_at': DEMAND_EXPIRES, 'sources': DEMAND_SOURCES},
         'demand_picks': [{k: o[k] for k in fields if k in o} for o in demand_selection(candidates, now, sources)],
         'offers': [{k: o[k] for k in fields if k in o} for o in selected],
     }
 
+
+def select_delivered_spotlights(candidates, sources, rules, now, minimums):
+    """Use the same delivery calculator as the product page."""
+    minimum_cents, minimum_percent = minimums
+    if type(minimum_cents) is not int or minimum_cents < 1 or not 0 < minimum_percent < 100:
+        raise ValueError('Spotlight needs positive minimums in cents and percent')
+    projected = []
+    for offer in candidates:
+        if not offer.get('product_identity_verified'):
+            continue
+        source = sources.get(offer['merchant_id'], {})
+        projected.append({**offer, 'source_checked_at': source.get('checked_at')})
+    request = json.dumps({'offers': projected, 'rules': rules, 'now': now.timestamp() * 1000})
+    result = subprocess.run(['node', str(ROOT/'automation/home_spotlight.cjs')], input=request,
+                            capture_output=True, text=True, check=True, timeout=30)
+    return [row for row in json.loads(result.stdout)
+            if row['savings_cents'] >= minimum_cents and row['savings_pct'] >= minimum_percent]
+
+
+def home_format(offer):
+    variant = (offer.get('variant') or '').strip()
+    weight = offer.get('weight_kg')
+    if (re.fullmatch(r'(?:1\s*ct)?', variant, re.I) and type(weight) in (int, float)
+            and math.isfinite(weight) and weight > 0 and not offer.get('weight_conflict')
+            and offer.get('quantity_verified') is not False):
+        canonical = offer.get('canonical_format') or ''
+        if re.search(r'\b(?:g|kg)\b', canonical):
+            return canonical
+        grams = weight * 1000
+        return (f'{grams:g} g' if weight < 1 else f'{weight:g} kg').replace('.', ',')
+    return variant or offer.get('canonical_format') or ''
 
 
 
@@ -297,7 +336,8 @@ def main():
     print(f'Telegram picks: {picks_path.stat().st_size} bytes')
     history_path = ROOT/'site/data/price-history.json.gz'
     history = json.loads(gzip.decompress(history_path.read_bytes())) if history_path.exists() else {}
-    payload = build(data, history=history)
+    rules = json.loads((ROOT/'site/data/shipping-rules.json').read_text())
+    payload = build(data, history=history, shipping_rules=rules)
     path.write_text(json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + '\n')
     home = ROOT/'site/index.html'
     home.write_text(render_home(home.read_text(), payload))
@@ -318,8 +358,7 @@ def pick(payload):
         if brand not in brands:
             picked.append(o)
             brands.add(brand)
-    hero = next((o for o in picked if o['id'] == payload.get('daily_pick_id')), None)
-    return picked, (hero or (picked[0] if picked else None))
+    return picked, payload.get('spotlight')
 
 
 def replace_region(html, element_id, content):
@@ -339,11 +378,12 @@ def replace_region(html, element_id, content):
 def render_home(html, payload, now=None):
     now = now or datetime.datetime.now(datetime.timezone.utc)
     # Fail closed even when a stale pre-generated home payload is supplied.
-    if os.environ.get('PRICE_TRACKING_ENABLED','false').lower() != 'true':
-        payload = {**payload, **{key: [
-            {k:v for k,v in item.items() if k not in ('verified_before_price','verified_discount_pct')}
-            for item in payload.get(key, [])
-        ] for key in ('offers', 'demand_picks')}}
+    tracking_enabled = os.environ.get('PRICE_TRACKING_ENABLED','false').lower() == 'true'
+    payload = {**payload, **{key: [
+        item if tracking_enabled and offer_history_allowed(item) else
+        {k:v for k,v in item.items() if k not in ('verified_before_price','verified_discount_pct')}
+        for item in payload.get(key, [])
+    ] for key in ('offers', 'demand_picks')}}
     from html import escape as h, unescape
     from urllib.parse import urlencode, quote
     import re
@@ -364,7 +404,7 @@ def render_home(html, payload, now=None):
         from .merchant_promotions import render as render_promotion
     except ImportError:
         from merchant_promotions import render as render_promotion
-    def card(o, spotlight=False, demand=False):
+    def card(o, spotlight=None, demand=False):
         tag = 'h3'
         demand_attr = ' data-demand-choice="product"' if demand else ''
         demand_validity = ' data-demand-valid-until="'+h(o['demand_valid_until'],quote=True)+'"' if demand else ''
@@ -382,7 +422,23 @@ def render_home(html, payload, now=None):
             cta = f'Confronta {count} negozi →' if count >= 2 else 'Vedi prezzo e negozio →'
         if o.get('unit_price') and o.get('unit_price_unit'):
             unit = '<p class="micro">'+money(o['unit_price'])+'/'+h(o['unit_price_unit'])+'</p>'
-        if 'verified_discount_pct' in o:
+        price_label, price = 'Qui', o['price']
+        proof = spotlight or 'verified_discount_pct' in o or 'comparison_savings_pct' in o
+        spotlight_attrs = ''
+        if spotlight:
+            price_label, price = 'Totale consegnato', spotlight['total_cents'] / 100
+            percentage = f"{spotlight['savings_pct']:.1f}".replace('.', ',')
+            savings = money(spotlight['savings_cents'] / 100)
+            other_total = money(spotlight['other_total_cents'] / 100)
+            evidence = ('<div class="price-evidence is-comparison"><span class="savings-badge">'
+                        +savings+' di risparmio · '+percentage+'%</span>'
+                        +'<p class="price-before">'+h(spotlight['other_merchant'])+' '+other_total+'</p>'
+                        +'<p class="price-proof-note">Una confezione, consegna standard inclusa.</p></div>')
+            spotlight_attrs = (f' data-spotlight-until="{h(spotlight["valid_until"],quote=True)}"'
+                               f' data-spotlight-total="{spotlight["total_cents"]}"'
+                               f' data-spotlight-other-total="{spotlight["other_total_cents"]}"'
+                               f' data-spotlight-offer="{h(o["id"],quote=True)}"')
+        elif 'verified_discount_pct' in o:
             evidence = ('<div class="price-evidence is-drop"><span class="savings-badge">−'
                         +h(str(o['verified_discount_pct']).replace('.', ','))+'% RIBASSO</span>'
                         +'<p class="price-before">Prima <del>'+money(o['verified_before_price'])+'</del></p>'
@@ -395,7 +451,8 @@ def render_home(html, payload, now=None):
                         +h(o['comparison_other_merchant'])+' · non è uno sconto del negozio</p></div>')
         else:
             evidence = '<p class="micro price-no-discount">Prezzo aggiornato · nessuno sconto verificato</p>'
-        return f'''<article class="{'spotlight-product' if spotlight else 'home-deal'}{' has-price-proof' if ('verified_discount_pct' in o or 'comparison_savings_pct' in o) else ''}" data-home-offer="{h(o['checked_at'],quote=True)}"{demand_validity}>{img}<p class="micro">{h(o['merchant'])} · {h(o['brand'])}</p><{tag}><a class="product-title-link"{demand_attr} href="{h(product_url(o),quote=True)}">{h(title)}</a></{tag}><p class="micro">{h(o.get('variant') or '')}</p><p class="catalog-price"><span class="price-now-label">Qui</span><strong>{money(o['price'])}</strong></p>{evidence}{render_promotion(o)}{unit}<p class="micro">Rilevato: <time datetime="{h(o['checked_at'],quote=True)}">{h(o['checked_at'][:16].replace('T',' '))} UTC</time></p>{buy}<a class="btn secondary"{demand_attr} href="{h(product_url(o),quote=True)}">{cta}</a>{error_link(o)}</article>'''
+        promotion = '' if spotlight else render_promotion(o)
+        return f'''<article class="{'spotlight-product' if spotlight else 'home-deal'}{' has-price-proof' if proof else ''}" data-home-offer="{h(o['checked_at'],quote=True)}"{demand_validity}{spotlight_attrs}>{img}<p class="micro">{h(o['merchant'])} · {h(o['brand'])}</p><{tag}><a class="product-title-link"{demand_attr} href="{h(product_url(o),quote=True)}">{h(title)}</a></{tag}><p class="micro">{h(home_format(o))}</p><p class="catalog-price"><span class="price-now-label">{price_label}</span><strong>{money(price)}</strong></p>{evidence}{promotion}{unit}<p class="micro">Rilevato: <time datetime="{h(o['checked_at'],quote=True)}">{h(o['checked_at'][:16].replace('T',' '))} UTC</time></p>{buy}<a class="btn secondary"{demand_attr} href="{h(product_url(o),quote=True)}">{cta}</a>{error_link(o)}</article>'''
     # Replace our complete block idempotently before the social/advertising
     # distractions. Older templates and tests can omit this optional section.
     html = re.sub(r'<!-- demand-selection:start -->.*?<!-- demand-selection:end -->', '', html, flags=re.S)
@@ -432,9 +489,11 @@ def render_home(html, payload, now=None):
         if anchor:
             html = html[:anchor.start()] + block + html[anchor.start():]
     deals, hero = pick(payload)
+    if hero and now >= datetime.datetime.fromisoformat(hero['valid_until'].replace('Z', '+00:00')):
+        hero = None
     parts = {
         'home-deals': ''.join(card(o) for o in deals) if deals else '<p class="home-no-proof">Oggi non risultano ribassi o risparmi tra negozi sufficientemente verificati. <a href="/confronta-cibo">Confronta comunque i prezzi aggiornati →</a></p>',
-        'home-spotlight': '<h2 class="sr-only">Risparmio verificato in evidenza</h2>'+card(hero, True) if hero else '<p class="micro">Nessun risparmio verificato al momento. <a href="/confronta-cibo">Esplora i prezzi rilevati →</a></p>',
+        'home-spotlight': card(hero['offer'], spotlight=hero) if hero else '',
         'home-deals-status': 'Catalogo aggiornato il '+h(payload['generated_at'][:16].replace('T',' '))+' UTC. '+(str(sum('verified_discount_pct' in o for o in deals))+' ribassi storici verificati, ' if os.environ.get('PRICE_TRACKING_ENABLED','false').lower() == 'true' else '')+str(sum('comparison_savings_pct' in o and 'verified_discount_pct' not in o for o in deals))+' risparmi tra negozi verificati nella selezione. In questa sezione non pubblichiamo prezzi senza prova di risparmio. Spedizione esclusa.',
         'home-stats': ''.join('<span>'+h(s)+'</span>' for s in [f"{payload['stats']['offers']:,}".replace(',', '.')+' offerte importate', str(payload['stats']['brands'])+' marche', str(sum(s.get('offers',0)>0 for s in payload['sources']))+' negozi', 'Verifiche programmate ogni '+str(payload['refresh_hours'])+' ore']),
         'home-brands': ''.join(link(brand, brand=brand) for brand in payload['top_brands']),
@@ -442,10 +501,9 @@ def render_home(html, payload, now=None):
     }
     for element_id, content in parts.items():
         html = replace_region(html, element_id, content)
-    # Match the promotion heading to the evidence actually available.
-    heading = 'OFFERTA DEL GIORNO' if hero else 'NESSUNA OFFERTA VERIFICATA OGGI'
-    html = re.sub(r'(<span\b[^>]*\bid="daily-pick-label"[^>]*>)[^<]*(</span>)',
-                  lambda m: m[1] + heading + m[2], html, count=1)
+    html = re.sub(r'<section\b[^>]*\bid="home-spotlight-section"[^>]*>',
+                  '<section class="daily-pick" id="home-spotlight-section"'+('' if hero else ' hidden')+'>',
+                  html, count=1)
     # Keep both SEO descriptions aligned with the actual imported shops, not a stale static list.
     shops = [s['name'] for s in payload['sources'] if s.get('offers', 0) > 0 and s.get('name')]
     if shops:
