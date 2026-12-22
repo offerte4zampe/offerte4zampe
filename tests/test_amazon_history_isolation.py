@@ -30,11 +30,12 @@ class AmazonHistoryIsolationTests(unittest.TestCase):
 
     def test_unapproved_non_amazon_source_history_is_preserved_without_publication(self):
         stamp='2026-11-08T07:00:00Z'
-        old={'offers':{'hygge:1':[{'day':'2026-11-07','low':10,'high':10,'last':10,'available':True}]},'identities':{'hygge:1':'legacy'}}
+        old={'offers':{'new-unapproved-store:1':[{'day':'2026-11-07','low':10,'high':10,'last':10,'available':True}]},'identities':{'new-unapproved-store:1':'legacy'}}
         out=update(old,{'generated_at':stamp,'offers':[]},'2026-11-08')
         self.assertEqual(out['offers'],old['offers'])
         self.assertEqual(out['identities'],old['identities'])
-        self.assertFalse(history_offer_allowed('hygge:1'))
+        self.assertFalse(history_offer_allowed('new-unapproved-store:1'))
+        self.assertTrue(history_offer_allowed('hygge:1'))
 
     def test_history_shards_cannot_publish_amazon_even_with_legacy_input(self):
         import tempfile, gzip, hashlib, json
@@ -51,9 +52,11 @@ class AmazonHistoryIsolationTests(unittest.TestCase):
     def test_aggregate_min_max_mean_ignores_amazon(self):
         today='2026-11-08'
         rows=[{'id':'amazon:ASIN','merchant_id':'amazon'},
+              {'id':'amazon:legacy','merchant_id':'bauzaar'},
               {'id':'bauzaar:1','merchant_id':'bauzaar'}]
         history={'offers':{
            'amazon:ASIN':[{'day':today,'low':1,'high':2,'last':1.5,'available':True}],
+           'amazon:legacy':[{'day':today,'low':1,'high':2,'last':1.5,'available':True}],
            'bauzaar:1':[{'day':today,'low':15,'high':16,'last':15.5,'available':True}]
         }}
         result=observed_history(rows,history)

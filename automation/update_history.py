@@ -2,14 +2,10 @@
 import gzip,json,datetime,hashlib,math,copy,os
 from pathlib import Path
 try:
- from .price_merchant_policy import price_history_allowed, history_offer_allowed
+ from .price_merchant_policy import amazon_origin, history_offer_allowed
 except ImportError:
- from price_merchant_policy import price_history_allowed, history_offer_allowed
+ from price_merchant_policy import amazon_origin, history_offer_allowed
 ROOT=Path(__file__).resolve().parents[1]
-def amazon_origin(offer):
- # Only origin fields: a non-Amazon offer may legitimately have an Amazon affiliate link.
- return any(str(offer.get(field) or '').strip().lower() in ('amazon','amazon.it','amazon_italy') for field in ('merchant_id','merchant','source_type','source'))
-
 def update(history,catalog,today):
  cutoff=(datetime.date.fromisoformat(today)-datetime.timedelta(days=179)).isoformat()
  # Storage preservation and publication permission are independent: keep every non-Amazon merchant.

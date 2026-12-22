@@ -10,7 +10,7 @@ NOW = datetime.datetime(2026, 11, 4, 12, tzinfo=UTC)
 STAMP = NOW.isoformat()
 
 def offer(number, brand=None, price=20, checked_at=STAMP):
-    return dict(id='merchant:'+str(number), merchant_id='bauzaar', merchant='Pet Store',
+    return dict(id='bauzaar:'+str(number), merchant_id='bauzaar', merchant='Pet Store',
                 brand=brand or ('Brand '+str(number)), title='Dog food '+str(number)+' 2 kg',
                 category='Dog Food', variant='2 kg', price=price, weight_kg=2,
                 image='https://example.com/p.jpg', url='https://example.com/p', available=True,
@@ -22,7 +22,7 @@ def catalog(offers):
 
 class MerchandisingTests(unittest.TestCase):
     def setUp(self):
-        # These legacy cases validate behavior only if Amazon explicitly permits history.
+        # Historical examples use approved non-Amazon offers.
         self._flag = patch.dict(os.environ, {'PRICE_TRACKING_ENABLED':'true'})
         self._flag.start()
         self.addCleanup(self._flag.stop)
@@ -39,7 +39,7 @@ class MerchandisingTests(unittest.TestCase):
         self.assertTrue(all('verified_discount_pct' not in o for o in result['offers'][1:]))
         self.assertNotIn('previous_price',result['offers'][1])
         picks,hero=pick(result)
-        self.assertEqual(hero['id'],a['id'])
+        self.assertIsNone(hero)
         self.assertEqual(picks[0]['id'],a['id'])
 
     def test_two_prior_days_and_lowest_prior_price_required(self):
@@ -127,38 +127,47 @@ class MerchandisingTests(unittest.TestCase):
         self.assertEqual(data['offers'][0]['comparison_savings_pct'],20)
 
 
-    def test_large_spotlight_is_offer_of_the_day_only_when_verified(self):
-        template = '<main id="main"><span id="daily-pick-label">Dal catalogo reale</span>'+''.join(
-            '<div id="'+name+'"></div>' for name in
-            ('home-stats','home-spotlight','home-deals-status','home-deals','home-brands','home-shops'))+'</main>'
-        a = offer(99)
-        absent = render_home(template, build(catalog([a]), NOW))
-        self.assertIn('NESSUNA OFFERTA VERIFICATA OGGI', absent)
-        self.assertNotIn('OFFERTA DEL GIORNO</span>', absent)
-        history = {'offers': {a['id']: [
-            dict(day='2026-11-01', last=30), dict(day='2026-11-02', last=30)]}}
-        present = render_home(template, build(catalog([a]), NOW, history))
-        self.assertIn('OFFERTA DEL GIORNO</span>', present)
-        self.assertIn('−33,3% RIBASSO', present)
-        self.assertIn('Prima <del>30,00 €</del>', present)
+    def test_spotlight_requires_both_delivered_savings_thresholds(self):
+        template = '<main id="main"><section class="daily-pick" id="home-spotlight-section" hidden>' \
+            '<h2 id="daily-pick-label">Offerta in evidenza</h2><div id="home-spotlight"></div></section>'+''.join(
+                '<div id="'+name+'"></div>' for name in
+                ('home-stats','home-deals-status','home-deals','home-brands','home-shops'))+'</main>'
+        one = {**offer(20, price=1.39), 'variant':'1ct', 'weight_kg':.05,
+               'canonical_format':'50 g', 'quantity':{'verified':True},
+               'product_identity_verified':True, 'product_id':'p-exact', 'product_url':'/prodotto/snack-50-g'}
+        two = {**one, 'id':'animaliapet:20', 'merchant_id':'animaliapet', 'merchant':'Animaliapet', 'price':2.50}
+        data = catalog([one,two])
+        data['sources'].append(dict(id='animaliapet', status='ok', checked_at=STAMP, name='Animaliapet'))
+        rules = {'checked_at':STAMP, 'merchants':{'bauzaar':{'fee':6.90}, 'animaliapet':{'fee':5.99}}}
+        for minimums in (None, (300,10), (21,1), (10,3)):
+            payload = build(data,NOW,shipping_rules=rules,spotlight_minimums=minimums)
+            output = render_home(template,payload,NOW)
+            self.assertIsNone(payload['daily_pick_id'])
+            self.assertIn('id="home-spotlight-section" hidden',output)
+            self.assertIn('<div id="home-spotlight"></div>',output)
+        payload = build(data,NOW,shipping_rules=rules,spotlight_minimums=(20,2))
+        html = render_home(template,payload,NOW)
+        spotlight = html.split('</section>',1)[0]
+        self.assertIn('Totale consegnato',spotlight)
+        self.assertIn('8,29 €',spotlight)
+        self.assertIn('8,49 €',spotlight)
+        self.assertIn('0,20 € di risparmio',spotlight)
+        self.assertIn('2,4%',spotlight)
+        self.assertIn('>50 g<',spotlight)
+        self.assertNotIn('44,4%',spotlight)
+        self.assertNotIn('1ct',spotlight)
+        self.assertEqual(payload['daily_pick_id'],one['id'])
+        expired = render_home(template,payload,NOW+datetime.timedelta(hours=12))
+        self.assertIn('<div id="home-spotlight"></div>',expired)
 
-
-    def test_daily_hero_rotates_only_among_verified_deals(self):
-        a,b,c = offer(51),offer(52),offer(53)
-        history={'offers': {row['id']:[
-            dict(day='2026-11-01',last=30),dict(day='2026-11-02',last=30)
-        ] for row in (a,b,c)}}
-        first=build(catalog([a,b,c]), NOW, history)
-        self.assertIn(first['daily_pick_id'],[o['id'] for o in first['offers']])
-        self.assertEqual(pick(first)[1]['id'], first['daily_pick_id'])
-        tomorrow = NOW + datetime.timedelta(days=1)
-        next_catalog = catalog([{**o,'checked_at':tomorrow.isoformat()} for o in (a,b,c)])
-        next_catalog['sources'][0]['checked_at']=tomorrow.isoformat()
-        second=build(next_catalog, tomorrow, history)
-        self.assertIn(second['daily_pick_id'],[o['id'] for o in second['offers']])
-        self.assertNotEqual(first['daily_pick_id'],second['daily_pick_id'])
-        self.assertIsNone(build(catalog([a]), NOW)['daily_pick_id'])
-
+    def test_history_does_not_replace_missing_delivered_spotlight(self):
+        a = offer(51)
+        history = {'offers': {a['id']:[
+            dict(day='2026-11-01',last=30),dict(day='2026-11-02',last=30)]}}
+        result = build(catalog([a]),NOW,history)
+        self.assertIn('verified_discount_pct',result['offers'][0])
+        self.assertIsNone(result['spotlight'])
+        self.assertIsNone(result['daily_pick_id'])
 
 
 class DemandSelectionTests(unittest.TestCase):
@@ -181,7 +190,7 @@ class DemandSelectionTests(unittest.TestCase):
         rows = [self.row(), self.row(2, 18) | dict(merchant_id='other',merchant='Other')]
         rows += [self.row(3, 15)]  # duplicate seller does not count as third shop
         payload = build(self.make(rows), self.now)
-        self.assertEqual([(o['id'],o['price'],o['canonical_shop_count']) for o in payload['demand_picks']], [('merchant:1',12,2)])
+        self.assertEqual([(o['id'],o['price'],o['canonical_shop_count']) for o in payload['demand_picks']], [('bauzaar:1',12,2)])
         self.assertEqual(rows[0]['price'],12)
         self.assertNotIn('canonical_shop_count',rows[0])
 
@@ -228,7 +237,7 @@ class DemandSelectionTests(unittest.TestCase):
         self.assertEqual(result.count('id="prodotti-cercati"'),1)
         self.assertLess(result.index('id="prodotti-cercati"'),result.index('class="social-follow-section"'))
         self.assertIn('Vedi prezzo e negozio',result)
-        self.assertIn('href="/go/merchant%3A1?from=home"',result)
+        self.assertIn('href="/go/bauzaar%3A1?from=home"',result)
         self.assertIn('rel="sponsored nofollow noopener noreferrer"',result)
         self.assertIn('Vedi da Pet Store',result)
         self.assertIn('src="/img/p/'+('a'*24)+'-400.webp"',result)

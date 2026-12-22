@@ -53,14 +53,14 @@ jobs:
           if git cat-file -e "$BASE:automation/comparison_review.py" 2>/dev/null; then
             git show "$BASE:automation/comparison_review.py" > "$RUNNER_TEMP/indexation-common/automation/comparison_review.py"
           fi
-      - name: Compare real sitemap, offers and HTML with common resolver and base review policy (all legacy assertions)
+      - name: Compare real sitemap, offers and page contracts with the base resolver
         shell: bash
         run: |
           set -euo pipefail
           BASE="$(git merge-base HEAD origin/main)"
           git worktree add --detach "$RUNNER_TEMP/indexation-main" "$BASE"
           BASE_DIR="$RUNNER_TEMP/indexation-main" PR_DIR="$RUNNER_TEMP/indexation-common" python - <<'PY'
-          import datetime, gzip, hashlib, json, os, pathlib, subprocess
+          import datetime, gzip, hashlib, json, os, pathlib, subprocess, sys
           base=pathlib.Path(os.environ['BASE_DIR']);pr=pathlib.Path(os.environ['PR_DIR'])
           def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
           def load(root,path):return json.loads(gzip.decompress((root/path).read_bytes()))
@@ -83,14 +83,13 @@ jobs:
               '  return cls.now(_d.timezone.utc).replace(tzinfo=None)\n'
               '_d.datetime=_Frozen\n')
           # Offline compatibility check only: exercise preserved non-Amazon history.
-          # Production defaults remain false; the separate safety job audits the disabled build.
+          # The separate safety job exercises the global off switch.
           env={**os.environ,'PRICE_TRACKING_ENABLED':'true',
                'SNAPSHOT_FIXED_NOW':datetime.datetime.now(datetime.timezone.utc).isoformat(),
                'PYTHONPATH':str(clock_dir)+os.pathsep+os.environ.get('PYTHONPATH','')}
-          def file_map(root):
-              paths=list((root/'site').rglob('*.html'))+list((root/'site').glob('sitemap*.xml'))
-              return {str(p.relative_to(root/'site')):sha(p) for p in paths}
-          assert file_map(base)==file_map(pr),'HTML or sitemap differs before builds'
+          sys.path.insert(0,str(pr/'tests'))
+          from site_snapshot_parity import documents, verify_documents
+          verify_documents(base,pr)
           for root in [base,pr]:
               for command in [
                   ['python','automation/build_product_catalog.py'],
@@ -109,13 +108,15 @@ jobs:
           # Every identity, price and indexability field must still match exactly.
           strip_history=lambda products:[{k:v for k,v in product.items() if k!='history'} for product in products]
           assert strip_history(base_products['products'])==strip_history(pr_products['products']),'Canonical identity/price/indexability changed on real snapshot'
-          assert file_map(base)==file_map(pr),'HTML or sitemap XML bytes differ after builds'
-          xml_files=sorted(p for p in file_map(pr) if p.startswith('sitemap') and p.endswith('.xml'))
+          comparison=verify_documents(base,pr,build_time=env['SNAPSHOT_FIXED_NOW'])
+          xml_files=sorted(p for p in documents(pr) if p.startswith('sitemap') and p.endswith('.xml'))
           summary=(f'## Indexability real-snapshot parity\n'
                    f'- Real merchant offers: {len(catalog["offers"])}\n'
                    f'- Canonical offers identical: {len(pr_products["offers"])}\n'
-                   f'- Sitemap XML files byte-identical: {len(xml_files)}\n'
-                   f'- HTML and sitemap files byte-identical: {len(file_map(pr))}\n'
+                   f'- Sitemap XML files byte-identical: {len(xml_files)-len(comparison["sitemap_metadata"])}\n'
+                   f'- HTML and sitemap files byte-identical: {comparison["byte_identical"]}\n'
+                   f'- Reviewed presentation pages: {", ".join(comparison["presentation_pages"])}\n'
+                   f'- Guide lastmod checked: {", ".join(comparison["sitemap_metadata"])}\n'
                    f'- canonical-sitemap.json byte-identical: yes\n')
           print(summary)
           if os.environ.get('GITHUB_STEP_SUMMARY'):

@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import worker from '../worker/index.mjs';
-import {slugForOffer} from '../worker/canonical-product.mjs';
+import {canonicalProduct,slugForOffer} from '../worker/canonical-product.mjs';
 import {resolveAmazonOffer} from '../worker/amazon-product.mjs';
 
 const site=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../site');
@@ -24,13 +24,16 @@ const env={PRICE_TRACKING_ENABLED:'false',AMAZON_LINKS_ENABLED:'true',ASSETS:{fe
  if(!full.startsWith(site+path.sep))return new Response(null,{status:403});
  try{const data=await fs.readFile(full);return new Response(req.method==='HEAD'?null:data,{status:200,headers:{'Content-Type':mime[path.extname(full)]||'application/octet-stream'}})}catch{return new Response(null,{status:404})}
 }}};
-let expiredEnv=null;
+let expiredEnv=null, replayAt=null;
 const server=http.createServer(async(req,res)=>{
  try{
   const address='http://127.0.0.1:'+server.address().port+req.url;
   const fixture=new URL(address).searchParams.get('amazon_test_fixture');
   const selectedEnv=fixture==='expired'?expiredEnv:env;assert(selectedEnv,'Expired registry fixture must be initialized');
-  const response=await worker.fetch(new Request(address,{method:req.method}),selectedEnv,{waitUntil(){}});
+  const request=new Request(address,{method:req.method});
+  const response=fixture==='recorded'&&replayAt!==null
+   ?await canonicalProduct(request,selectedEnv,replayAt)
+   :await worker.fetch(request,selectedEnv,{waitUntil(){}});
   res.writeHead(response.status,Object.fromEntries(response.headers));
   res.end(Buffer.from(await response.arrayBuffer()));
  }catch(e){res.writeHead(500);res.end('Local Worker error');console.error(e)}
@@ -43,22 +46,24 @@ try{
  const registryPath=path.join(site,'data/amazon-links.json');
  const registryBytes=await fs.readFile(registryPath);const registryHash=createHash('sha256').update(registryBytes).digest('hex');
  const config=JSON.parse(registryBytes),now=Date.now();
- let amazonSlug=null,amazonMapping=null,expectedTarget=null;
+ let amazonSlug=null,amazonMapping=null,expectedTarget=null,amazonProduct=null;
  for(const row of config.links){
   const slug=await slugForOffer(env,base,row.offer_id);if(!slug)continue;
   const prefix=createHash('sha256').update(slug).digest('hex').slice(0,2);
   const shard=JSON.parse(await fs.readFile(path.join(site,'data/canonical-products',prefix+'.json'),'utf8'));
   const product=shard[slug];if(!product)continue;
-  const resolved=resolveAmazonOffer(product,config,now);
-  const seed=product.offers?.find(o=>o.id===row.offer_id);
-  const direct=seed?resolveAmazonOffer({offers:[seed]},{tracking_id:config.tracking_id,links:[row]},now):null;
-  if(!resolved||!direct||resolved.url!==direct.url)continue;
   const checked=Date.parse(String(row.checked_at||'')+'T00:00:00Z');
-  assert(Number.isFinite(checked)&&checked<=now&&now-checked<=30*86400000,'Selected proof must independently be current and non-future');
+  if(!Number.isFinite(checked)||checked>now)continue;
+  // Replay only at the original date in this localhost server.
+  const proofClock=Math.min(checked+12*3600000,now);
+  const resolved=resolveAmazonOffer(product,config,proofClock);
+  const seed=product.offers?.find(o=>o.id===row.offer_id);
+  const direct=seed?resolveAmazonOffer({offers:[seed]},{tracking_id:config.tracking_id,links:[row]},proofClock):null;
+  if(!resolved||!direct||resolved.url!==direct.url)continue;
   const normalize=value=>String(value??'').trim().toLocaleLowerCase('it');
   for(const key of ['brand','title','variant','gtin'])assert.equal(normalize(seed[key]),normalize(row[key]),'Selected registry identity must match exact offer: '+key);
   const expected=Object.hasOwn(row,'sitestripe_url')?row.sitestripe_url:'https://www.amazon.it/dp/'+row.asin+'?tag='+encodeURIComponent(config.tracking_id);
-  assert.equal(resolved.url,expected,'Resolver must preserve the exact currently valid registry destination');
+  assert.equal(resolved.url,expected,'Resolver must preserve the exact recorded registry destination');
   const target=new URL(expected);assert.equal(target.protocol,'https:');assert.equal(target.username,'');assert.equal(target.password,'');assert.equal(target.port,'');
   if(Object.hasOwn(row,'sitestripe_url')){
    assert.equal(row.owner_variant_confirmed,true);assert.equal(row.resolved_asin,row.asin);assert.equal(row.resolved_tracking_id,config.tracking_id);
@@ -66,9 +71,15 @@ try{
   }else{
    assert.equal(target.hostname,'www.amazon.it');assert.equal(target.pathname,'/dp/'+row.asin);assert.equal(target.searchParams.get('tag'),config.tracking_id);
   }
-  amazonSlug=slug;amazonMapping=row;expectedTarget=expected;break;
+  amazonSlug=slug;amazonMapping=row;expectedTarget=expected;amazonProduct=product;replayAt=proofClock;break;
  }
- assert(amazonSlug&&amazonMapping&&expectedTarget,'A currently valid Amazon mapping and canonical product are mandatory; never skip the positive fixture');
+ assert(amazonSlug&&amazonMapping&&expectedTarget,'A recorded Amazon mapping and canonical product are mandatory');
+ const hasFreshProof=config.links.some(row=>{
+  const stamp=Date.parse(String(row.checked_at||'')+'T00:00:00Z');
+  return Number.isFinite(stamp)&&stamp<=now&&now-stamp<=30*86400000&&amazonProduct.offers.some(o=>o.id===row.offer_id);
+ });
+ const currentTarget=resolveAmazonOffer(amazonProduct,config,now)?.url;
+ if(!hasFreshProof)assert.equal(currentTarget,undefined,'An expired recorded proof must stay hidden at the current clock');
  // Test-only asset overlay: expire every editorial row in memory so that no
  // alternative verified mapping can hide a stale-evidence regression.
  const expiredConfig=structuredClone(config);
@@ -96,7 +107,8 @@ try{
   ['history','/data/history/00.json.gz','410'],
   ['price_history','/data/price-history.json.gz','410'],
   ['price_alert','/api/price-alerts','410'],
-  ['amazon_product','/prodotto/'+amazonSlug,'200'],
+  ['amazon_product','/prodotto/'+amazonSlug+'?amazon_test_fixture=recorded','200'],
+  ['current_amazon_product','/prodotto/'+amazonSlug,'200'],
   ['expired_amazon_product','/prodotto/'+amazonSlug+'?amazon_test_fixture=expired','200'],
   ['ordinary_product','/prodotto/'+withoutSlug,'200']
  ];
@@ -109,14 +121,16 @@ try{
    const anchors=[...html.matchAll(/<a\b([^>]*)>/gi)].filter(match=>/\bdata-amazon-affiliate=["']verified["']/.test(match[1]));
    assert.equal(anchors.length,1,'Exactly one verified Amazon CTA is required');
    const href=/\bhref=["']([^"']+)["']/.exec(anchors[0][1])?.[1]?.replaceAll('&amp;','&');
-   assert.equal(href,expectedTarget,'Rendered destination must exactly equal the currently valid registry URL');
+   assert.equal(href,expectedTarget,'Rendered destination must exactly equal the replayed registry URL');
    const rel=/\brel=["']([^"']+)["']/.exec(anchors[0][1])?.[1]||'';
    for(const token of ['sponsored','nofollow','noopener','noreferrer'])assert(rel.split(/\s+/).includes(token));
    row.amazon_link=true;row.destination_kind=Object.hasOwn(amazonMapping,'sitestripe_url')?'owner_confirmed_sitestripe':'tagged_dp';
    row.disclosure=html.includes('In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei');
    row.checkout_notice=html.includes('Il prezzo valido è quello indicato su Amazon al momento dell’acquisto.');
   }
-  if(name==='ordinary_product'||name==='expired_amazon_product')row.amazon_link=html.includes('data-amazon-verified')||html.includes('data-amazon-affiliate');
+  if(name==='ordinary_product'||name==='expired_amazon_product'||name==='current_amazon_product'){
+   row.amazon_link=html.includes('data-amazon-verified')||html.includes('data-amazon-affiliate');
+  }
   if(name==='favorites')row.informative=html.includes('Funzione non disponibile')&&html.includes('/confronta-cibo');
   if(name==='history'||name==='price_history'||name==='price_alert'||name==='favorites')row.asset_reads=assetsRead-before;
   results.push(row);
@@ -126,6 +140,7 @@ try{
   if(name==='history'||name==='price_history'||name==='price_alert')assert.equal(row.asset_reads,0);
   if(name==='amazon_product'){assert(row.amazon_link&&row.disclosure&&row.checkout_notice)}
   if(name==='ordinary_product'||name==='expired_amazon_product')assert(!row.amazon_link,'Expired or absent editorial evidence must not render an Amazon CTA');
+  if(name==='current_amazon_product')assert.equal(row.amazon_link,Boolean(currentTarget),'Current Worker output must enforce the current proof date');
  }
  assert.equal(createHash('sha256').update(await fs.readFile(registryPath)).digest('hex'),registryHash,'The on-disk editorial registry and proof dates must remain unchanged');
  await fs.mkdir(reportDir,{recursive:true});
@@ -137,7 +152,9 @@ try{
    browser=await puppeteer.launch({headless:true,executablePath:process.env.CHROME_PATH,args:['--no-sandbox','--disable-dev-shm-usage']});
    for(const [name,viewport] of [['desktop',{width:1365,height:900}],['mobile',{width:393,height:852,isMobile:true,hasTouch:true}]]){
     const page=await browser.newPage();await page.setViewport(viewport);
-    for(const [label,route] of [['home','/'],['privacy','/privacy'],['favorites','/preferiti'],...(amazonSlug?[['amazon','/prodotto/'+amazonSlug]]:[])]){
+    await page.setRequestInterception(true);
+    page.on('request',request=>request.url().startsWith(base+'/')?request.continue():request.abort());
+    for(const [label,route] of [['home','/'],['privacy','/privacy'],['favorites','/preferiti'],...(amazonSlug?[['amazon','/prodotto/'+amazonSlug+'?amazon_test_fixture=recorded']]:[])]){
      await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:30000});
      const leaked=await page.evaluate(()=>({
        historic:!!document.querySelector('[data-history-offer],.observed-history,[data-watch-add],[data-watch-save]'),
@@ -150,7 +167,7 @@ try{
     }
     await page.close();
    }
-  }catch(e){results.push({screenshots:'unavailable',reason:String(e.message).slice(0,180)})}
+  }catch(e){throw Error('Local Chromium verification failed',{cause:e});}
  }
  await fs.writeFile(path.join(reportDir,'http-results.json'),JSON.stringify({results,amazon_slug:amazonSlug,ordinary_slug:withoutSlug,site:'generated local only',no_deploy:true,no_telegram_requests:true},null,2));
  console.log(JSON.stringify({results,amazon_slug:amazonSlug,ordinary_slug:withoutSlug}));

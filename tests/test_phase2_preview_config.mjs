@@ -13,7 +13,12 @@ function assertPreviewOverrides(config){
 test('phase2 preview only includes asset build and JSON vars, without bound production resources',()=>{
  assert.deepEqual(Object.keys(preview).sort(),['name','main','compatibility_date','assets','build','workers_dev','preview_urls','routes','vars','previews'].sort());
  assert.equal(preview.name,'zampachiara-staging');assert.notEqual(preview.name,production.name);assert.equal(preview.main,'worker/index.mjs');
- assert.deepEqual(preview.assets,production.assets);assert.deepEqual(preview.build,production.build);
+ assert.deepEqual(preview.assets,production.assets);
+ const previewPrefix='export PRICE_TRACKING_ENABLED=false && ';
+ const productionPrefix='export PRICE_TRACKING_ENABLED="${PRICE_TRACKING_ENABLED:-$(python automation/price_merchant_policy.py)}" && ';
+ assert.ok(preview.build.command.startsWith(previewPrefix));
+ assert.ok(production.build.command.startsWith(productionPrefix));
+ assert.equal(preview.build.command.slice(previewPrefix.length),production.build.command.slice(productionPrefix.length));
  assert.deepEqual(preview.routes,[]);assert.equal(preview.workers_dev,false);assert.equal(preview.preview_urls,true);
  assert.deepEqual(preview.vars,{SHIPPING_RULES_SOURCE:'json',SHIPPING_SHADOW:'false',PRICE_TRACKING_ENABLED:'false',AMAZON_LINKS_ENABLED:'false'});
  assertPreviewOverrides(preview);

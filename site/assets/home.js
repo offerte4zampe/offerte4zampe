@@ -3,13 +3,37 @@ const el=(tag,value,cls)=>{const e=document.createElement(tag);e.textContent=val
 const url=(s,image=false)=>{if(image&&/^\/img\/p\/[a-f0-9]{24}-400\.webp$/.test(s))return s;try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}};
 function link(label,params,cls){const a=el('a',label,cls);a.href='/confronta-cibo?'+new URLSearchParams(params);return a}
 function productTitle(o,tag,demand=false){const h=el(tag,''),a=el('a',o.canonical_title||o.title,'product-title-link'),dest=O4ZTrade.productUrl(o);if(!dest)return el(tag,o.title);a.href=dest;if(demand)a.dataset.demandChoice='product';h.append(a);return h}
-function card(o,spotlight=false,demand=false){const a=document.createElement('article');a.className=spotlight?'spotlight-product':'home-deal';a.dataset.homeOffer=o.checked_at;if(demand)a.dataset.demandValidUntil=o.demand_valid_until;const im=url(o.image_local||o.image,true);if(im){const img=document.createElement('img');img.src=im;img.alt='';img.decoding='async';if(spotlight)img.fetchPriority='high';img.loading=spotlight?'eager':'lazy';img.width=160;img.height=145;a.append(img)}
-a.append(el('p',o.merchant+' · '+o.brand,'micro'),productTitle(o,'h3',demand),el('p',o.variant,'micro'));
-const historyDrop=Number.isFinite(o.verified_discount_pct)&&o.verified_discount_pct>=5&&Number.isFinite(o.verified_before_price)&&o.verified_before_price>o.price;
+function homeFormat(offer){
+ const variant=(offer.variant||'').trim(),weight=offer.weight_kg;
+ if(/^(?:1\s*ct)?$/i.test(variant)&&Number.isFinite(weight)&&weight>0&&!offer.weight_conflict&&offer.quantity_verified!==false){
+  if(/\b(?:g|kg)\b/.test(offer.canonical_format||''))return offer.canonical_format;
+  const number=new Intl.NumberFormat('it-IT',{maximumSignificantDigits:6,useGrouping:false});
+  return weight<1?number.format(weight*1000)+' g':number.format(weight)+' kg';
+ }
+ return variant||offer.canonical_format||'';
+}
+const historicalDrop=o=>window.O4ZPriceTrackingEnabled===true&&O4ZTrade.offerHistoryAllowed(o)&&
+ Number.isFinite(o.verified_discount_pct)&&o.verified_discount_pct>=5&&Number.isFinite(o.verified_before_price)&&o.verified_before_price>o.price;
+function card(o,spotlight=null,demand=false){const a=document.createElement('article');a.className=spotlight?'spotlight-product':'home-deal';a.dataset.homeOffer=o.checked_at;if(demand)a.dataset.demandValidUntil=o.demand_valid_until;const im=url(o.image_local||o.image,true);if(im){const img=document.createElement('img');img.src=im;img.alt='';img.decoding='async';if(spotlight)img.fetchPriority='high';img.loading=spotlight?'eager':'lazy';img.width=160;img.height=145;a.append(img)}
+a.append(el('p',o.merchant+' · '+o.brand,'micro'),productTitle(o,'h3',demand),el('p',homeFormat(o),'micro'));
+if(spotlight){
+ a.dataset.spotlightUntil=spotlight.valid_until;
+ a.dataset.spotlightTotal=spotlight.total_cents;
+ a.dataset.spotlightOtherTotal=spotlight.other_total_cents;
+ a.dataset.spotlightOffer=o.id;
+}
+const historyDrop=historicalDrop(o);
 const comparison=!historyDrop&&Number.isFinite(o.comparison_savings_pct)&&o.comparison_savings_pct>=5&&Number.isFinite(o.comparison_other_price)&&o.comparison_other_price>o.price&&typeof o.comparison_other_merchant==='string';
-if(historyDrop||comparison)a.classList.add('has-price-proof');
-const p=el('p','','catalog-price');p.append(el('span','Qui','price-now-label'),el('strong',money.format(o.price)));a.append(p);
-if(historyDrop||comparison){
+if(spotlight||historyDrop||comparison)a.classList.add('has-price-proof');
+const p=el('p','','catalog-price');p.append(el('span',spotlight?'Totale consegnato':'Qui','price-now-label'),el('strong',money.format(spotlight?spotlight.total_cents/100:o.price)));a.append(p);
+if(spotlight){
+ const evidence=el('div','','price-evidence is-comparison');
+ const percent=spotlight.savings_pct.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1});
+ evidence.append(el('span',money.format(spotlight.savings_cents/100)+' di risparmio · '+percent+'%','savings-badge'));
+ evidence.append(el('p',spotlight.other_merchant+' '+money.format(spotlight.other_total_cents/100),'price-before'));
+ evidence.append(el('p','Una confezione, consegna standard inclusa.','price-proof-note'));
+ a.append(evidence);
+}else if(historyDrop||comparison){
  const evidence=el('div','','price-evidence '+(historyDrop?'is-drop':'is-comparison'));
  const percent=historyDrop?o.verified_discount_pct:o.comparison_savings_pct;
  evidence.append(el('span','−'+percent.toLocaleString('it-IT')+'% '+(historyDrop?'RIBASSO':'TRA NEGOZI'),'savings-badge'));
@@ -19,7 +43,7 @@ if(historyDrop||comparison){
  evidence.append(el('p',historyDrop?'Prezzo precedente osservato sulla stessa offerta':'Confronto sullo stesso prodotto con '+o.comparison_other_merchant+' · non è uno sconto del negozio','price-proof-note'));
  a.append(evidence);
 }else a.append(el('p','Prezzo aggiornato · nessuno sconto verificato','micro price-no-discount'));
-O4ZTrade.appendMerchantPromotion(a,o);
+if(!spotlight)O4ZTrade.appendMerchantPromotion(a,o);
 if(o.unit_price&&o.unit_price_unit)a.append(el('p',money.format(o.unit_price)+'/'+o.unit_price_unit,'micro'));else if(o.weight_kg)a.append(el('p',money.format(o.price/o.weight_kg)+'/kg','micro'));
 a.append(el('p','Rilevato: '+O4ZTrade.formatTimestamp(o.checked_at),'micro'));
 if(demand){const buy=el('a','Vedi da '+o.merchant+' ↗','btn');buy.dataset.demandMerchant=o.merchant_id;buy.href='/go/'+encodeURIComponent(o.id)+'?from=home';buy.target='_blank';buy.rel='sponsored nofollow noopener noreferrer';a.append(buy)}
@@ -30,7 +54,23 @@ $('home-query').form.addEventListener('submit',e=>{const id=$('home-query').data
 $('home-query').addEventListener('focus',()=>{O4ZSuggest.catalog().catch(()=>{})},{once:true});
 const fresh=s=>Number.isFinite(Date.parse(s))&&Date.now()-Date.parse(s)<=12*3600000&&Date.now()-Date.parse(s)>=-300000;
 function pruneDemand(){const section=$('prodotti-cercati');if(!section)return;const expiry=Date.parse(section.dataset.demandExpires);if(!Number.isFinite(expiry)||Date.now()>=expiry||[...section.querySelectorAll('[data-home-offer]')].some(row=>!fresh(row.dataset.homeOffer)||!Number.isFinite(Date.parse(row.dataset.demandValidUntil))||Date.now()>=Date.parse(row.dataset.demandValidUntil)))section.remove()}
-pruneDemand();document.addEventListener('visibilitychange',pruneDemand);setInterval(pruneDemand,60000);
+function pruneSpotlight(){
+ const section=$('home-spotlight-section'), item=section?.querySelector('[data-spotlight-until]');
+ if(section) section.hidden=!item||!fresh(item.dataset.homeOffer)||!(Date.now()<Date.parse(item.dataset.spotlightUntil));
+}
+function pruneHomeHighlights(){pruneDemand();pruneSpotlight()}
+pruneHomeHighlights();document.addEventListener('visibilitychange',pruneHomeHighlights);setInterval(pruneHomeHighlights,60000);
+function renderSpotlight(spotlight){
+ const section=$('home-spotlight-section'),host=$('home-spotlight'),offer=spotlight?.offer;
+ if(!section||!host)return;
+ const valid=offer?.available===true&&fresh(offer.checked_at)&&Date.now()<Date.parse(spotlight.valid_until)&&
+  Number.isSafeInteger(spotlight.total_cents)&&spotlight.total_cents>0&&Number.isSafeInteger(spotlight.other_total_cents)&&
+  spotlight.savings_cents===spotlight.other_total_cents-spotlight.total_cents&&spotlight.savings_cents>0&&
+  Number.isFinite(spotlight.savings_pct)&&typeof spotlight.other_merchant==='string'&&
+  /^\/prodotto\/[a-z0-9-]+$/.test(O4ZTrade.productUrl(offer));
+ section.hidden=!valid;
+ host.replaceChildren(...(valid?[card(offer,spotlight)]:[]));
+}
 function renderDemand(d){
  const evidence=d.demand_evidence,rows=(d.demand_picks||[]).filter(o=>Number.isFinite(o.price)&&o.price>0&&o.available&&fresh(o.checked_at)&&Number.isFinite(Date.parse(o.demand_valid_until))&&Date.now()<Date.parse(o.demand_valid_until)&&url(o.url)&&/^\/prodotto\/[a-z0-9-]+$/.test(O4ZTrade.productUrl(o)));
  let section=$('prodotti-cercati');
@@ -46,17 +86,15 @@ function renderDemand(d){
 for(const node of document.querySelectorAll('[data-home-offer]'))if(!fresh(node.dataset.homeOffer))node.replaceChildren(el('p','Rilevazione da aggiornare. Consulta il catalogo per verificare il prezzo.','micro'),link('Apri il catalogo →',{},'btn secondary'));
 (async()=>{try{const r=await fetch('data/home.json',{cache:'no-cache'});if(!r.ok)throw Error();const d=await r.json();renderDemand(d);if(document.getElementById('main').dataset.homeGenerated===d.generated_at)return;const rows=d.offers.filter(o=>Number.isFinite(o.price)&&o.price>0&&o.available&&url(o.url));
 $('home-stats').replaceChildren(el('span',integer.format(d.stats.offers)+' offerte importate'),el('span',d.stats.brands+' marche'),el('span',(d.sources||[]).filter(s=>s.offers>0).length+' negozi'),el('span','Verifiche programmate ogni '+d.refresh_hours+' ore'));
-const recent=rows.filter(o=>fresh(o.checked_at));const sales=recent.filter(o=>o.image&&(Number.isFinite(o.verified_discount_pct)&&o.verified_discount_pct>=5||Number.isFinite(o.comparison_savings_pct)&&o.comparison_savings_pct>=5));
+const recent=rows.filter(o=>fresh(o.checked_at));const sales=recent.filter(o=>o.image&&(historicalDrop(o)||Number.isFinite(o.comparison_savings_pct)&&o.comparison_savings_pct>=5));
 const picked=[],brands=new Set();for(const o of sales){if(picked.length>=6)break;if(!brands.has(o.brand)){picked.push(o);brands.add(o.brand)}}
 if(picked.length)$('home-deals').replaceChildren(...picked.map(o=>card(o)));
 else $('home-deals').replaceChildren(el('p','Oggi non risultano ribassi o risparmi tra negozi sufficientemente verificati. Consulta il comparatore per i prezzi aggiornati.','home-no-proof'));
-const verified=picked.filter(o=>Number.isFinite(o.verified_discount_pct)&&o.verified_discount_pct>=5).length;
-const compared=picked.filter(o=>!Number.isFinite(o.verified_discount_pct)&&Number.isFinite(o.comparison_savings_pct)&&o.comparison_savings_pct>=5).length;
-$('home-deals-status').textContent='Catalogo aggiornato: '+O4ZTrade.formatTimestamp(d.generated_at)+'. '+verified+' ribassi storici verificati, '+compared+' risparmi tra negozi verificati. In questa sezione non pubblichiamo prezzi senza prova di risparmio. Spedizione esclusa.';
-const hero=picked.find(o=>o.id===d.daily_pick_id)||picked[0];
-if($('daily-pick-label'))$('daily-pick-label').textContent=hero?'OFFERTA DEL GIORNO':'NESSUNA OFFERTA VERIFICATA OGGI';
-if(hero)$('home-spotlight').replaceChildren(el('h2','Risparmio verificato in evidenza','sr-only'),card(hero,true));
-else $('home-spotlight').replaceChildren(el('p','Nessun risparmio verificato al momento. Esplora il comparatore per i prezzi rilevati.','micro'),link('Esplora il catalogo →',{},'btn secondary'));
+const verified=picked.filter(historicalDrop).length;
+const compared=picked.filter(o=>!historicalDrop(o)&&Number.isFinite(o.comparison_savings_pct)&&o.comparison_savings_pct>=5).length;
+const historyStatus=window.O4ZPriceTrackingEnabled===true?verified+' ribassi storici verificati, ':'';
+$('home-deals-status').textContent='Catalogo aggiornato: '+O4ZTrade.formatTimestamp(d.generated_at)+'. '+historyStatus+compared+' risparmi tra negozi verificati. Spedizione esclusa.';
+renderSpotlight(d.spotlight);
 
 const brandPages=JSON.parse($('home-brands').dataset.brandPages||'{}');
 $('home-brands').replaceChildren(...d.top_brands.map(brand=>{const a=link(brand,{brand}),path=brandPages[brand];a.href='/marche';if(typeof path==='string'&&/^\/marca-[a-z0-9-]+$/.test(path))a.href=path;return a}));
