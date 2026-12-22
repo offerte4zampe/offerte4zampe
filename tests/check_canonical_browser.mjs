@@ -24,13 +24,15 @@ export async function checkCanonical(page, origin, catalog) {
    await page.setViewport(viewport);
    for (const slug of slugs) {
     const url = '/prodotto/'+slug;
-    const response = await page.goto(origin+url,{waitUntil:'domcontentloaded'});
+    const response = await page.goto(origin+url+'?previewTheme=natale',{waitUntil:'domcontentloaded'});
     assert.equal(response.status(),200);
     assert.equal(response.headers()['x-product-model'],'canonical-v1');
     const source = await response.text();
     assert(source.includes('application/ld+json'));
     assert(source.includes('data-canonical-product'));
     assert(source.includes('href="/go/'));
+    await page.waitForFunction(()=>document.documentElement.dataset.o4zSeason==='natale');
+    assert.equal(await page.$('#o4z-season-ribbon'),null);
     assert(await page.$$eval(cards,offers=>offers.length>=2));
     assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1));
     assert.equal(await page.$eval('link[rel=canonical]',e=>new URL(e.href).pathname),url);
@@ -42,7 +44,7 @@ export async function checkCanonical(page, origin, catalog) {
      const elements=[...fields.map(selector=>document.querySelector(selector)),...document.querySelectorAll(recommendation+' dd')];
      return elements.every(e=>e&&e.getBoundingClientRect().bottom<=innerHeight&&e.getBoundingClientRect().top>=0);
     },{recommendation,storeAction});
-    assert.notEqual(firstScreen,false,'Product, quote, date and action must fit the first screen for '+slug);
+    assert.notEqual(firstScreen,false,'Product, quote, date and action must fit '+viewport.width+'×'+viewport.height+' on '+slug);
     report.push({url,width:viewport.width,height:viewport.height,cards:'pass',canonical:'pass',schema:'pass',
      firstScreen:firstScreen===null?'no exact total':'pass'});
     if(slug===control&&viewport.width===390){

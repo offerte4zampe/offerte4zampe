@@ -67,6 +67,20 @@ test('CSS scoped, responsive, reduced motion, no infinite animation',()=>{
   assert.doesNotMatch(css,/animation:\s*[^;]+infinite/);
 });
 
+test('canonical product keeps the season styling with space for the offer above the fold',()=>{
+  const styles=[];
+  const doc={
+    documentElement:{dataset:{}},
+    head:{append(node){styles.push(node)}},
+    createElement(tag){assert.equal(tag,'link');return {dataset:{}}},
+    querySelector(selector){return ['header','[data-canonical-product]'].includes(selector)?{}:null},
+    getElementById(){return null}
+  };
+  assert.equal(applySeason({date:at('2026-12-22T12:00:00Z'),doc}),'natale');
+  assert.equal(doc.documentElement.dataset.o4zSeason,'natale');
+  assert.equal(styles.length,1);
+});
+
 test('season artwork includes valid inline SVG structure, no external media or JavaScript',()=>{
   for(const filename of ['black-week-hero.svg','christmas-hero.svg']){
     const content=readFileSync(new URL('../site/assets/'+filename,import.meta.url),'utf8');
