@@ -86,8 +86,10 @@ test('canonical product clicks use GA4 link dimensions without duplicating Worke
   {url:href.replace('offerte4zampe.it','outside.test'),expected:0},
   {url:href.replace('from=product','from=home'),expected:0},
   {data:{},expected:0},
+  {url:'https://www.amazon.it/dp/B000ABC123?tag=fixture-21',data:{amazonAffiliate:'verified'},amazon:true,expected:1},
+  {url:'https://www.amazon.it/dp/B000ABC123?tag=fixture-21',data:{},expected:0},
  ];
- for(const {expected,consent='yes',privacy={},type='click',button=0,defaultPrevented=false,url=href,data=dataset} of cases){
+ for(const {expected,consent='yes',privacy={},type='click',button=0,defaultPrevented=false,url=href,data=dataset,amazon=false} of cases){
   const callbacks={},requests=[],window={};
   const location={pathname:'/prodotto/canonical-product',origin:'https://offerte4zampe.it',href:'https://offerte4zampe.it/prodotto/canonical-product'};
   const document={head:{appendChild(){}},querySelector:selector=>selector.includes('[data-canonical-product]')?{}:null,createElement:()=>({}),addEventListener:(name,cb)=>{callbacks[name]=cb}};
@@ -98,7 +100,9 @@ test('canonical product clicks use GA4 link dimensions without duplicating Worke
   callbacks[type]({type,button,defaultPrevented,target:{closest:tag=>tag==='a'?{href:url,dataset:data}:null}});
   const clicks=(window.dataLayer||[]).filter(event=>event[1]==='product_merchant_click');
   assert.equal(clicks.length,expected);
-  if(expected)assert.deepEqual({...clicks[0][2]},{link_id:'product_offer_list',link_domain:'www.bauzaar.it'});
+  if(expected)assert.deepEqual({...clicks[0][2]},amazon
+   ?{link_id:'product_amazon_offer',link_domain:'www.amazon.it'}
+   :{link_id:'product_offer_list',link_domain:'www.bauzaar.it'});
   assert.equal(requests.filter(event=>event.event==='merchant_click').length,0);
  }
 });
