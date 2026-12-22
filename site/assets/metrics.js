@@ -50,8 +50,10 @@ function trackClick(e){
         if(sameOrigin&&u.searchParams.get('from')==='product'&&['product_offer_list','product_recommendation'].includes(merchantPosition)&&/^[a-z0-9.-]+\.[a-z]{2,}$/.test(merchantHost))sendProductClick(merchantPosition,merchantHost);
         return;
       }
-      const curatedAmazon=a.dataset?.amazonAffiliate==='verified'&&u.protocol==='https:'&&u.hostname==='link.amazon'&&!u.username&&!u.password&&/^\/[A-Za-z0-9]{9}$/.test(u.pathname)&&!u.search&&!u.hash;
-      if(curatedAmazon)sendProductClick('product_amazon_offer',u.hostname);
+      const verifiedAmazon=a.dataset?.amazonAffiliate==='verified'&&!u.username&&!u.password&&!u.hash;
+      const curatedAmazon=verifiedAmazon&&u.protocol==='https:'&&u.hostname==='link.amazon'&&/^\/[A-Za-z0-9]{9}$/.test(u.pathname)&&!u.search;
+      const taggedAmazon=verifiedAmazon&&u.origin==='https://www.amazon.it'&&/^\/dp\/[A-Z0-9]{10}$/.test(u.pathname)&&/^\?tag=[a-z0-9][a-z0-9-]*-21$/i.test(u.search);
+      if(curatedAmazon||taggedAmazon)sendProductClick('product_amazon_offer',u.hostname);
       if(!middle){
         const merchant=curatedAmazon?'Amazon':window.O4ZTrade?.merchant(a.href);
         if(merchant)send('merchant_click',merchant);
