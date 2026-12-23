@@ -45,3 +45,25 @@ Prova reale nel browser: Monopro biscotti Dog Adult All Breeds Grain Free 100 g,
 ## 12 novembre 2026 — scadenza della verifica MP20
 
 MP20 escluso automaticamente dal 12/11 00:00 UTC per raggiungimento delle 48 ore; controllo HTTP pubblico conferma assenza della scheda MP20 e presenza di CIOTOLA30. Nessun rinnovo di verified_at e nessuna nuova prova nel carrello effettuata. Fonte Bauzaar continua a dichiarare la promozione fino al 13/11: questo non rinnova l'evidenza. Otto test coupon superati; rigenerazione locale include solo CIOTOLA30. Nessuna modifica alla pagina necessaria: esclusione già online. Fonti pubbliche Isola e Paco consultate; rilettura dettagli Paco bloccata da HTTP 403. Pannelli affiliati non verificati e candidati non testati ancora esclusi. Nessun acquisto, account, newsletter o messaggio.
+
+## 18 dicembre 2026 — GR20
+
+Prova nel carrello Bauzaar su Grandorf Dog Adult All Breeds 400 g, Manzo e tacchino, variante 56820042367301, 6 × 400 g. Prezzo da 21,30 € a 17,04 €, sconto di 4,26 € visibile sulla riga. Codice e articolo rimossi, senza acquisto. Fonte ufficiale: https://www.bauzaar.it/pages/promozioni. Sconto non cumulabile, senza minimo, fino al 29 dicembre e a esaurimento scorte. Termine della prova il 20 dicembre alle 00:00 UTC. Gli altri candidati restano esclusi in assenza di prova.
+
+## 20 dicembre 2026 — nuova prova GR20
+
+Nel carrello Bauzaar, una confezione Grandorf Dog Adult All Breeds Manzo e tacchino, 6 × 400 g, variante 56820042367301, è passata da 21,30 € a 17,04 €. GR20 ha applicato 4,26 € di sconto prima della spedizione. Codice e articolo rimossi, senza acquisto. La pagina promozioni Bauzaar indica il termine del 29 dicembre, scorte limitate, nessun minimo dichiarato e nessuna cumulabilità. La prova è valida fino al 22 dicembre alle 00:00 UTC secondo la finestra conservativa di 48 ore. Gli altri candidati restano esclusi in assenza di prova.
+
+## 22 dicembre 2026 — prova GR20
+
+Grandorf Dog Adult Manzo e tacchino 6 × 400 g, variante 56820042367301, da 21,30 € a 17,04 € prima della spedizione. Sconto GR20 di 4,26 € visibile nel carrello. Rimosso il codice e il prodotto. Nessun acquisto. Bauzaar indica nessuna spesa minima, non cumulabile, fino al 29 dicembre e a esaurimento scorte. Prova valida fino al 24 dicembre alle 00:00 UTC.
+
+## 23 dicembre 2026 — EDG20 e controllo delle fonti
+
+Prova reale nel browser autorizzato Bauzaar: Edgard & Cooper Cat Kitten Patè Grain Free 85 gr, Anatra e pollo, variante 56961247772997, minimo prodotto 16 confezioni da 85 g. Carrello inizialmente vuoto; prezzo della riga 21,12 € prima del codice e 16,96 € dopo EDG20, presente sulla riga e nel riepilogo. Riduzione osservata 4,16 €, con arrotondamento unitario del negozio da 1,32 € a 1,06 €. Nessun acquisto o accesso al checkout. Rimosso EDG20, il totale è tornato a 21,12 €; poi rimossi gli articoli e confermato il carrello vuoto.
+
+Fonte ufficiale letta nel browser: https://www.bauzaar.it/pages/promozioni — EDG20 −20% sui prodotti Edgard & Cooper, nessuna spesa minima dichiarata per la promozione, scorte limitate, termine 29/12 senza ora espressa. La cumulabilità non è stata provata. Il minimo di 16 pezzi è del prodotto di prova e non una soglia di spesa del codice. Esclusione commerciale conservativa a inizio 29 dicembre Europe/Rome; la prova termina prima, il 25/12 alle 00:00 UTC, perché verified_at usa l'inizio UTC del giorno osservato. Nessun orario esatto del test inventato. GR20 conserva la prova del 22 dicembre e il limite 24/12 00:00 UTC; la sola rilettura della fonte non la rinnova. CIOTOLA30 conserva l'eccezione del titolare e l'etichetta Da riconfermare.
+
+Altri codici Bauzaar osservati ma non provati: ESCL20 su Dag/Ket, ALT10 su Althea e QUI20 su N&D Quinoa, con termine dichiarato 29/12; RELAX resta da provare; BZR20 richiede primo ordine/account idoneo. Nessuna pubblicazione o rinnovo senza prova. Le fonti ufficiali Paco confermano SCORTA3/4/5 (3% da 150 €, 4% da 200 €, 5% da 250 €, ripetibili, non cumulabili, senza scadenza esplicita); WPACO5 resta escluso perché implica newsletter. Isola pubblicizza KIT5 extra5% sulle pagine dei kit O-life Puppy e Monopro Cat Sterilised: ambito completo, soglie e applicabilità non provati, quindi escluso. Fonti: https://www.pacopetshop.it/it/cms/3/codici-sconto-e-promozioni-di-paco ; https://www.isoladeitesori.it/prodotto/kit-alimentazione-premium-con-carne-fresca-o-life-puppy/olife-dog-125494-127062-138968.html ; https://www.isoladeitesori.it/prodotto/kit-alimentazione-monoproteica-grain-free-monopro-cat-sterilised/monopro-cat-141218-143822.html . Awin collegato ma account3126265 inattivo/sign_in_again: pannello non verificato, nessuna riconnessione o credenziale nuova.
+
+Otto test coupon e verifiche dei confini48h superati; generatore e prove esistenti invariati. Pagina rigenerata e navigazione normalizzata dai sorgenti main correnti. CI del nuovo candidato da controllare; nessun merge o rilascio di produzione autorizzato da questo aggiornamento.
