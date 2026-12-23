@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-23T13:44:24.321341+00:00",
-  "catalog_generated_at": "2026-12-23T13:43:41.862396+00:00",
+  "checked_at": "2026-12-23T22:55:20.025470+00:00",
+  "catalog_generated_at": "2026-12-23T22:54:37.912194+00:00",
   "method_version": 1,
   "method": "Controlli su tutte le offerte dei cinque negozi; verifica indipendente a campione e a rotazione tramite variante JSON esatta o schema prodotto vincolato a SKU/GTIN. HTTP200, feed riuscito e nome simile non certificano identità, prezzo o stock. Campione non rappresentativo statisticamente; risposte inconcludenti non sono successi. Prezzi e date originali non modificati.",
   "stores": [
@@ -279,6 +279,54 @@
           "detected_discrepancies": []
         },
         {
+          "id": "bauzaar:56961717829957",
+          "source": "https://www.bauzaar.it/products/lettiera-igienica-bianca-gattiera-petup.js",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 7.99,
+            "unit_price": 7.99,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "03539370128498",
+            "net_weight_kg": 7.0,
+            "variant_label": "8 lt (7 kg)",
+            "exact_variant": "56961717829957"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "bauzaar:56819869548869",
+          "source": "https://www.bauzaar.it/products/mangime-per-tartarughe-d-acqua-dolce-tarta-shrimps-big-aqualovers.js",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 4.19,
+            "unit_price": 4.19,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "08052693144228",
+            "net_weight_kg": 0.035,
+            "variant_label": "35 gr (250 ml)",
+            "exact_variant": "56819869548869"
+          },
+          "detected_discrepancies": []
+        },
+        {
           "id": "bauzaar:56961719664965",
           "source": "https://www.bauzaar.it/products/lettiera-naturale-natural-derma-pet.js",
           "checked_at": "2026-12-22T23:03:35.568538+00:00",
@@ -299,6 +347,30 @@
             "net_weight_kg": 2.8,
             "variant_label": "6 lt (2,8 kg) Antiodore",
             "exact_variant": "56961719664965"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "bauzaar:56820259127621",
+          "source": "https://www.bauzaar.it/products/oxbow-organic-maedow-hay.js",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 15.89,
+            "unit_price": 15.89,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "00744845960579",
+            "net_weight_kg": 1.33,
+            "variant_label": "1,33 kg",
+            "exact_variant": "56820259127621"
           },
           "detected_discrepancies": []
         },
@@ -492,9 +564,33 @@
             "exact_variant": "56961711800645"
           },
           "detected_discrepancies": []
+        },
+        {
+          "id": "bauzaar:56819870269765",
+          "source": "https://www.bauzaar.it/products/mangime-per-tartarughe-d-acqua-dolce-tarta-gammarus-aqualovers.js",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 6.29,
+            "unit_price": 6.29,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "08052693144204",
+            "net_weight_kg": 0.031,
+            "variant_label": "31 gr (250 ml)",
+            "exact_variant": "56819870269765"
+          },
+          "detected_discrepancies": []
         }
       ],
-      "sample_verified": 20,
+      "sample_verified": 24,
       "sample_inconclusive": 0,
       "sample_discrepancies": 0
     },
@@ -502,12 +598,35 @@
       "id": "webpet",
       "source_status": "ok",
       "offers": 1757,
-      "available": 1144,
-      "with_valid_gtin": 422,
+      "available": 1146,
+      "with_valid_gtin": 420,
       "with_net_weight": 95,
       "quantity_unverified": 0,
       "field_issues": {},
       "page_verifications": [
+        {
+          "id": "webpet:52844881969492",
+          "source": "https://www.webpet.it/products/aqpetfriends-catty-pure-lettiera-in-silicio-per-gatti-check-ph-5-l.js",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 6.5,
+            "unit_price": 6.5,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "08052211882090",
+            "net_weight_kg": null,
+            "variant_label": "Default Title",
+            "exact_variant": "52844881969492"
+          },
+          "detected_discrepancies": []
+        },
         {
           "id": "webpet:52569379537236",
           "source": "https://www.webpet.it/products/aquamedic-ocean-queen-schiumatoio-per-sump-con-controllo-app.js",
@@ -579,6 +698,29 @@
           "detected_discrepancies": []
         },
         {
+          "id": "webpet:52569326715220",
+          "source": "https://www.webpet.it/products/aqpet-sunny-led-marine-plafoniera-led-per-acquari-marini.js",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 18.9,
+            "unit_price": 18.9,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "08050327306066",
+            "net_weight_kg": null,
+            "variant_label": "Bianco",
+            "exact_variant": "52569326715220"
+          },
+          "detected_discrepancies": []
+        },
+        {
           "id": "webpet:52569325175124",
           "source": "https://www.webpet.it/products/aqpet-ricambio-gommino-neptune-dc.js",
           "checked_at": "2026-12-23T13:44:24.321341+00:00",
@@ -598,6 +740,29 @@
             "net_weight_kg": null,
             "variant_label": "Dc 2.5",
             "exact_variant": "52569325175124"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "webpet:52569319899476",
+          "source": "https://www.webpet.it/products/aquamedic-reefdoser-evo-1-pompa-dosometrica-calibrabile-con-controllo-app.js",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 95.9,
+            "unit_price": 95.9,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "04025901144192",
+            "net_weight_kg": null,
+            "variant_label": "Default Title",
+            "exact_variant": "52569319899476"
           },
           "detected_discrepancies": []
         },
@@ -906,6 +1071,29 @@
           "detected_discrepancies": []
         },
         {
+          "id": "webpet:52569044943188",
+          "source": "https://www.webpet.it/products/dashi-colorflex-blu-blue-guinzaglio-per-cani.js",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 21.99,
+            "unit_price": 21.99,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "05600969115460",
+            "net_weight_kg": null,
+            "variant_label": "Medium",
+            "exact_variant": "52569044943188"
+          },
+          "detected_discrepancies": []
+        },
+        {
           "id": "webpet:52569013977428",
           "source": "https://www.webpet.it/products/beaphar-protezione-naturale-shampoo-per-prevenire-la-trasmissione-dei-parassiti-250-ml.js",
           "checked_at": "2026-12-22T23:03:35.568538+00:00",
@@ -977,17 +1165,17 @@
           "detected_discrepancies": []
         }
       ],
-      "sample_verified": 20,
+      "sample_verified": 24,
       "sample_inconclusive": 0,
       "sample_discrepancies": 0
     },
     {
       "id": "animaliapet",
       "source_status": "ok",
-      "offers": 3647,
-      "available": 3628,
-      "with_valid_gtin": 755,
-      "with_net_weight": 1825,
+      "offers": 3651,
+      "available": 3632,
+      "with_valid_gtin": 752,
+      "with_net_weight": 1829,
       "quantity_unverified": 0,
       "field_issues": {},
       "page_verifications": [
@@ -1108,6 +1296,31 @@
           "detected_discrepancies": []
         },
         {
+          "id": "animaliapet:46976606601559",
+          "source": "https://www.animaliapet.eu/products/monge-fruits-pollo-con-ananas-lattina-80g-gatti-adulti.js",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin",
+            "weight_kg"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 1.15,
+            "unit_price": 1.15,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "08009470013338",
+            "net_weight_kg": 0.08,
+            "variant_label": "Default Title",
+            "exact_variant": "46976606601559"
+          },
+          "detected_discrepancies": []
+        },
+        {
           "id": "animaliapet:52782768914775",
           "source": "https://www.animaliapet.eu/products/natures-protection-prime-weight-control-pollo-salmone-e-tonno-85g-bustina-per-gatti-adulti.js",
           "checked_at": "2026-12-23T13:44:24.321341+00:00",
@@ -1200,6 +1413,53 @@
             "net_weight_kg": null,
             "variant_label": "L",
             "exact_variant": "50973178560855"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "animaliapet:50849696842071",
+          "source": "https://www.animaliapet.eu/products/myfamily-guinzaglio-memopet-rosa-110cm-o-1-2cm-per-cani.js",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 20.9,
+            "unit_price": 20.9,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "08051938211091",
+            "net_weight_kg": null,
+            "variant_label": "Default Title",
+            "exact_variant": "50849696842071"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "animaliapet:46976537788759",
+          "source": "https://www.animaliapet.eu/products/almo-nature-hfc-tonno-con-acciughine-jelly-bustina-55g-gatti-adulti.js",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "weight_kg"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 1.1,
+            "unit_price": 1.1,
+            "pack_count": 1,
+            "available": true,
+            "gtin": "08001154124767",
+            "net_weight_kg": 0.055,
+            "variant_label": "Default Title",
+            "exact_variant": "46976537788759"
           },
           "detected_discrepancies": []
         },
@@ -1369,6 +1629,29 @@
           "detected_discrepancies": []
         },
         {
+          "id": "animaliapet:47312629530967",
+          "source": "https://www.animaliapet.eu/products/trixie-maglioncino-citystyle-berlin-salvia-tg-xl-70cm-per-cani.js",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 34.9,
+            "unit_price": 34.9,
+            "pack_count": 1,
+            "available": false,
+            "gtin": "04053032653948",
+            "net_weight_kg": null,
+            "variant_label": "Default Title",
+            "exact_variant": "47312629530967"
+          },
+          "detected_discrepancies": []
+        },
+        {
           "id": "animaliapet:47308023103831",
           "source": "https://www.animaliapet.eu/products/bengy-maglioncino-love-30cm-per-cani.js",
           "checked_at": "2026-12-23T13:44:24.321341+00:00",
@@ -1464,7 +1747,7 @@
           "detected_discrepancies": []
         }
       ],
-      "sample_verified": 20,
+      "sample_verified": 24,
       "sample_inconclusive": 0,
       "sample_discrepancies": 0
     },
@@ -1479,8 +1762,8 @@
       "field_issues": {},
       "page_verifications": [
         {
-          "id": "isola-dei-tesori:000144265",
-          "source": "https://www.isoladeitesori.it/prodotto/almo-hfc-urinary-help-filetto-di-pollo-con-mirtilli-50-g/000144265.html",
+          "id": "isola-dei-tesori:000143678",
+          "source": "https://www.isoladeitesori.it/prodotto/naturalpet-cat-adult-mousse-con-trota-85-gr/000143678.html",
           "checked_at": "2026-12-22T23:03:35.568538+00:00",
           "status": "verified",
           "compared": [
@@ -1490,147 +1773,10 @@
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 1.25,
+            "price": 0.69,
             "available": true,
             "gtin": "",
-            "exact_product": "000144265"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "isola-dei-tesori:000138869",
-          "source": "https://www.isoladeitesori.it/prodotto/gimdog-charlies-meaty-mix-snack-per-cani-pollo-e-agnello-70-gr---scad-25-febbraio-2027/000138869.html",
-          "checked_at": "2026-12-23T13:44:24.321341+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [
-            "price"
-          ],
-          "reason": null,
-          "evidence": {
-            "price": 2.75,
-            "available": true,
-            "gtin": "",
-            "exact_product": "000138869"
-          },
-          "detected_discrepancies": [
-            "price"
-          ]
-        },
-        {
-          "id": "isola-dei-tesori:000582710",
-          "source": "https://www.isoladeitesori.it/prodotto/monge-vetsolution-cat-urinary-oxalate-15-kg/000582710.html",
-          "checked_at": "2026-12-22T23:03:35.568538+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 24.69,
-            "available": true,
-            "gtin": "",
-            "exact_product": "000582710"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "isola-dei-tesori:000128155",
-          "source": "https://www.isoladeitesori.it/prodotto/royal-canin-veterinary-diet-dog-adult-gastrointestinal-hight-fiber-410-gr/000128155.html",
-          "checked_at": "2026-12-22T13:58:21.374930+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 5.39,
-            "available": true,
-            "gtin": "",
-            "exact_product": "000128155"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "isola-dei-tesori:000155463",
-          "source": "https://www.isoladeitesori.it/prodotto/trixie-cavo-guinzaglio-per-cane-color-salvia-tg-s%2Fm/000155463.html",
-          "checked_at": "2026-12-22T10:59:39.348349+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 8.59,
-            "available": true,
-            "gtin": "",
-            "exact_product": "000155463"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "isola-dei-tesori:000162969",
-          "source": "https://www.isoladeitesori.it/prodotto/trixie-casetta-natura-classic-con-tetto-piatto-mis.-s-m/000162969.html",
-          "checked_at": "2026-12-22T13:58:21.374930+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 180.0,
-            "available": true,
-            "gtin": "",
-            "exact_product": "000162969"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "isola-dei-tesori:000453242",
-          "source": "https://www.isoladeitesori.it/prodotto/blu-bios-ricambio-cartuccia-per-filtro-tuga-49/000453242.html",
-          "checked_at": "2026-12-23T05:57:59.462208+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 5.49,
-            "available": true,
-            "gtin": "",
-            "exact_product": "000453242"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "isola-dei-tesori:000115306",
-          "source": "https://www.isoladeitesori.it/prodotto/petup-joy-osso-in-latex-145-cm/000115306.html",
-          "checked_at": "2026-12-23T05:57:59.462208+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 3.99,
-            "available": true,
-            "gtin": "",
-            "exact_product": "000115306"
+            "exact_product": "000143678"
           },
           "detected_discrepancies": []
         },
@@ -1654,9 +1800,9 @@
           "detected_discrepancies": []
         },
         {
-          "id": "isola-dei-tesori:000148044",
-          "source": "https://www.isoladeitesori.it/prodotto/oxbow-natural-science-multi-vitamin-120-gr/000148044.html",
-          "checked_at": "2026-12-22T10:59:39.348349+00:00",
+          "id": "isola-dei-tesori:000181636",
+          "source": "https://www.isoladeitesori.it/prodotto/petup-gattiera-agglomerante-micro-con-carboni-attivi-15-lt/000181636.html",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
           "status": "verified",
           "compared": [
             "price",
@@ -1665,86 +1811,10 @@
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 14.29,
+            "price": 13.99,
             "available": true,
             "gtin": "",
-            "exact_product": "000148044"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "isola-dei-tesori:000184772",
-          "source": "https://www.isoladeitesori.it/prodotto/l%27isola-dei-tesori-impermeabile-invernale-rosso-43-cm/000184772.html",
-          "checked_at": "2026-12-23T13:44:24.321341+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 43.33,
-            "available": true,
-            "gtin": "",
-            "exact_product": "000184772"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "isola-dei-tesori:000128173",
-          "source": "https://www.isoladeitesori.it/prodotto/royal-canin-veterinary-diet-dog-adult-gastrointestinal-200-gr/000128173.html",
-          "checked_at": "2026-12-23T05:57:59.462208+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 2.79,
-            "available": true,
-            "gtin": "",
-            "exact_product": "000128173"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "isola-dei-tesori:000464867",
-          "source": "https://www.isoladeitesori.it/prodotto/zolux-acquasand-fondale-cristobalite-rosa-4-kg/000464867.html",
-          "checked_at": "2026-12-23T13:44:24.321341+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 10.89,
-            "available": true,
-            "gtin": "",
-            "exact_product": "000464867"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "isola-dei-tesori:000168633",
-          "source": "https://www.isoladeitesori.it/prodotto/askoll-spugna-per-filtro-pratiko-300%2F400/000168633.html",
-          "checked_at": "2026-12-22T13:58:21.374930+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 8.29,
-            "available": true,
-            "gtin": "",
-            "exact_product": "000168633"
+            "exact_product": "000181636"
           },
           "detected_discrepancies": []
         },
@@ -1787,27 +1857,8 @@
           "detected_discrepancies": []
         },
         {
-          "id": "isola-dei-tesori:000143678",
-          "source": "https://www.isoladeitesori.it/prodotto/naturalpet-cat-adult-mousse-con-trota-85-gr/000143678.html",
-          "checked_at": "2026-12-22T23:03:35.568538+00:00",
-          "status": "verified",
-          "compared": [
-            "price",
-            "available"
-          ],
-          "discrepancies": [],
-          "reason": null,
-          "evidence": {
-            "price": 0.69,
-            "available": true,
-            "gtin": "",
-            "exact_product": "000143678"
-          },
-          "detected_discrepancies": []
-        },
-        {
-          "id": "isola-dei-tesori:000189134",
-          "source": "https://www.isoladeitesori.it/prodotto/petup-pannolini-assorbenti-per-cani-femmine-taglia-xl-10-pz/000189134.html",
+          "id": "isola-dei-tesori:000155463",
+          "source": "https://www.isoladeitesori.it/prodotto/trixie-cavo-guinzaglio-per-cane-color-salvia-tg-s%2Fm/000155463.html",
           "checked_at": "2026-12-22T10:59:39.348349+00:00",
           "status": "verified",
           "compared": [
@@ -1817,10 +1868,86 @@
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 7.5,
+            "price": 8.59,
             "available": true,
             "gtin": "",
-            "exact_product": "000189134"
+            "exact_product": "000155463"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "isola-dei-tesori:000175030",
+          "source": "https://www.isoladeitesori.it/prodotto/camon-orme-naturali-shampoo-per-gatti-200-ml/000175030.html",
+          "checked_at": "2026-12-22T13:58:21.374930+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 11.19,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000175030"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "isola-dei-tesori:000148044",
+          "source": "https://www.isoladeitesori.it/prodotto/oxbow-natural-science-multi-vitamin-120-gr/000148044.html",
+          "checked_at": "2026-12-22T10:59:39.348349+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 14.29,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000148044"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "isola-dei-tesori:000464867",
+          "source": "https://www.isoladeitesori.it/prodotto/zolux-acquasand-fondale-cristobalite-rosa-4-kg/000464867.html",
+          "checked_at": "2026-12-23T13:44:24.321341+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 10.89,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000464867"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "isola-dei-tesori:000582710",
+          "source": "https://www.isoladeitesori.it/prodotto/monge-vetsolution-cat-urinary-oxalate-15-kg/000582710.html",
+          "checked_at": "2026-12-22T23:03:35.568538+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 24.69,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000582710"
           },
           "detected_discrepancies": []
         },
@@ -1844,8 +1971,65 @@
           "detected_discrepancies": []
         },
         {
-          "id": "isola-dei-tesori:000175030",
-          "source": "https://www.isoladeitesori.it/prodotto/camon-orme-naturali-shampoo-per-gatti-200-ml/000175030.html",
+          "id": "isola-dei-tesori:000115306",
+          "source": "https://www.isoladeitesori.it/prodotto/petup-joy-osso-in-latex-145-cm/000115306.html",
+          "checked_at": "2026-12-23T05:57:59.462208+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 3.99,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000115306"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "isola-dei-tesori:000189134",
+          "source": "https://www.isoladeitesori.it/prodotto/petup-pannolini-assorbenti-per-cani-femmine-taglia-xl-10-pz/000189134.html",
+          "checked_at": "2026-12-22T10:59:39.348349+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 7.5,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000189134"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "isola-dei-tesori:000453242",
+          "source": "https://www.isoladeitesori.it/prodotto/blu-bios-ricambio-cartuccia-per-filtro-tuga-49/000453242.html",
+          "checked_at": "2026-12-23T05:57:59.462208+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 5.49,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000453242"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "isola-dei-tesori:000168633",
+          "source": "https://www.isoladeitesori.it/prodotto/askoll-spugna-per-filtro-pratiko-300%2F400/000168633.html",
           "checked_at": "2026-12-22T13:58:21.374930+00:00",
           "status": "verified",
           "compared": [
@@ -1855,15 +2039,190 @@
           "discrepancies": [],
           "reason": null,
           "evidence": {
-            "price": 11.19,
+            "price": 8.29,
             "available": true,
             "gtin": "",
-            "exact_product": "000175030"
+            "exact_product": "000168633"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "isola-dei-tesori:000184772",
+          "source": "https://www.isoladeitesori.it/prodotto/l%27isola-dei-tesori-impermeabile-invernale-rosso-43-cm/000184772.html",
+          "checked_at": "2026-12-23T13:44:24.321341+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 43.33,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000184772"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "isola-dei-tesori:000128173",
+          "source": "https://www.isoladeitesori.it/prodotto/royal-canin-veterinary-diet-dog-adult-gastrointestinal-200-gr/000128173.html",
+          "checked_at": "2026-12-23T05:57:59.462208+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 2.79,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000128173"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "isola-dei-tesori:000128155",
+          "source": "https://www.isoladeitesori.it/prodotto/royal-canin-veterinary-diet-dog-adult-gastrointestinal-hight-fiber-410-gr/000128155.html",
+          "checked_at": "2026-12-22T13:58:21.374930+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 5.39,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000128155"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "isola-dei-tesori:000162969",
+          "source": "https://www.isoladeitesori.it/prodotto/trixie-casetta-natura-classic-con-tetto-piatto-mis.-s-m/000162969.html",
+          "checked_at": "2026-12-22T13:58:21.374930+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 180.0,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000162969"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "isola-dei-tesori:000153559",
+          "source": "https://www.isoladeitesori.it/prodotto/trixie-collare-premium-mis.--m-l-verde/000153559.html",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 5.95,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000153559"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "isola-dei-tesori:000138869",
+          "source": "https://www.isoladeitesori.it/prodotto/gimdog-charlies-meaty-mix-snack-per-cani-pollo-e-agnello-70-gr---scad-25-febbraio-2027/000138869.html",
+          "checked_at": "2026-12-23T13:44:24.321341+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [
+            "price"
+          ],
+          "reason": null,
+          "evidence": {
+            "price": 2.75,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000138869"
+          },
+          "detected_discrepancies": [
+            "price"
+          ]
+        },
+        {
+          "id": "isola-dei-tesori:000182056",
+          "source": "https://www.isoladeitesori.it/prodotto/ceva-vectra-3d-per-cani-15-4-kg-3-pipette/000182056.html",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 39.89,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000182056"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "isola-dei-tesori:000154889",
+          "source": "https://www.isoladeitesori.it/prodotto/hunter-guinzaglio-da-addestramento-hilo-20%2F200-grigio/000154889.html",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 29.99,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000154889"
+          },
+          "detected_discrepancies": []
+        },
+        {
+          "id": "isola-dei-tesori:000144265",
+          "source": "https://www.isoladeitesori.it/prodotto/almo-hfc-urinary-help-filetto-di-pollo-con-mirtilli-50-g/000144265.html",
+          "checked_at": "2026-12-22T23:03:35.568538+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 1.25,
+            "available": true,
+            "gtin": "",
+            "exact_product": "000144265"
           },
           "detected_discrepancies": []
         }
       ],
-      "sample_verified": 20,
+      "sample_verified": 24,
       "sample_inconclusive": 0,
       "sample_discrepancies": 1
     },
@@ -1872,9 +2231,9 @@
       "source_status": "ok",
       "offers": 1246,
       "available": 959,
-      "with_valid_gtin": 135,
-      "with_net_weight": 135,
-      "quantity_unverified": 1111,
+      "with_valid_gtin": 152,
+      "with_net_weight": 152,
+      "quantity_unverified": 1094,
       "field_issues": {},
       "page_verifications": [
         {
@@ -1903,6 +2262,28 @@
           "id": "paco:3679",
           "source": "https://www.pacopetshop.it/it/oasy/3679-oasy-more-love-green-cup-per-gatti.htm",
           "checked_at": "2026-12-23T05:57:59.462208+00:00",
+          "status": "inconclusive",
+          "compared": [],
+          "discrepancies": [],
+          "reason": "selected_pack_not_bound_to_feed_barcode",
+          "evidence": {},
+          "detected_discrepancies": []
+        },
+        {
+          "id": "paco:5691",
+          "source": "https://www.pacopetshop.it/it/aldog/5691-aldog-super-premium-agnello-e-riso-per-cani.htm",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
+          "status": "inconclusive",
+          "compared": [],
+          "discrepancies": [],
+          "reason": "selected_pack_not_bound_to_feed_barcode",
+          "evidence": {},
+          "detected_discrepancies": []
+        },
+        {
+          "id": "paco:5848",
+          "source": "https://www.pacopetshop.it/it/inodorina/5848-inodorina-salviette-detergenti-profumate-per-cani-e-gatti.htm",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
           "status": "inconclusive",
           "compared": [],
           "discrepancies": [],
@@ -2077,6 +2458,17 @@
           "detected_discrepancies": []
         },
         {
+          "id": "paco:2662",
+          "source": "https://www.pacopetshop.it/it/forza10/2662-perianal-active.htm",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
+          "status": "inconclusive",
+          "compared": [],
+          "discrepancies": [],
+          "reason": "selected_pack_not_bound_to_feed_barcode",
+          "evidence": {},
+          "detected_discrepancies": []
+        },
+        {
           "id": "paco:3131",
           "source": "https://www.pacopetshop.it/it/farmina-vet-life/3131-farmina-vet-life-renal-cibo-umido-per-cani.htm",
           "checked_at": "2026-12-23T05:57:59.462208+00:00",
@@ -2188,6 +2580,29 @@
           "detected_discrepancies": []
         },
         {
+          "id": "paco:4434",
+          "source": "https://www.pacopetshop.it/it/camon/4434-liscaveg-snack-vegetale-per-cani-.htm",
+          "checked_at": "2026-12-23T22:55:20.025470+00:00",
+          "status": "verified",
+          "compared": [
+            "price",
+            "available",
+            "gtin"
+          ],
+          "discrepancies": [],
+          "reason": null,
+          "evidence": {
+            "price": 2.99,
+            "available": false,
+            "gtin": "08019808199245",
+            "exact_product": "4434",
+            "net_weight_kg": 0.09,
+            "variant_label": "Confezione da 90 gr",
+            "quantity_verified": true
+          },
+          "detected_discrepancies": []
+        },
+        {
           "id": "paco:6426",
           "source": "https://www.pacopetshop.it/it/royal-canin/6426-royal-canin-breed-health-nutrition-bassotto-pate-cane.htm",
           "checked_at": "2026-12-23T05:57:59.462208+00:00",
@@ -2211,8 +2626,8 @@
           "detected_discrepancies": []
         }
       ],
-      "sample_verified": 10,
-      "sample_inconclusive": 9,
+      "sample_verified": 11,
+      "sample_inconclusive": 12,
       "sample_discrepancies": 0
     }
   ],
@@ -2638,11 +3053,11 @@
       "source": "https://www.webpet.it/products/aqpetfriends-catty-pure-lettiera-in-silicio-per-gatti-16-l-box-x2.js"
     },
     {
-      "id": "webpet:53351212712276",
+      "id": "webpet:52844881969492",
       "fields": [
         "gtin"
       ],
-      "source": "https://www.webpet.it/products/flamingo-cappotto-per-cane-sergio-nero-in-cuoio-sintetico-stile-chiodo.js"
+      "source": "https://www.webpet.it/products/aqpetfriends-catty-pure-lettiera-in-silicio-per-gatti-check-ph-5-l.js"
     },
     {
       "id": "webpet:52809576481108",
@@ -2715,13 +3130,6 @@
       "source": "https://www.webpet.it/products/aquamedic-ocean-queen-schiumatoio-per-sump-con-controllo-app.js"
     },
     {
-      "id": "webpet:52569365053780",
-      "fields": [
-        "gtin"
-      ],
-      "source": "https://www.webpet.it/products/aqpet-deion10-resina-deionizzante-rapporto-1-1.js"
-    },
-    {
       "id": "webpet:52569362989396",
       "fields": [
         "gtin"
@@ -2743,6 +3151,13 @@
       "source": "https://www.webpet.it/products/aqpet-eos-rgb-app-edition-pannello-led-retroilluminato-con-controllo-in-app-per-acquari.js"
     },
     {
+      "id": "webpet:52569326715220",
+      "fields": [
+        "gtin"
+      ],
+      "source": "https://www.webpet.it/products/aqpet-sunny-led-marine-plafoniera-led-per-acquari-marini.js"
+    },
+    {
       "id": "webpet:52569325175124",
       "fields": [
         "gtin"
@@ -2757,11 +3172,11 @@
       "source": "https://www.webpet.it/products/aqpet-ricambio-girante-neptune-dc.js"
     },
     {
-      "id": "webpet:52569312952660",
+      "id": "webpet:52569319899476",
       "fields": [
         "gtin"
       ],
-      "source": "https://www.webpet.it/products/aqpet-bioneptune-edge-250-filtro-interno-angolare-a-tre-stadi-per-acquari.js"
+      "source": "https://www.webpet.it/products/aquamedic-reefdoser-evo-1-pompa-dosometrica-calibrabile-con-controllo-app.js"
     },
     {
       "id": "webpet:52569303581012",
@@ -2960,27 +3375,6 @@
       "source": "https://www.webpet.it/products/dashi-neomesh-lcdc-pettorina-reversibile-golden-per-cani.js"
     },
     {
-      "id": "webpet:52569053921620",
-      "fields": [
-        "gtin"
-      ],
-      "source": "https://www.webpet.it/products/dashi-donut-pettorina-ad-h-per-cani.js"
-    },
-    {
-      "id": "webpet:52569050054996",
-      "fields": [
-        "gtin"
-      ],
-      "source": "https://www.webpet.it/products/dashi-dogtanian-lovebirds-guinzaglio-per-cani.js"
-    },
-    {
-      "id": "webpet:52569049792852",
-      "fields": [
-        "gtin"
-      ],
-      "source": "https://www.webpet.it/products/dashi-snooze-guinzaglio-per-cani.js"
-    },
-    {
       "id": "webpet:52569048908116",
       "fields": [
         "gtin"
@@ -2993,6 +3387,13 @@
         "gtin"
       ],
       "source": "https://www.webpet.it/products/dashi-stripes3-arancione-nero-guinzaglio-per-cani.js"
+    },
+    {
+      "id": "webpet:52569044943188",
+      "fields": [
+        "gtin"
+      ],
+      "source": "https://www.webpet.it/products/dashi-colorflex-blu-blue-guinzaglio-per-cani.js"
     },
     {
       "id": "webpet:52569043730772",
@@ -3112,13 +3513,6 @@
         "gtin"
       ],
       "source": "https://www.animaliapet.eu/products/natua-sterilizzato-pesce-1-5kg-crocchette-gatti.js"
-    },
-    {
-      "id": "animaliapet:47231296176471",
-      "fields": [
-        "gtin"
-      ],
-      "source": "https://www.animaliapet.eu/products/farmina-n-d-tropical-agnello-2kg-crocchette-cani-medium-maxi-adult.js"
     },
     {
       "id": "animaliapet:55942504972631",
@@ -3345,11 +3739,11 @@
       "source": "https://www.animaliapet.eu/products/monge-gift-super-m-mobility-support-agnello-e-ananas-150g-snack-cani.js"
     },
     {
-      "id": "animaliapet:51569565532503",
+      "id": "animaliapet:50849696842071",
       "fields": [
         "gtin"
       ],
-      "source": "https://www.animaliapet.eu/products/nobleza-pannolini-riutilizzabili-per-cani-femmine-l-colori-assortiti-1-pezzo.js"
+      "source": "https://www.animaliapet.eu/products/myfamily-guinzaglio-memopet-rosa-110cm-o-1-2cm-per-cani.js"
     },
     {
       "id": "animaliapet:50849676886359",
@@ -3366,25 +3760,11 @@
       "source": "https://www.animaliapet.eu/products/camon-ciotola-ananas-anti-ingozzamento-slow-eating-per-cani.js"
     },
     {
-      "id": "animaliapet:50733077332311",
-      "fields": [
-        "gtin"
-      ],
-      "source": "https://www.animaliapet.eu/products/camon-pollo-seduto-in-lattice-con-squeaker-21cm-giochi-per-cani.js"
-    },
-    {
       "id": "animaliapet:50323691503959",
       "fields": [
         "gtin"
       ],
       "source": "https://www.animaliapet.eu/products/miamor-vitaldrink-tonno-135ml-lattina-gatti-adulti.js"
-    },
-    {
-      "id": "animaliapet:46976636846423",
-      "fields": [
-        "gtin"
-      ],
-      "source": "https://www.animaliapet.eu/products/gimcat-erba-gatto-soft-gras-100g-snack-per-gatti.js"
     },
     {
       "id": "animaliapet:46976571015511",
@@ -3413,6 +3793,13 @@
         "gtin"
       ],
       "source": "https://www.animaliapet.eu/products/pupu-bags-sacchetti-igienici-4-rotoli-per-cani-colore-blu.js"
+    },
+    {
+      "id": "animaliapet:46976537788759",
+      "fields": [
+        "gtin"
+      ],
+      "source": "https://www.animaliapet.eu/products/almo-nature-hfc-tonno-con-acciughine-jelly-bustina-55g-gatti-adulti.js"
     },
     {
       "id": "animaliapet:49205905621335",
@@ -3448,13 +3835,6 @@
         "gtin"
       ],
       "source": "https://www.animaliapet.eu/products/olympus-fishing-rod-teknema-7000-canna-da-pesca.js"
-    },
-    {
-      "id": "animaliapet:46976538050903",
-      "fields": [
-        "gtin"
-      ],
-      "source": "https://www.animaliapet.eu/products/almo-nature-filetto-di-tonno-e-aragosta-jelly-bustina-55g-gatti-adulti.js"
     },
     {
       "id": "animaliapet:46976559055191",
@@ -3504,13 +3884,6 @@
         "gtin"
       ],
       "source": "https://www.animaliapet.eu/products/candioli-dentalpet-dentifricio-50ml-per-cani-e-gatti.js"
-    },
-    {
-      "id": "animaliapet:46976610697559",
-      "fields": [
-        "gtin"
-      ],
-      "source": "https://www.animaliapet.eu/products/ferribiella-salviette-latte-di-cocco-e-olio-di-cotone-40pz-per-cani-e-gatti.js"
     },
     {
       "id": "animaliapet:46976559317335",
@@ -3567,6 +3940,13 @@
         "gtin"
       ],
       "source": "https://www.animaliapet.eu/products/farmina-n-d-quinoa-hairball-anatra-mela-e-mirtillo-rosso-1-5kg-crocchette-gatti.js"
+    },
+    {
+      "id": "animaliapet:47312629530967",
+      "fields": [
+        "gtin"
+      ],
+      "source": "https://www.animaliapet.eu/products/trixie-maglioncino-citystyle-berlin-salvia-tg-xl-70cm-per-cani.js"
     },
     {
       "id": "animaliapet:47308023103831",
@@ -3707,6 +4087,14 @@
       "source": "https://www.pacopetshop.it/it/hill-s-prescription-diet/5780-hill-s-prescription-gastrointestinal-biome-bocconcini-per-gatti.htm"
     },
     {
+      "id": "paco:4434",
+      "fields": [
+        "gtin",
+        "weight_kg"
+      ],
+      "source": "https://www.pacopetshop.it/it/camon/4434-liscaveg-snack-vegetale-per-cani-.htm"
+    },
+    {
       "id": "paco:1039",
       "fields": [
         "gtin",
@@ -3740,10 +4128,10 @@
     }
   ],
   "commercial_suppression": {
-    "checked_at": "2026-12-23T13:44:24.321341+00:00",
+    "checked_at": "2026-12-23T22:55:20.025470+00:00",
     "evidence_max_age_hours": 24,
-    "input_offers": 18006,
-    "published_offers": 18005,
+    "input_offers": 18010,
+    "published_offers": 18009,
     "withheld": [
       {
         "id": "isola-dei-tesori:000138869",
@@ -3770,7 +4158,7 @@
           "weight_kg": 0.07,
           "weight_source": "explicit_package_label",
           "shipping_weight_kg": null,
-          "checked_at": "2026-12-23T13:43:19.544295+00:00",
+          "checked_at": "2026-12-23T22:54:11.430491+00:00",
           "source_type": "official_feed",
           "image_source": {
             "type": "official_feed",
@@ -3783,7 +4171,7 @@
             "sha256": "43da912d8bc30315568c9cff2b07dc46703f4fd1dfe9d298a8260e5fadd64e87",
             "characters": 279,
             "source": "https://www.isoladeitesori.it/prodotto/gimdog-charlies-meaty-mix-snack-per-cani-pollo-e-agnello-70-gr---scad-25-febbraio-2027/000138869.html",
-            "checked_at": "2026-12-23T13:43:19.544295+00:00",
+            "checked_at": "2026-12-23T22:54:11.430491+00:00",
             "scope": "product_description_not_selected_variant"
           },
           "gtin_source": ""
