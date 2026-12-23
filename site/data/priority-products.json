@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T05:57:16.901373+00:00",
+  "generated_at": "2026-12-23T13:43:41.862396+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
@@ -7,8 +7,8 @@
   "at_target": 4,
   "with_third_store_lead": 38,
   "categories": {
-    "umido": 128,
-    "crocchette": 116,
+    "umido": 126,
+    "crocchette": 118,
     "lettiere": 7,
     "snack": 49
   },
@@ -40,7 +40,7 @@
     "animaliapet:46976577667415",
     "animaliapet:46976581042519",
     "animaliapet:46976581566807",
-    "animaliapet:46976582320471",
+    "animaliapet:46976581763415",
     "animaliapet:46976583958871",
     "animaliapet:46976584876375",
     "animaliapet:46976586482007",
@@ -51,8 +51,8 @@
     "animaliapet:46976592642391",
     "animaliapet:46976602571095",
     "animaliapet:46976606601559",
+    "animaliapet:46976631308631",
     "animaliapet:46976632488279",
-    "animaliapet:46976645136727",
     "animaliapet:46976649724247",
     "animaliapet:46976657031511",
     "animaliapet:46976665092439",
@@ -188,6 +188,7 @@
     "bauzaar:56820266664261",
     "bauzaar:56820281377093",
     "bauzaar:56820290978117",
+    "bauzaar:56820299530565",
     "bauzaar:56820304904517",
     "bauzaar:56820401471813",
     "bauzaar:56820407632197",
@@ -198,7 +199,6 @@
     "bauzaar:56820411203909",
     "bauzaar:56820418150725",
     "bauzaar:56820420149573",
-    "bauzaar:56820423000389",
     "bauzaar:56820425785669",
     "bauzaar:56820434469189",
     "bauzaar:56820436042053",
@@ -266,7 +266,6 @@
     "bauzaar:56961730511173",
     "bauzaar:56961731658053",
     "bauzaar:56961733493061",
-    "bauzaar:56961740472645",
     "bauzaar:56961821180229",
     "bauzaar:56961821409605",
     "bauzaar:56961821638981",
@@ -299,7 +298,6 @@
     "bauzaar:56962044821829",
     "bauzaar:56962045804869",
     "bauzaar:56962084766021",
-    "bauzaar:56962086109509",
     "bauzaar:56962086830405",
     "bauzaar:56962088304965",
     "bauzaar:56962088829253",
@@ -307,6 +305,7 @@
     "bauzaar:56962091057477",
     "bauzaar:56962130051397",
     "bauzaar:56962141552965",
+    "bauzaar:56962151285061",
     "bauzaar:56962151481669",
     "bauzaar:57066997449029",
     "bauzaar:57291899437381",
@@ -367,6 +366,7 @@
     "bauzaar:58411852464453",
     "bauzaar:58411852529989",
     "bauzaar:58411853152581",
+    "bauzaar:58411854496069",
     "bauzaar:58411855348037",
     "bauzaar:58411855806789",
     "bauzaar:58411856167237",
@@ -427,7 +427,6 @@
     "isola-dei-tesori:000142213",
     "isola-dei-tesori:000142227",
     "isola-dei-tesori:000142776",
-    "isola-dei-tesori:000146125",
     "isola-dei-tesori:000150008",
     "isola-dei-tesori:000150011",
     "isola-dei-tesori:000150012",
@@ -499,6 +498,7 @@
     "paco:4327",
     "paco:4365",
     "paco:44",
+    "paco:4413",
     "paco:4517",
     "paco:4519",
     "paco:4549",
@@ -565,21 +565,20 @@
     "paco:6149",
     "paco:6182",
     "paco:62",
-    "paco:6208",
     "paco:6221",
     "paco:6224",
     "paco:6225",
     "paco:6226",
     "paco:6231",
     "paco:6358",
-    "paco:6369",
     "paco:6381",
+    "paco:6395",
     "paco:718",
     "paco:820",
     "paco:88",
     "paco:882",
-    "paco:923",
     "paco:961",
+    "paco:965",
     "webpet:52568955552084",
     "webpet:52568971936084",
     "webpet:52569129189716",
@@ -1074,6 +1073,27 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
+      "product_id": "p-020ee6e13fdcbebb98e7",
+      "name": "Royal Canin Gastrointestinal Moderate Calorie 2Kg Crocchette Gatti Adulti",
+      "brand": "Royal Canin",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "2 kg",
+      "url": "https://offerte4zampe.it/prodotto/royal-canin-gastrointestinal-moderate-calorie-2kg-crocchette-gatti-adulti-03182550771290-bb98e7",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "animaliapet:46976631308631",
+        "bauzaar:56820299530565"
+      ],
+      "candidate_offer_ids": [
+        "paco:965"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
       "product_id": "p-03b22452d20253955751",
       "name": "Royal Canin Veterinary Diet Dog Hypoallergenic 400 g",
       "brand": "Royal Canin",
@@ -1222,6 +1242,27 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
+      "product_id": "p-8099ba6d47ac0c592333",
+      "name": "Royal Canin Extra-Small Puppy 1,5 kg",
+      "brand": "Royal Canin",
+      "category": "crocchette",
+      "species": "cane",
+      "format": "1,5 kg",
+      "url": "https://offerte4zampe.it/prodotto/royal-canin-extra-small-puppy-1-5-kg-1-5kg-03182550793612-592333",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "bauzaar:58411854496069",
+        "animaliapet:46976581763415"
+      ],
+      "candidate_offer_ids": [
+        "paco:6395"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
       "product_id": "p-84376e7af77da1b7f5aa",
       "name": "Royal Canin Veterinary Diet Renal 410 g",
       "brand": "Royal Canin",
@@ -1238,28 +1279,6 @@
       ],
       "candidate_offer_ids": [
         "paco:1197"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-8556c7fe311de009b9ea",
-      "name": "Royal Canin Veterinary Diet Cat Diabetic 12x85 g",
-      "brand": "Royal Canin",
-      "category": "umido",
-      "species": "gatto",
-      "format": "1,02 kg",
-      "url": "https://offerte4zampe.it/prodotto/royal-canin-veterinary-diet-cat-diabetic-12x85-g-09003579011980-09b9ea",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "isola-dei-tesori:000146125",
-        "bauzaar:56962086109509"
-      ],
-      "candidate_offer_ids": [
-        "animaliapet:46976645136727",
-        "paco:6369"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
@@ -1366,27 +1385,6 @@
       ],
       "candidate_offer_ids": [
         "paco:50"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-d21e6f197b3d1ddc6e74",
-      "name": "Royal Canin Sterilised 37 Cat Food 400 g · 0,4kg",
-      "brand": "Royal Canin",
-      "category": "crocchette",
-      "species": "gatto",
-      "format": "400 g",
-      "url": "https://offerte4zampe.it/prodotto/royal-canin-sterilised-37-cat-food-400-g-0-4kg-03182550737555-dc6e74",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "bauzaar:56820423000389",
-        "animaliapet:46976582320471"
-      ],
-      "candidate_offer_ids": [
-        "paco:923"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
@@ -1713,6 +1711,25 @@
       "offer_ids": [
         "animaliapet:46976592642391",
         "bauzaar:57066997449029"
+      ],
+      "candidate_offer_ids": [],
+      "next_action": "find_additional_store",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-7cb7e59a5c53231c2a66",
+      "name": "Camon Dental Snack Vegetali 100 g Snack straccetti di patata dolce - Light",
+      "brand": "Camon",
+      "category": "snack",
+      "species": "cane",
+      "format": "100 g",
+      "url": "https://offerte4zampe.it/prodotto/camon-dental-snack-vegetali-100-g-snack-straccetti-di-patata-dolce-light-08019808166094-1c2a66",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "bauzaar:56820046987589",
+        "paco:3895"
       ],
       "candidate_offer_ids": [],
       "next_action": "find_additional_store",
@@ -4170,6 +4187,25 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
+      "product_id": "p-ad31c8f3eca866edc1c0",
+      "name": "Vet Line Adulti Al Bufalo Per Cani · Sacco da 12,5 kg",
+      "brand": "Vet Line",
+      "category": "crocchette",
+      "species": "cane",
+      "format": "12,5 kg",
+      "url": "https://offerte4zampe.it/prodotto/vet-line-secco-monoproteico-cane-adult-bufalo-12-5-kg-crocchette-monoproteiche-cane-12-5kg-08028347043124-edc1c0",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "paco:4413",
+        "bauzaar:56962151285061"
+      ],
+      "candidate_offer_ids": [],
+      "next_action": "find_additional_store",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
       "product_id": "p-d3e21a5f000b7573efbf",
       "name": "Vet Line Adulti Al Pesce Per Cani · Sacco da 12,5 kg",
       "brand": "Vet Line",
@@ -4742,26 +4778,6 @@
       ],
       "candidate_offer_ids": [
         "bauzaar:56835014426949"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-7cb7e59a5c53231c2a66",
-      "name": "Camon Dental Snack Vegetali 100 g Snack straccetti di patata dolce - Light",
-      "brand": "Camon",
-      "category": "snack",
-      "species": "cane",
-      "format": "100 g",
-      "url": "https://offerte4zampe.it/prodotto/camon-dental-snack-vegetali-100-g-snack-straccetti-di-patata-dolce-light-08019808166094-1c2a66",
-      "verified_shops": 1,
-      "target_shops": 3,
-      "missing_shops": 2,
-      "offer_ids": [
-        "bauzaar:56820046987589"
-      ],
-      "candidate_offer_ids": [
-        "paco:3895"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
@@ -6465,26 +6481,6 @@
       ],
       "candidate_offer_ids": [
         "paco:6221"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-c1dd953b15d5c01457ff",
-      "name": "Life Cat Natural Soup Bustine in brodo Grain Free 60 g Tonno e salmone con calamari - confezione da 30 pezzi",
-      "brand": "Life Cat",
-      "category": "umido",
-      "species": "gatto",
-      "format": "1,8 kg",
-      "url": "https://offerte4zampe.it/prodotto/life-cat-natural-soup-bustine-in-brodo-grain-free-60-g-tonno-e-salmone-con-calamari-confezione-da-30-pezzi-08034105425491-1457ff",
-      "verified_shops": 1,
-      "target_shops": 3,
-      "missing_shops": 2,
-      "offer_ids": [
-        "bauzaar:56961740472645"
-      ],
-      "candidate_offer_ids": [
-        "paco:6208"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
