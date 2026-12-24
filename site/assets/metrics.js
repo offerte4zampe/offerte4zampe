@@ -30,5 +30,38 @@ const product=location.pathname.split('/').pop().replace(/\.html$/,'');
 function send(event,merchant){if(!ga4Allowed())return;fetch('/api/metrics',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,page,merchant,product}),keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});if(ga4Configured){startGa4();window.gtag('event',event,{page_type:page,product_slug:product,...(merchant?{merchant}:{})})}}
 const footer=document.querySelector('footer .wrap');if(footer){const p=document.createElement('p');p.className='micro';p.textContent='Statistiche facoltative: contiamo visualizzazioni, ricerche, confronti e clic. Non inviamo il testo cercato né un identificatore del visitatore. ';const b=document.createElement('button');b.type='button';b.className='btn secondary';function label(){b.textContent=enabled?'Disattiva statistiche facoltative':'Attiva statistiche facoltative';b.setAttribute('aria-pressed',String(enabled))}label();b.onclick=()=>{enabled=!enabled;syncConsent();syncGa4Consent();try{localStorage.setItem(key,enabled?'yes':'no')}catch{}label();if(enabled)send('page_view')};p.append(b);footer.append(p);}
 syncGa4Consent();send('page_view');let timer;document.addEventListener('input',e=>{if(e.target.id==='catalog-query'){clearTimeout(timer);timer=setTimeout(()=>{if(e.target.value.trim())send('catalog_search')},1200)}});
-document.addEventListener('click',e=>{const a=e.target.closest('a');if(a){try{if(page==='home'&&a.dataset?.demandChoice==='product'){const choice=new URL(a.href,location.href);if(choice.origin===location.origin&&/^\/prodotto\/[a-z0-9-]+$/.test(choice.pathname))send('demand_select')}if(new URL(a.href,location.href).pathname.startsWith('/go/'))return;const u=new URL(a.href,location.href);const curatedAmazon=a.dataset?.amazonAffiliate==='verified'&&u.protocol==='https:'&&u.hostname==='link.amazon'&&!u.username&&!u.password&&/^\/[A-Za-z0-9]{9}$/.test(u.pathname)&&!u.search&&!u.hash;const merchant=curatedAmazon?'Amazon':window.O4ZTrade?.merchant(a.href);if(merchant)send('merchant_click',merchant)}catch{}}const b=e.target.closest('button');if(b?.textContent==='Confronta')send('compare_add')});
+function sendProductClick(position,host){
+  if(page!=='product'||!/^\/prodotto\/[a-z0-9-]+$/.test(location.pathname)||!ga4Configured||!ga4Allowed())return;
+  startGa4();
+  window.gtag('event','product_merchant_click',{link_id:position,link_domain:host});
+}
+function trackClick(e){
+  if(e.defaultPrevented)return;
+  const middle=e.type==='auxclick';
+  if(middle&&e.button!==1)return;
+  const a=e.target.closest('a');
+  if(a){
+    try{
+      const u=new URL(a.href,location.href);
+      const sameOrigin=u.origin===location.origin;
+      if(!middle&&page==='home'&&a.dataset?.demandChoice==='product'&&sameOrigin&&/^\/prodotto\/[a-z0-9-]+$/.test(u.pathname))send('demand_select');
+      if(u.pathname.startsWith('/go/')){
+        const {merchantPosition,merchantHost}=a.dataset||{};
+        if(sameOrigin&&u.searchParams.get('from')==='product'&&['product_offer_list','product_recommendation'].includes(merchantPosition)&&/^[a-z0-9.-]+\.[a-z]{2,}$/.test(merchantHost))sendProductClick(merchantPosition,merchantHost);
+        return;
+      }
+      const verifiedAmazon=a.dataset?.amazonAffiliate==='verified'&&!u.username&&!u.password&&!u.hash;
+      const curatedAmazon=verifiedAmazon&&u.protocol==='https:'&&u.hostname==='link.amazon'&&/^\/[A-Za-z0-9]{9}$/.test(u.pathname)&&!u.search;
+      const taggedAmazon=verifiedAmazon&&u.origin==='https://www.amazon.it'&&/^\/dp\/[A-Z0-9]{10}$/.test(u.pathname)&&/^\?tag=[a-z0-9][a-z0-9-]*-21$/i.test(u.search);
+      if(curatedAmazon||taggedAmazon)sendProductClick('product_amazon_offer',u.hostname);
+      if(!middle){
+        const merchant=curatedAmazon?'Amazon':window.O4ZTrade?.merchant(a.href);
+        if(merchant)send('merchant_click',merchant);
+      }
+    }catch{}
+  }
+  if(!middle&&e.target.closest('button')?.textContent==='Confronta')send('compare_add');
+}
+document.addEventListener('click',trackClick);
+document.addEventListener('auxclick',trackClick);
 })();

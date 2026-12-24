@@ -11,19 +11,41 @@ function env(p=product){return {ASSETS:{fetch:async req=>{const path=new URL(req
 test('canonical HTML contains actual prices, totals and Product schema without client rendering',async()=>{
  const r=await canonicalProduct(new Request('https://offerte4zampe.it/prodotto/'+product.slug),env(),now);const html=await r.text();assert.equal(r.status,200);
  assert(html.includes('Shop A'));assert(html.includes('Shop B'));assert(html.includes('21,00'));assert(html.includes('26,00'));assert(html.includes('AggregateOffer'));assert(html.includes('index,follow'));assert(!html.includes('assets/product.js'));assert(html.includes('<base href="/">'));
+ assert.match(html,/href="\/go\/a%3A1\?from=product" data-merchant-host="shop.test" data-merchant-position="product_offer_list"/);
  assert(html.indexOf('Shop A')<html.indexOf('Shop B'),'total includes shipping, not just product price');
 });
-test('intro shows the best delivered total and qualifies incomplete comparisons',()=>{
+test('intro pairs the delivered total with its store link and qualifies incomplete comparisons',()=>{
  const exact=content(product,view(product,rules,now)).body;
  const intro=exact.slice(0,exact.indexOf('<h2 id="offerte-negozi">'));
- assert.match(intro, /data-best-delivered-total><strong>21,00\s€ · Shop A/);
- assert.match(intro, /Totale più basso verificabile per 1 confezione/);
- assert.match(intro, /href="#offerte-negozi"/);
+ assert.match(intro, /Totale più basso<\/p><h2>Shop A<\/h2>/);
+ assert.match(intro, /<dt>Totale<\/dt><dd>21,00\s€<\/dd>/);
+ assert.match(intro, /href="\/go\/a%3A1\?from=product"[^>]+>Vai a Shop A<\/a>/);
  const partial={checked_at:'2026-10-28',merchants:{a:{fee:1}}};
  const partialBody=content(product,view(product,partial,now)).body;
- assert.match(partialBody, /Totale verificabile per 1 confezione/);
- assert.match(partialBody, /Per alcune offerte il totale resta da verificare/);
- assert.doesNotMatch(content(product,view(product,rules,now,1,'special')).body,/data-best-delivered-total/);
+ assert.match(partialBody, /Totale verificabile<\/p><h2>Shop A<\/h2>/);
+ assert.match(partialBody, /Il totale di alcune offerte resta da verificare/);
+ assert.doesNotMatch(partialBody, /Totale più basso/);
+ const special=content(product,view(product,rules,now,1,'special')).body;
+ assert.match(special,/Totale da verificare/);
+ assert.doesNotMatch(special,/data-merchant-position="product_recommendation"/);
+});
+test('quantity changes the recommended store and ties name the equal alternatives',()=>{
+ const quantityRules={...rules,merchants:{a:{fee:1},b:{fee:8,free_above:35}}};
+ const multiple=content(product,view(product,quantityRules,now,2)).body;
+ assert.match(multiple, /Totale più basso<\/p><h2>Shop B<\/h2>/);
+ assert.match(multiple, /<dt>Totale<\/dt><dd>36,00\s€/);
+ assert.match(multiple, /href="\/go\/b%3A1\?from=product"[^>]+>Vai a Shop B<\/a>/);
+ const tieRules={...rules,merchants:{a:{fee:1},b:{fee:3}}};
+ const tied=content(product,view(product,tieRules,now)).body;
+ assert.match(tied, /Parità sul totale<\/p><h2>Shop B<\/h2>/);
+ assert.match(tied, /Stesso totale da Shop A/);
+});
+test('sold-out and expired rows never supply a store recommendation',()=>{
+ const stock={...product,offers:[{...a,available:false},b,{...a,id:'a:expired',checked_at:'2026-10-01'}]};
+ const html=content(stock,view(stock,rules,now)).body;
+ assert.match(html,/Totale verificabile<\/p><h2>Shop B<\/h2>/);
+ assert.match(html,/Esaurito al rilevamento/);
+ assert.doesNotMatch(html,/href="\/go\/a%3A1|a:expired/);
 });
 test('canonical page removes relative and root-relative fingerprinted legacy entrypoints only',async()=>{
  for(const src of ['assets/product.js?v=1','/assets/product.js?v=1','assets/product.abcdef123456.js?v=1','/assets/product.abcdef123456.js?v=1']){
@@ -46,7 +68,7 @@ test('robots stays consistent with sitemap snapshot when offers expire',async()=
 });
 test('unknown shipping never becomes zero or wins a total badge',()=>{const v=view(product,{checked_at:'2026-10-28',merchants:{a:{fee:1}}},now);assert.equal(v.quotes.get('b:1').total,undefined);assert.equal(v.rows[0].id,'a:1');assert.equal(v.best,21)});
 test('single-store page describes an offer, never claims a multi-shop comparison',()=>{
- const p={...product,offers:[a],indexable:false};const v=view(p,rules,now),c=content(p,v);assert(c.body.includes('non è un confronto tra negozi'));assert.equal(v.indexable,false);
+ const p={...product,offers:[a],indexable:false};const v=view(p,rules,now),c=content(p,v);assert(c.body.includes('Una sola offerta identificata'));assert.equal(v.indexable,false);
 });
 test('expired observations disappear from current offers and structured prices',()=>{
  const p={...product,offers:[{...a,checked_at:'2026-10-01'}]};const c=content(p,view(p,rules,now));assert(!c.schema.offers);assert(!c.body.includes('20,00'));
@@ -145,9 +167,9 @@ test('a verified merchant promotion remains visible when the shipping total is u
  assert.equal(quote.status,'unknown');
  assert.equal(quote.total,undefined);
  const html=content(p,state).body;
- assert.match(html,/<td data-label="Prezzo">[^<]*<span class="merchant-promo"[^>]*>/);
+ assert.match(html,/<article class="canonical-offer"[^>]*>[\s\S]*?<span class="merchant-promo"[^>]*>/);
  assert.match(html,/PROMO NEGOZIO/);
- assert.match(html,/<td data-label="Totale"><strong>Non calcolabile<\/strong><\/td>/);
+ assert.match(html,/<dt>Totale<\/dt><dd>Non calcolabile<\/dd>/);
  assert.match(html,/Soglia esatta da verificare nel negozio/);
- assert.doesNotMatch(html,/Totale più basso verificabile/);
+ assert.doesNotMatch(html,/Totale più basso/);
 });

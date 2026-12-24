@@ -14,9 +14,10 @@ export async function checkShippingAcceptance(page, origin, catalog) {
     const response=await page.goto(origin+'/prodotto/'+o.product_slug+'?quantity='+q+'&territory='+territory,{waitUntil:'networkidle0'});
     assert.equal(response.status(),200);
     const observed=await page.evaluate(id=>{
-      const a=[...document.querySelectorAll('.canonical-offers a[href^="/go/"]')].find(a=>decodeURIComponent(new URL(a.href).pathname.slice(4))===id);
-      const row=a?.closest('tr');
-      return {total:row?.querySelector('[data-label="Totale"]')?.textContent.trim(),shipping:row?.querySelector('[data-label="Spedizione"]')?.textContent.trim(),promo:!!row?.querySelector('[data-merchant-promo]'),overflow:document.documentElement.scrollWidth-innerWidth};
+      const card=[...document.querySelectorAll('.canonical-offer')].find(offer=>offer.dataset.offerId===id);
+      const total=[...(card?.querySelectorAll('dt')||[])].find(term=>term.textContent==='Totale')?.nextElementSibling?.textContent.trim();
+      const reason=card?.querySelector('.canonical-shipping p')?.textContent.trim();
+      return {total,reason,promo:!!card?.querySelector('[data-merchant-promo]'),overflow:document.documentElement.scrollWidth-innerWidth};
     },o.id);
     assert(observed.total,'The real offer must be visible: '+o.id);
     assert(observed.overflow<=1,'Mobile horizontal overflow: '+o.id);
@@ -25,7 +26,7 @@ export async function checkShippingAcceptance(page, origin, catalog) {
   async function record(o,q,label,expected,territory='standard'){
     const observed=await observe(o,q,territory);
     assert.equal(observed.total,expected,label+' '+o.id);
-    if(expected==='Non calcolabile')assert(observed.shipping.includes(' · '),'Unknown total needs a visible reason');
+    if(expected==='Non calcolabile')assert(observed.reason?.includes(' · '),'Unknown total needs a reason in the shipping disclosure');
     rows.push({case:label,id:o.id,product:o.title,quantity:q,expected,observed:observed.total,result:'passed'});
     return observed;
   }

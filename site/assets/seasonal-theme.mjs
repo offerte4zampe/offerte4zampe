@@ -48,7 +48,7 @@ export function applySeason({ date = new Date(), search = '', doc = document } =
   css.dataset.o4zSeasonStyle = '';
   doc.head.append(css);
   const header = doc.querySelector('header');
-  if (header && !doc.getElementById('o4z-season-ribbon')) {
+  if (header && !doc.querySelector('[data-canonical-product]') && !doc.getElementById('o4z-season-ribbon')) {
     const section = doc.createElement('aside');
     section.id = 'o4z-season-ribbon';
     section.className = 'o4z-season-ribbon';

@@ -1,4 +1,5 @@
 import trade from '../site/assets/trade.js';
+import canonicalOffers from '../site/assets/canonical-offers.js';
 import {resolveAmazonOffer,AMAZON_DISCLOSURE,AMAZON_PRICE_NOTICE} from './amazon-product.mjs';
 import metadata from '../site/assets/product-metadata.js';
 import {shippingSource} from './shipping-source.mjs';
@@ -10,19 +11,17 @@ const safe=u=>{try{const url=new URL(u);return url.protocol==='https:'&&!url.use
 async function prefix(value){const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)));return bytes[0].toString(16).padStart(2,'0')}
 async function jsonAsset(env,origin,path){const r=await env.ASSETS.fetch(new Request(new URL(path,origin)));if(!r.ok)return null;try{return await r.json()}catch{return null}}
 export async function slugForOffer(env,origin,id){const shard=await jsonAsset(env,origin,'/data/canonical-routes/'+await prefix(id)+'.json');return shard&&Object.hasOwn(shard,id)&&typeof shard[id]==='string'?shard[id]:null}
-function live(o,now){const stamp=Date.parse(o.checked_at);if(o.identity_review&&(!Number.isFinite(Date.parse(o.identity_expires_at))||Date.parse(o.identity_expires_at)<now))return false;return Number.isFinite(stamp)&&stamp<=now+300000&&now-stamp<=36*3600000}
 // Index only distinct comparable shops or at least thirty real observed dates.
 export function observedDays(rows,now=Date.now()){
  const today=new Date(now).toISOString().slice(0,10);
  return new Set((rows||[]).filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.day)&&Number.isFinite(Date.parse(r.day+'T00:00:00Z'))&&new Date(r.day+'T00:00:00Z').toISOString().slice(0,10)===r.day&&r.day<=today&&r.low>0&&r.high>=r.low&&r.count>0&&Number.isFinite(r.sum)).map(r=>r.day)).size;
 }
 export function view(product,rules,now=Date.now(),quantity=1,territory='standard'){
- const rows=product.offers.filter(o=>live(o,now));const available=rows.filter(o=>o.available),shops=new Set(available.filter(o=>o.quantity?.verified!==false).map(o=>o.merchant_id));
- const quotes=new Map(rows.map(o=>[o.id,trade.shipping(o,rules,quantity,territory,now)]));
- rows.sort((a,b)=>Number(b.available)-Number(a.available)||(quotes.get(a.id).total??Infinity)-(quotes.get(b.id).total??Infinity)||a.price-b.price||a.merchant.localeCompare(b.merchant,'it'));
- const comparable=available.filter(o=>quotes.get(o.id).total!==undefined);const best=comparable.length?Math.min(...comparable.map(o=>quotes.get(o.id).total)):null;
- const aggregateHistorySafe=!(product.offers||[]).some(o=>!priceHistoryAllowed(o.merchant_id));
- return {now,rows,quotes,shops:shops.size,visibleShops:new Set(available.map(o=>o.merchant_id)).size,available,best,indexable:shops.size>=2||(aggregateHistorySafe&&observedDays(product.history,now)>=30),quantity,territory,aggregateHistorySafe};
+ const comparison=canonicalOffers.compare(product.offers,rules,now,quantity,territory);
+ const shops=new Set(comparison.available.filter(o=>!trade.quantityUnverified(o)).map(o=>o.merchant_id));
+ const aggregateHistorySafe=!product.offers.some(o=>!priceHistoryAllowed(o.merchant_id));
+ return {...comparison,rules,shops:shops.size,visibleShops:new Set(comparison.available.map(o=>o.merchant_id)).size,
+  indexable:shops.size>=2||(aggregateHistorySafe&&observedDays(product.history,now)>=30),aggregateHistorySafe};
 }
 export function historySummary(rows,days,now){
  const today=Math.floor(now/86400000)*86400000,cutoff=today-(days-1)*86400000;
@@ -30,10 +29,9 @@ export function historySummary(rows,days,now){
  const count=valid.reduce((n,r)=>n+r.count,0);
  return {rows:valid,low:valid.length?Math.min(...valid.map(r=>r.low)):null,high:valid.length?Math.max(...valid.map(r=>r.high)):null,mean:count?valid.reduce((n,r)=>n+r.sum,0)/count:null,days};
 }
-function verifiedVolume(q){return q?.verified===true&&['title','variant','title_and_variant'].includes(q.volume_source)&&Number.isFinite(q.volume_ml)&&q.volume_ml>0}
 export function displayFormat(product){
  const q=product.quantity;
- return verifiedVolume(q)&&q.kind==='mass'?new Intl.NumberFormat('it-IT',{maximumFractionDigits:8}).format(q.volume_ml/1000)+' l / '+product.format:product.format;
+ return canonicalOffers.verifiedVolume(q)&&q.kind==='mass'?new Intl.NumberFormat('it-IT',{maximumFractionDigits:8}).format(q.volume_ml/1000)+' l / '+product.format:product.format;
 }
 function historyHTML(product,state){
  // Aggregated legacy history lacks store provenance; suppress if any store is forbidden.
@@ -45,40 +43,9 @@ function historyHTML(product,state){
  return '<section class="panel"><h3>Ultimi '+days+' giorni</h3><p>Minimo '+money(h.low)+' · massimo '+money(h.high)+' · media '+money(h.mean)+'. '+h.rows.length+' giorni con rilevazioni.</p><svg viewBox="0 0 300 100" role="img" aria-label="Prezzi osservati: minimo '+esc(money(h.low))+', massimo '+esc(money(h.high))+', media '+esc(money(h.mean))+'. Ogni punto è un giorno realmente rilevato" style="max-width:420px;width:100%">'+dots+'</svg><p class="micro">Media delle ultime osservazioni giornaliere disponibili, una per negozio; giorni mancanti non ricostruiti. Spedizione esclusa.</p></section>';
  }).join('');
 }
-function deliveredTotalSummary(state) {
- const priced = state.rows.filter(offer => {
-  const quote = state.quotes.get(offer.id);
-  return offer.available && Number.isFinite(quote.total);
- });
- if (!priced.length) return '';
- const verifiedShops = new Set(priced.map(offer => offer.merchant_id));
- const winners = [...new Set(priced
-  .filter(offer => state.quotes.get(offer.id).total === state.best)
-  .map(offer => offer.merchant))];
- const label = verifiedShops.size > 1 ? 'Totale più basso verificabile' : 'Totale verificabile';
- const incomplete = state.available.some(offer => !Number.isFinite(state.quotes.get(offer.id).total));
- return '<p data-best-delivered-total><strong>'+money(state.best)+' · '+esc(winners.join(', '))+'</strong><br>'+
-  label+' per '+state.quantity+(state.quantity===1?' confezione':' confezioni')+
-  ', consegna standard inclusa.'+
-  (incomplete?' Per alcune offerte il totale resta da verificare.':'')+
-  ' <a href="#offerte-negozi">Vedi le offerte</a></p>';
-}
 export function content(product,state,priceTrackingEnabled=true,amazon=null){
  const url='https://offerte4zampe.it/prodotto/'+product.slug;
- const single=state.shops<2;
  const brandURL=/^\/marca-[a-z0-9-]+$/.test(product.brand_url||'')?product.brand_url:'/marche';
- const rows=state.rows.map(o=>{
-  const q=state.quotes.get(o.id),unknown=o.quantity?.verified===false;
-  const target=trade.merchantUrl(o)?trade.goUrl(o,'product'):'',rel='sponsored nofollow noopener noreferrer';
-  const feeText=q.status==='range'?money(q.fee_min)+'–'+money(q.fee_max):q.status==='from'?'Da '+money(q.fee_min):q.fee!==undefined?money(q.fee):'Da verificare';
-  const totalText=q.status==='range'?money(q.total_min)+'–'+money(q.total_max):q.status==='from'?'Da '+money(q.total_min):q.total!==undefined?money(q.total):'Non calcolabile';
-  const shippingDetail='<small>'+esc(q.destination)+(q.reason?' · '+esc(q.reason):'')+'</small>'+(q.rule?.note?'<small>'+esc(q.rule.note)+'</small>':'')+(q.rule?.checked_at?'<small>Condizioni verificate il '+esc(trade.formatTimestamp(q.rule.checked_at))+'</small>':'')+(safe(q.rule?.source)?'<a class="micro" href="'+esc(safe(q.rule.source))+'" target="_blank" rel="nofollow noopener noreferrer">Condizioni del negozio ↗</a>':'');
-  const badge=o.available&&state.best!==null&&q.total===state.best?'<span class="tag">Totale più basso verificabile</span>':'';
-  const status=unknown?'Formato non verificato':o.available?'Disponibile al rilevamento':'Esaurito al rilevamento';
-  const liters=verifiedVolume(o.quantity)&&o.unit_price_unit!=='l'&&Number.isFinite(o.unit_prices?.l)&&o.unit_prices.l>0?'<small>'+money(o.unit_prices.l)+'/l</small>':'';
-  const report='/segnala-errore#'+new URLSearchParams({id:o.id,title:o.title,shop:o.merchant,price:o.price,checked:o.checked_at});
-  return '<tr><th scope="row">'+esc(o.merchant)+badge+(o.identity_review?'<small>Abbinamento revisionato</small>':'')+'</th><td data-label="Prezzo">'+money(o.price)+trade.merchantPromotionHTML(o,state.now)+'</td><td data-label="Spedizione">'+feeText+shippingDetail+'</td><td data-label="Totale"><strong>'+totalText+'</strong></td><td data-label="Prezzo unitario">'+(o.unit_price!==null&&o.unit_price!==undefined?money(o.unit_price)+'/'+esc(o.unit_price_unit)+liters:'Non verificato')+'</td><td data-label="Disponibilità">'+status+'<small><time datetime="'+esc(o.checked_at)+'">'+esc(trade.formatTimestamp(o.checked_at))+'</time></small></td><td data-label="Negozio">'+(target&&o.available?'<a class="btn secondary" href="'+esc(target)+'" target="_blank" rel="'+rel+'">Vai al negozio ↗</a>':'')+'<a class="micro" href="'+esc(report)+'" rel="nofollow">Segnala errore</a></td></tr>';
- }).join('');
  const schema={'@context':'https://schema.org','@type':'Product',name:metadata.name(product.name),brand:{'@type':'Brand',name:product.brand},url};
  if(product.gtin)schema['gtin'+product.gtin.length]=product.gtin;
  if(safe(product.image))schema.image=product.image;
@@ -87,8 +54,18 @@ export function content(product,state,priceTrackingEnabled=true,amazon=null){
  const imageURL=/^\/img\/p\/[a-f0-9]{24}-400\.webp$/.test(product.image_local||'')?product.image_local:safe(product.image);
  const image=imageURL?'<img class="canonical-image" src="'+esc(imageURL)+'" width="400" height="400" alt="'+esc(metadata.name(product.name))+'" loading="lazy" decoding="async">':'';
  const matchNotice=['name_characteristics','gtin_with_name'].includes(product.matching_method)?'<p class="notice">Abbinamento per nome e caratteristiche: marca, denominazione e confezione coincidono; alcune offerte non hanno un GTIN condiviso. Verifica la variante nel negozio.</p>':'';
- const message=state.rows.length?(state.shops===0?'Formato non verificato: l’offerta non partecipa ai confronti di prezzo totale.':single?'Una sola offerta identificata: questa scheda non è un confronto tra negozi.':'Confronta lo stesso prodotto e formato in '+state.shops+' negozi.'):'Nessuna offerta recente disponibile. I vecchi prezzi non sono presentati come attuali.';
- const body='<section class="pagehero"><div class="wrap"><nav aria-label="Percorso"><a href="/">Home</a> / <a href="/prodotti">Prodotti</a></nav><h1>'+esc(metadata.name(product.name))+'</h1><p>'+esc(product.brand)+' · '+esc(displayFormat(product))+(product.gtin?' · GTIN '+esc(product.gtin):'')+'</p></div></section><section class="section"><div class="wrap"><div class="canonical-intro">'+image+'<div>'+deliveredTotalSummary(state)+matchNotice+'<p class="notice">'+message+'</p><p>Prezzi rilevati, da confermare nel negozio. Il totale comprende soltanto la spedizione standard verificabile; le spese sconosciute non valgono zero.</p></div></div><h2 id="offerte-negozi">Offerte e prezzi nei negozi</h2><form class="panel canonical-controls" method="get" action="'+esc('/prodotto/'+product.slug)+'"><label>Confezioni <select name="quantity">'+options+'</select></label><label>Consegna <select name="territory"><option value="standard"'+(state.territory==='standard'?' selected':'')+'>Italia continentale standard</option><option value="special"'+(state.territory==='special'?' selected':'')+'>Località o servizi particolari</option></select></label><button class="btn secondary">Ricalcola totale</button></form>'+(rows?'<div class="comparison-scroll"><table class="comparison-table canonical-offers"><caption>Prezzo, costo di consegna e totale per la quantità selezionata</caption><thead><tr>'+['Negozio','Prezzo','Spedizione','Totale','Prezzo unitario','Disponibilità e aggiornamento','Offerta'].map(n=>'<th scope="col">'+n+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>':'<p><a href="'+esc(brandURL)+'">Cerca altre offerte della marca →</a></p>')+'<p class="micro">I collegamenti affiliati possono generare una commissione, senza costi aggiuntivi. Le commissioni non determinano l’ordine. '+(product.reviewed?'Alcuni collegamenti tra offerte derivano da una revisione delle schede, con provenienza e scadenza conservate.':'')+'</p>'+(amazon?'<section class="panel product-amazon" data-amazon-verified><h2>Acquista anche su Amazon</h2><p>Prezzo e disponibilità da verificare su Amazon. Non sono inclusi nella classifica dei prezzi.</p><p><a class="btn secondary" data-amazon-affiliate="verified" href="'+esc(amazon.url)+'" rel="sponsored nofollow noopener noreferrer" target="_blank">Verifica prezzo su Amazon</a></p><p class="micro">'+esc(AMAZON_PRICE_NOTICE)+' '+esc(AMAZON_DISCLOSURE)+'</p></section>':'')+(priceTrackingEnabled?(state.rows.some(o=>priceHistoryAllowed(o.merchant_id))?'<h2>Storico prezzi</h2><p>Rilevazioni effettive per negozio e confezione; nessun prezzo storico inventato.</p>':'')+historyHTML(product,state)+state.rows.filter(o=>priceHistoryAllowed(o.merchant_id)).map(o=>'<section class="panel"><p class="micro"><strong>'+esc(o.merchant)+'</strong></p><div data-history-offer="'+esc(o.id)+'"></div></section>').join(''):'')+(product.related?.length?'<h2>Altri formati della stessa linea</h2><ul>'+product.related.map(p=>'<li><a href="/prodotto/'+esc(p.slug)+'">'+esc(p.name)+' · '+esc(p.format)+'</a></li>').join('')+'</ul>':'')+'<p><a href="'+esc(brandURL)+'">Altri prodotti '+esc(product.brand)+' →</a> · <a href="/chi-siamo">Metodo e fonti</a></p></div></section>';
+ const offerData=JSON.stringify({rows:state.rows.map(canonicalOffers.offerData),rules:state.rules,now:state.now,brandURL}).replace(/</g,'\\u003c');
+ const body='<section class="pagehero canonical-hero"><div class="wrap"><nav aria-label="Percorso"><a href="/">Home</a> / <a href="/prodotti">Prodotti</a></nav>'
+  +'<div class="canonical-heading">'+image+'<div><h1>'+esc(metadata.name(product.name))+'</h1><p>'+esc(product.brand)+' · '+esc(displayFormat(product))+(product.gtin?' · GTIN '+esc(product.gtin):'')+'</p></div></div></div></section>'
+  +'<section class="section canonical-section"><div class="wrap">'
+  +'<section id="canonical-recommendation" aria-label="Riepilogo dell’offerta" aria-live="polite" aria-atomic="true">'+canonicalOffers.recommendation(state)+'</section>'
+  +'<p class="micro canonical-disclosure">Prezzi e disponibilità possono cambiare. Il pagamento avviene sul sito del negozio.</p>'
+  +'<form class="panel canonical-controls" aria-label="Quantità e consegna" method="get" action="'+esc('/prodotto/'+product.slug)+'"><label>Confezioni <select name="quantity">'+options+'</select></label>'
+  +'<label>Consegna <select name="territory"><option value="standard"'+(state.territory==='standard'?' selected':'')+'>Italia continentale standard</option><option value="special"'+(state.territory==='special'?' selected':'')+'>Località o servizi particolari</option></select></label>'
+  +'<button class="btn secondary">Ricalcola totale</button></form>'
+  +'<h2 id="offerte-negozi">Offerte e prezzi nei negozi</h2>'+matchNotice
+  +'<div id="canonical-offer-list">'+canonicalOffers.offerList(state,brandURL)+'</div>'
+  +'<script id="canonical-offer-data" type="application/json">'+offerData+'</script>'+'<p class="micro">I collegamenti affiliati possono generare una commissione, senza costi aggiuntivi. Le commissioni non determinano l’ordine. '+(product.reviewed?'Alcuni collegamenti tra offerte derivano da una revisione delle schede, con provenienza e scadenza conservate.':'')+'</p>'+(amazon?'<section class="panel product-amazon" data-amazon-verified><h2>Acquista anche su Amazon</h2><p>Prezzo e disponibilità da verificare su Amazon. Non sono inclusi nella classifica dei prezzi.</p><p><a class="btn secondary" data-amazon-affiliate="verified" href="'+esc(amazon.url)+'" rel="sponsored nofollow noopener noreferrer" target="_blank">Verifica prezzo su Amazon</a></p><p class="micro">'+esc(AMAZON_PRICE_NOTICE)+' '+esc(AMAZON_DISCLOSURE)+'</p></section>':'')+(priceTrackingEnabled?(state.rows.some(o=>priceHistoryAllowed(o.merchant_id))?'<h2>Storico prezzi</h2><p>Rilevazioni effettive per negozio e confezione; nessun prezzo storico inventato.</p>':'')+historyHTML(product,state)+state.rows.filter(o=>priceHistoryAllowed(o.merchant_id)).map(o=>'<section class="panel"><p class="micro"><strong>'+esc(o.merchant)+'</strong></p><div data-history-offer="'+esc(o.id)+'"></div></section>').join(''):'')+(product.related?.length?'<h2>Altri formati della stessa linea</h2><ul>'+product.related.map(p=>'<li><a href="/prodotto/'+esc(p.slug)+'">'+esc(p.name)+' · '+esc(p.format)+'</a></li>').join('')+'</ul>':'')+'<p><a href="'+esc(brandURL)+'">Altri prodotti '+esc(product.brand)+' →</a> · <a href="/chi-siamo">Metodo e fonti</a></p></div></section>';
  return {body,schema,title:metadata.title(product.name,product.brand,product.format),description:metadata.description(state.available,state.shops),url};
 }
 async function renderCanonicalProduct(request,env,now=Date.now()){
