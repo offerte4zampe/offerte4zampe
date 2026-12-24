@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T13:47:56.713887+00:00",
+  "generated_at": "2026-12-24T22:51:20.148104+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
@@ -43,15 +43,16 @@
     "animaliapet:46976582320471",
     "animaliapet:46976583958871",
     "animaliapet:46976584876375",
-    "animaliapet:46976586318167",
     "animaliapet:46976586482007",
     "animaliapet:46976586973527",
     "animaliapet:46976589136215",
     "animaliapet:46976589889879",
     "animaliapet:46976591233367",
     "animaliapet:46976592642391",
+    "animaliapet:46976592970071",
     "animaliapet:46976602571095",
     "animaliapet:46976606601559",
+    "animaliapet:46976631308631",
     "animaliapet:46976632488279",
     "animaliapet:46976649724247",
     "animaliapet:46976657031511",
@@ -186,6 +187,7 @@
     "bauzaar:56820266664261",
     "bauzaar:56820281377093",
     "bauzaar:56820290978117",
+    "bauzaar:56820299530565",
     "bauzaar:56820304904517",
     "bauzaar:56820401471813",
     "bauzaar:56820407632197",
@@ -197,7 +199,6 @@
     "bauzaar:56820418150725",
     "bauzaar:56820420149573",
     "bauzaar:56820423000389",
-    "bauzaar:56820423098693",
     "bauzaar:56820425785669",
     "bauzaar:56820434469189",
     "bauzaar:56820436042053",
@@ -242,6 +243,7 @@
     "bauzaar:56961245970757",
     "bauzaar:56961248330053",
     "bauzaar:56961249706309",
+    "bauzaar:56961260290373",
     "bauzaar:56961288536389",
     "bauzaar:56961324745029",
     "bauzaar:56961406533957",
@@ -282,7 +284,6 @@
     "bauzaar:56961946124613",
     "bauzaar:56961946288453",
     "bauzaar:56961946681669",
-    "bauzaar:56961946779973",
     "bauzaar:56961947238725",
     "bauzaar:56961947337029",
     "bauzaar:56961978466629",
@@ -539,7 +540,6 @@
     "paco:5802",
     "paco:5833",
     "paco:5885",
-    "paco:59",
     "paco:5935",
     "paco:5953",
     "paco:5954",
@@ -552,7 +552,6 @@
     "paco:5991",
     "paco:5992",
     "paco:5993",
-    "paco:5995",
     "paco:5996",
     "paco:6065",
     "paco:6066",
@@ -579,6 +578,7 @@
     "paco:882",
     "paco:923",
     "paco:961",
+    "paco:965",
     "webpet:52568955552084",
     "webpet:52568971936084",
     "webpet:52569129189716",
@@ -1073,6 +1073,27 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
+      "product_id": "p-020ee6e13fdcbebb98e7",
+      "name": "Royal Canin Gastrointestinal Moderate Calorie 2Kg Crocchette Gatti Adulti",
+      "brand": "Royal Canin",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "2 kg",
+      "url": "https://offerte4zampe.it/prodotto/royal-canin-gastrointestinal-moderate-calorie-2kg-crocchette-gatti-adulti-03182550771290-bb98e7",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "animaliapet:46976631308631",
+        "bauzaar:56820299530565"
+      ],
+      "candidate_offer_ids": [
+        "paco:965"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
       "product_id": "p-03b22452d20253955751",
       "name": "Royal Canin Veterinary Diet Dog Hypoallergenic 400 g",
       "brand": "Royal Canin",
@@ -1364,27 +1385,6 @@
       ],
       "candidate_offer_ids": [
         "paco:923"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-f7a1ad5f195c5f04e7ff",
-      "name": "Royal Canin Sensible 33 400g Crocchette Gatti",
-      "brand": "Royal Canin",
-      "category": "crocchette",
-      "species": "gatto",
-      "format": "400 g",
-      "url": "https://offerte4zampe.it/prodotto/royal-canin-sensible-33-cat-food-400-g-0-4kg-03182550702263-04e7ff",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "animaliapet:46976586318167",
-        "bauzaar:56820423098693"
-      ],
-      "candidate_offer_ids": [
-        "paco:59"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
@@ -1977,6 +1977,25 @@
       "offer_ids": [
         "bauzaar:56820452131141",
         "paco:1342"
+      ],
+      "candidate_offer_ids": [],
+      "next_action": "find_additional_store",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-ec56975f4c491338c973",
+      "name": "Farmina N&D Ancestral Pollo Melograno 15Kg Crocchette Cani Adult Medium Maxi",
+      "brand": "Farmina",
+      "category": "crocchette",
+      "species": "cane",
+      "format": "15 kg",
+      "url": "https://offerte4zampe.it/prodotto/farmina-n-d-ancestral-grain-adult-selection-medium-maxi-pollo-avena-e-melograno-12-3-kg-15kg-08010276038135-38c973",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "animaliapet:46976592970071",
+        "bauzaar:56961260290373"
       ],
       "candidate_offer_ids": [],
       "next_action": "find_additional_store",
@@ -3364,25 +3383,6 @@
       "offer_ids": [
         "animaliapet:46976683409751",
         "bauzaar:56835075375429"
-      ],
-      "candidate_offer_ids": [],
-      "next_action": "find_additional_store",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-03fb1e6db5161994d5fd",
-      "name": "Naxos Monoprotein Medium Maxi Sterilight Pesce Azzurro E Melagrana Per Cani · Sacco da 12 kg",
-      "brand": "Naxos",
-      "category": "crocchette",
-      "species": "cane",
-      "format": "12 kg",
-      "url": "https://offerte4zampe.it/prodotto/naxos-monoprotein-medium-maxi-sterilight-pesce-azzurro-e-melagrana-per-cani-sacco-da-12-kg-08025844812123-94d5fd",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "paco:5995",
-        "bauzaar:56961946779973"
       ],
       "candidate_offer_ids": [],
       "next_action": "find_additional_store",
