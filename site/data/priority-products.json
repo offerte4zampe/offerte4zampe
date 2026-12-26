@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T05:49:26.395734+00:00",
+  "generated_at": "2026-12-26T12:58:26.661507+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
@@ -40,7 +40,6 @@
     "animaliapet:46976577667415",
     "animaliapet:46976581042519",
     "animaliapet:46976581566807",
-    "animaliapet:46976582320471",
     "animaliapet:46976583958871",
     "animaliapet:46976584810839",
     "animaliapet:46976584876375",
@@ -53,6 +52,7 @@
     "animaliapet:46976592970071",
     "animaliapet:46976602571095",
     "animaliapet:46976606601559",
+    "animaliapet:46976631308631",
     "animaliapet:46976632488279",
     "animaliapet:46976649724247",
     "animaliapet:46976657031511",
@@ -185,6 +185,7 @@
     "bauzaar:56820266205509",
     "bauzaar:56820266664261",
     "bauzaar:56820290978117",
+    "bauzaar:56820299530565",
     "bauzaar:56820299661637",
     "bauzaar:56820304904517",
     "bauzaar:56820401471813",
@@ -196,7 +197,6 @@
     "bauzaar:56820411203909",
     "bauzaar:56820418150725",
     "bauzaar:56820420149573",
-    "bauzaar:56820423000389",
     "bauzaar:56820425785669",
     "bauzaar:56820434469189",
     "bauzaar:56820436042053",
@@ -576,9 +576,9 @@
     "paco:820",
     "paco:88",
     "paco:882",
-    "paco:923",
     "paco:961",
     "paco:964",
+    "paco:965",
     "webpet:52568955552084",
     "webpet:52568971936084",
     "webpet:52569129189716",
@@ -1073,6 +1073,27 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
+      "product_id": "p-020ee6e13fdcbebb98e7",
+      "name": "Royal Canin Gastrointestinal Moderate Calorie 2Kg Crocchette Gatti Adulti",
+      "brand": "Royal Canin",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "2 kg",
+      "url": "https://offerte4zampe.it/prodotto/royal-canin-gastrointestinal-moderate-calorie-2kg-crocchette-gatti-adulti-03182550771290-bb98e7",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "animaliapet:46976631308631",
+        "bauzaar:56820299530565"
+      ],
+      "candidate_offer_ids": [
+        "paco:965"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
       "product_id": "p-03b22452d20253955751",
       "name": "Royal Canin Veterinary Diet Dog Hypoallergenic 400 g",
       "brand": "Royal Canin",
@@ -1364,27 +1385,6 @@
       ],
       "candidate_offer_ids": [
         "paco:50"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-d21e6f197b3d1ddc6e74",
-      "name": "Royal Canin Sterilised 37 Cat Food 400 g · 0,4kg",
-      "brand": "Royal Canin",
-      "category": "crocchette",
-      "species": "gatto",
-      "format": "400 g",
-      "url": "https://offerte4zampe.it/prodotto/royal-canin-sterilised-37-cat-food-400-g-0-4kg-03182550737555-dc6e74",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "bauzaar:56820423000389",
-        "animaliapet:46976582320471"
-      ],
-      "candidate_offer_ids": [
-        "paco:923"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
