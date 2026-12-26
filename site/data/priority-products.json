@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T22:51:14.519812+00:00",
+  "generated_at": "2026-12-26T05:49:26.395734+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
@@ -7,10 +7,10 @@
   "at_target": 4,
   "with_third_store_lead": 38,
   "categories": {
-    "umido": 129,
+    "umido": 128,
     "crocchette": 115,
     "lettiere": 8,
-    "snack": 48
+    "snack": 49
   },
   "priority_offer_ids": [
     "animaliapet:46976536215895",
@@ -263,7 +263,6 @@
     "bauzaar:56961730511173",
     "bauzaar:56961731658053",
     "bauzaar:56961733493061",
-    "bauzaar:56961736835397",
     "bauzaar:56961740472645",
     "bauzaar:56961821180229",
     "bauzaar:56961821409605",
@@ -365,6 +364,7 @@
     "bauzaar:58411852464453",
     "bauzaar:58411852529989",
     "bauzaar:58411853152581",
+    "bauzaar:58411853185349",
     "bauzaar:58411855348037",
     "bauzaar:58411855806789",
     "bauzaar:58411856167237",
@@ -399,6 +399,7 @@
     "isola-dei-tesori:000136205",
     "isola-dei-tesori:000136206",
     "isola-dei-tesori:000136207",
+    "isola-dei-tesori:000138020",
     "isola-dei-tesori:000138021",
     "isola-dei-tesori:000138153",
     "isola-dei-tesori:000138213",
@@ -458,7 +459,6 @@
     "isola-dei-tesori:000503537",
     "isola-dei-tesori:000503538",
     "isola-dei-tesori:000582552",
-    "paco:1118",
     "paco:1130",
     "paco:1197",
     "paco:1201",
@@ -1958,6 +1958,25 @@
       "offer_ids": [
         "paco:5203",
         "bauzaar:56820094271813"
+      ],
+      "candidate_offer_ids": [],
+      "next_action": "find_additional_store",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-0d0144ad86cef595a35e",
+      "name": "Farmina Vet Life Feline Obesity 2 kg",
+      "brand": "Farmina",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "2 kg",
+      "url": "https://offerte4zampe.it/prodotto/farmina-vet-life-feline-obesity-2-kg-08010276025333-95a35e",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "bauzaar:56820451115333",
+        "paco:1343"
       ],
       "candidate_offer_ids": [],
       "next_action": "find_additional_store",
@@ -4187,6 +4206,25 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
+      "product_id": "p-51026e6bfb7095174ccf",
+      "name": "Vitakraft Strisce 80 g Prosciutto",
+      "brand": "Vitakraft",
+      "category": "snack",
+      "species": "cane",
+      "format": "80 g",
+      "url": "https://offerte4zampe.it/prodotto/vitakraft-strisce-80-g-prosciutto-04008239586001-174ccf",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "bauzaar:58411853185349",
+        "isola-dei-tesori:000138020"
+      ],
+      "candidate_offer_ids": [],
+      "next_action": "find_additional_store",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
       "product_id": "p-7ac5c3913ea73f79e167",
       "name": "Vitakraft Cat Yums 40 g Formaggio",
       "brand": "Vitakraft",
@@ -5546,26 +5584,6 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
-      "product_id": "p-0d0144ad86cef595a35e",
-      "name": "Farmina Vet Life Feline Obesity 2 kg",
-      "brand": "Farmina",
-      "category": "crocchette",
-      "species": "gatto",
-      "format": "2 kg",
-      "url": "https://offerte4zampe.it/prodotto/farmina-vet-life-feline-obesity-2-kg-08010276025333-95a35e",
-      "verified_shops": 1,
-      "target_shops": 3,
-      "missing_shops": 2,
-      "offer_ids": [
-        "bauzaar:56820451115333"
-      ],
-      "candidate_offer_ids": [
-        "paco:1343"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
       "product_id": "p-26c7af66faeeceabc624",
       "name": "Farmina Vet Life - Farmina Vet Life Hepatic Cibo Umido Per Gatti · 24x85 gr",
       "brand": "Farmina",
@@ -6464,26 +6482,6 @@
       ],
       "candidate_offer_ids": [
         "paco:6208"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-cd15a860abf1762135ad",
-      "name": "Life Cat Natural Lattine 85 g Tonno con alicette - confezione da 24 pezzi",
-      "brand": "Life Cat",
-      "category": "umido",
-      "species": "gatto",
-      "format": "2,04 kg",
-      "url": "https://offerte4zampe.it/prodotto/life-cat-natural-lattine-85-g-tonno-con-alicette-confezione-da-24-pezzi-08034105422513-2135ad",
-      "verified_shops": 1,
-      "target_shops": 3,
-      "missing_shops": 2,
-      "offer_ids": [
-        "bauzaar:56961736835397"
-      ],
-      "candidate_offer_ids": [
-        "paco:1118"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
