@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-27T05:40:50.451826+00:00",
+  "generated_at": "2026-12-27T13:10:58.477822+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
   "brand_cap": 15,
   "at_target": 4,
-  "with_third_store_lead": 38,
+  "with_third_store_lead": 37,
   "categories": {
-    "umido": 129,
-    "crocchette": 114,
+    "umido": 128,
+    "crocchette": 115,
     "lettiere": 8,
     "snack": 49
   },
@@ -23,6 +23,7 @@
     "animaliapet:46976541786455",
     "animaliapet:46976542441815",
     "animaliapet:46976542900567",
+    "animaliapet:46976543719767",
     "animaliapet:46976544735575",
     "animaliapet:46976545522007",
     "animaliapet:46976546013527",
@@ -69,7 +70,6 @@
     "animaliapet:46976683409751",
     "animaliapet:46976683802967",
     "animaliapet:46976685244759",
-    "animaliapet:46976686489943",
     "animaliapet:46976687210839",
     "animaliapet:46976687407447",
     "animaliapet:46976687571287",
@@ -137,7 +137,6 @@
     "bauzaar:56819878297925",
     "bauzaar:56819879543109",
     "bauzaar:56819879575877",
-    "bauzaar:56819880100165",
     "bauzaar:56820022509893",
     "bauzaar:56820022542661",
     "bauzaar:56820022575429",
@@ -154,6 +153,7 @@
     "bauzaar:56820058816837",
     "bauzaar:56820062093637",
     "bauzaar:56820067991877",
+    "bauzaar:56820086735173",
     "bauzaar:56820086931781",
     "bauzaar:56820087849285",
     "bauzaar:56820090601797",
@@ -258,7 +258,6 @@
     "bauzaar:56961726447941",
     "bauzaar:56961727496517",
     "bauzaar:56961728381253",
-    "bauzaar:56961728414021",
     "bauzaar:56961730511173",
     "bauzaar:56961731658053",
     "bauzaar:56961733493061",
@@ -280,6 +279,7 @@
     "bauzaar:56961946124613",
     "bauzaar:56961946288453",
     "bauzaar:56961946681669",
+    "bauzaar:56961946779973",
     "bauzaar:56961947238725",
     "bauzaar:56961947337029",
     "bauzaar:56961978466629",
@@ -530,7 +530,6 @@
     "paco:5269",
     "paco:5431",
     "paco:5432",
-    "paco:5566",
     "paco:5603",
     "paco:5621",
     "paco:5675",
@@ -550,6 +549,7 @@
     "paco:5991",
     "paco:5992",
     "paco:5993",
+    "paco:5995",
     "paco:5996",
     "paco:6065",
     "paco:6066",
@@ -562,7 +562,6 @@
     "paco:6149",
     "paco:6182",
     "paco:62",
-    "paco:6221",
     "paco:6224",
     "paco:6225",
     "paco:6226",
@@ -898,27 +897,6 @@
       ],
       "candidate_offer_ids": [
         "bauzaar:58411832213829"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-b4a4b297b984e1d0473f",
-      "name": "Monge Supreme Sterilised Busta Umido Gatto 24x80g · 24 Buste da 80 gr - Tonno con triglia e fagiolini",
-      "brand": "Monge",
-      "category": "umido",
-      "species": "gatto",
-      "format": "1,92 kg",
-      "url": "https://offerte4zampe.it/prodotto/monge-supreme-sterilised-in-salsa-bustina-da-80-g-tonno-con-triglia-e-fagiolini-confezione-da-24-pezzi-08009470006811-d0473f",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "paco:5566",
-        "bauzaar:56819880100165"
-      ],
-      "candidate_offer_ids": [
-        "animaliapet:46976686489943"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
@@ -2798,6 +2776,25 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
+      "product_id": "p-091c1efdfc93b01962ac",
+      "name": "Monge Sterilized Monoprotein Trota 400g Crocchette Gatti",
+      "brand": "Monge",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "400 g",
+      "url": "https://offerte4zampe.it/prodotto/monge-sterilized-monoprotein-trota-400g-crocchette-gatti-08009470005463-1962ac",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "animaliapet:46976543719767",
+        "bauzaar:56820086735173"
+      ],
+      "candidate_offer_ids": [],
+      "next_action": "find_additional_store",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
       "product_id": "p-523f834d1a38ccfb55b2",
       "name": "Natua Country Vitello in Patè Vaschetta 100g Cani",
       "brand": "Natua",
@@ -3400,6 +3397,25 @@
       "offer_ids": [
         "animaliapet:46976683409751",
         "bauzaar:56835075375429"
+      ],
+      "candidate_offer_ids": [],
+      "next_action": "find_additional_store",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-03fb1e6db5161994d5fd",
+      "name": "Naxos Monoprotein Medium Maxi Sterilight Pesce Azzurro E Melagrana Per Cani · Sacco da 12 kg",
+      "brand": "Naxos",
+      "category": "crocchette",
+      "species": "cane",
+      "format": "12 kg",
+      "url": "https://offerte4zampe.it/prodotto/naxos-monoprotein-medium-maxi-sterilight-pesce-azzurro-e-melagrana-per-cani-sacco-da-12-kg-08025844812123-94d5fd",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "paco:5995",
+        "bauzaar:56961946779973"
       ],
       "candidate_offer_ids": [],
       "next_action": "find_additional_store",
@@ -6460,26 +6476,6 @@
       ],
       "candidate_offer_ids": [
         "paco:6226"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-ac38875b0d9f130b6e0e",
-      "name": "Lev Cat Adult Serilised Salmone 1,5 kg",
-      "brand": "Lev",
-      "category": "crocchette",
-      "species": "gatto",
-      "format": "1,5 kg",
-      "url": "https://offerte4zampe.it/prodotto/lev-cat-adult-serilised-salmone-1-5-kg-1-5kg-09120067440272-0b6e0e",
-      "verified_shops": 1,
-      "target_shops": 3,
-      "missing_shops": 2,
-      "offer_ids": [
-        "bauzaar:56961728414021"
-      ],
-      "candidate_offer_ids": [
-        "paco:6221"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
