@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T21:47:21.265597+00:00",
+  "generated_at": "2026-12-27T05:40:50.451826+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
@@ -7,8 +7,8 @@
   "at_target": 4,
   "with_third_store_lead": 38,
   "categories": {
-    "umido": 128,
-    "crocchette": 115,
+    "umido": 129,
+    "crocchette": 114,
     "lettiere": 8,
     "snack": 49
   },
@@ -40,6 +40,7 @@
     "animaliapet:46976577667415",
     "animaliapet:46976581042519",
     "animaliapet:46976581566807",
+    "animaliapet:46976582320471",
     "animaliapet:46976583958871",
     "animaliapet:46976584810839",
     "animaliapet:46976584876375",
@@ -53,7 +54,6 @@
     "animaliapet:46976602571095",
     "animaliapet:46976606601559",
     "animaliapet:46976632488279",
-    "animaliapet:46976632652119",
     "animaliapet:46976649724247",
     "animaliapet:46976657031511",
     "animaliapet:46976665092439",
@@ -170,7 +170,6 @@
     "bauzaar:56820177502533",
     "bauzaar:56820205683013",
     "bauzaar:56820205912389",
-    "bauzaar:56820206240069",
     "bauzaar:56820207354181",
     "bauzaar:56820207452485",
     "bauzaar:56820207485253",
@@ -196,6 +195,7 @@
     "bauzaar:56820411203909",
     "bauzaar:56820418150725",
     "bauzaar:56820420149573",
+    "bauzaar:56820423000389",
     "bauzaar:56820425785669",
     "bauzaar:56820434469189",
     "bauzaar:56820436042053",
@@ -289,13 +289,13 @@
     "bauzaar:56961999372613",
     "bauzaar:56962038104389",
     "bauzaar:56962038137157",
+    "bauzaar:56962042593605",
     "bauzaar:56962042986821",
     "bauzaar:56962043838789",
     "bauzaar:56962044821829",
     "bauzaar:56962045804869",
     "bauzaar:56962084766021",
     "bauzaar:56962086830405",
-    "bauzaar:56962087125317",
     "bauzaar:56962088304965",
     "bauzaar:56962088829253",
     "bauzaar:56962089058629",
@@ -484,7 +484,6 @@
     "paco:3768",
     "paco:3847",
     "paco:3895",
-    "paco:3954",
     "paco:3955",
     "paco:4038",
     "paco:4051",
@@ -569,12 +568,13 @@
     "paco:6226",
     "paco:6231",
     "paco:6358",
-    "paco:6376",
     "paco:6381",
     "paco:718",
     "paco:820",
     "paco:88",
     "paco:882",
+    "paco:923",
+    "paco:955",
     "paco:961",
     "paco:964",
     "webpet:52568955552084",
@@ -1156,27 +1156,6 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
-      "product_id": "p-4b4812e18f26c7fd2882",
-      "name": "Royal Canin Gastrointestinal Kitten 2kg Crocchette Gattini",
-      "brand": "Royal Canin",
-      "category": "crocchette",
-      "species": "gatto",
-      "format": "2 kg",
-      "url": "https://offerte4zampe.it/prodotto/royal-canin-gastrointestinal-kitten-2kg-crocchette-gattini-03182550906258-fd2882",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "animaliapet:46976632652119",
-        "bauzaar:56962087125317"
-      ],
-      "candidate_offer_ids": [
-        "paco:6376"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
       "product_id": "p-5ade99b373b8f989facc",
       "name": "Royal Canin Gastrointestinal 400g Crocchette Gatti",
       "brand": "Royal Canin",
@@ -1383,6 +1362,27 @@
       ],
       "candidate_offer_ids": [
         "paco:50"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-d21e6f197b3d1ddc6e74",
+      "name": "Royal Canin Sterilised 37 Cat Food 400 g · 0,4kg",
+      "brand": "Royal Canin",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "400 g",
+      "url": "https://offerte4zampe.it/prodotto/royal-canin-sterilised-37-cat-food-400-g-0-4kg-03182550737555-dc6e74",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "bauzaar:56820423000389",
+        "animaliapet:46976582320471"
+      ],
+      "candidate_offer_ids": [
+        "paco:923"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
@@ -3862,6 +3862,25 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
+      "product_id": "p-2febad48b621588b9b30",
+      "name": "Prolife Grain Free Sensitive Dog Adult Medium/Large 400 g Maiale e patate - confezione da 6 pezzi",
+      "brand": "Prolife",
+      "category": "umido",
+      "species": "cane",
+      "format": "2,4 kg",
+      "url": "https://offerte4zampe.it/prodotto/prolife-grain-free-sensitive-dog-adult-medium-large-400-g-maiale-e-patate-confezione-da-6-pezzi-08015579039711-8b9b30",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "bauzaar:56962042593605",
+        "paco:955"
+      ],
+      "candidate_offer_ids": [],
+      "next_action": "find_additional_store",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
       "product_id": "p-405bddec5059fb99a009",
       "name": "Prolife Cat Sterilised Bustine 85 g Pesce bianco e patate - confezione da 12 pezzi",
       "brand": "Prolife",
@@ -4008,25 +4027,6 @@
       "offer_ids": [
         "bauzaar:56820062093637",
         "paco:6071"
-      ],
-      "candidate_offer_ids": [],
-      "next_action": "find_additional_store",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-bb3fb6468e6aa371c94b",
-      "name": "Prolife Sensitive Grain Free Mini Con Pesce E Patate Per Cani · Sacco da 7 kg",
-      "brand": "Prolife",
-      "category": "crocchette",
-      "species": "cane",
-      "format": "7 kg",
-      "url": "https://offerte4zampe.it/prodotto/prolife-sensitive-grain-free-mini-con-pesce-e-patate-per-cani-sacco-da-7-kg-08015579035447-71c94b",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "paco:3954",
-        "bauzaar:56820206240069"
       ],
       "candidate_offer_ids": [],
       "next_action": "find_additional_store",
