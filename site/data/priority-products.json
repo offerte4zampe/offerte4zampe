@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T22:24:54.788197+00:00",
+  "generated_at": "2026-12-29T07:01:37.844859+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
@@ -7,8 +7,8 @@
   "at_target": 4,
   "with_third_store_lead": 37,
   "categories": {
-    "umido": 127,
-    "crocchette": 116,
+    "umido": 126,
+    "crocchette": 117,
     "lettiere": 8,
     "snack": 49
   },
@@ -41,7 +41,6 @@
     "animaliapet:46976577667415",
     "animaliapet:46976581042519",
     "animaliapet:46976581566807",
-    "animaliapet:46976582320471",
     "animaliapet:46976583958871",
     "animaliapet:46976584810839",
     "animaliapet:46976584876375",
@@ -54,6 +53,7 @@
     "animaliapet:46976592970071",
     "animaliapet:46976602571095",
     "animaliapet:46976606601559",
+    "animaliapet:46976631308631",
     "animaliapet:46976632488279",
     "animaliapet:46976649724247",
     "animaliapet:46976657031511",
@@ -130,7 +130,6 @@
     "bauzaar:56818663555397",
     "bauzaar:56818664046917",
     "bauzaar:56819016335685",
-    "bauzaar:56819033702725",
     "bauzaar:56819869909317",
     "bauzaar:56819870826821",
     "bauzaar:56819870925125",
@@ -186,6 +185,7 @@
     "bauzaar:56820266205509",
     "bauzaar:56820266664261",
     "bauzaar:56820290978117",
+    "bauzaar:56820299530565",
     "bauzaar:56820299661637",
     "bauzaar:56820304904517",
     "bauzaar:56820401471813",
@@ -197,7 +197,6 @@
     "bauzaar:56820411203909",
     "bauzaar:56820418150725",
     "bauzaar:56820420149573",
-    "bauzaar:56820423000389",
     "bauzaar:56820425785669",
     "bauzaar:56820434469189",
     "bauzaar:56820436042053",
@@ -260,6 +259,7 @@
     "bauzaar:56961716584773",
     "bauzaar:56961726447941",
     "bauzaar:56961727496517",
+    "bauzaar:56961728381253",
     "bauzaar:56961730511173",
     "bauzaar:56961731658053",
     "bauzaar:56961733493061",
@@ -556,7 +556,6 @@
     "paco:6066",
     "paco:6071",
     "paco:6076",
-    "paco:6077",
     "paco:6140",
     "paco:6142",
     "paco:6144",
@@ -565,6 +564,7 @@
     "paco:62",
     "paco:6224",
     "paco:6225",
+    "paco:6226",
     "paco:6231",
     "paco:6358",
     "paco:6381",
@@ -572,10 +572,10 @@
     "paco:820",
     "paco:88",
     "paco:882",
-    "paco:923",
     "paco:955",
     "paco:961",
     "paco:964",
+    "paco:965",
     "webpet:52568955552084",
     "webpet:52568971936084",
     "webpet:52569129189716",
@@ -1049,6 +1049,27 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
+      "product_id": "p-020ee6e13fdcbebb98e7",
+      "name": "Royal Canin Gastrointestinal Moderate Calorie 2Kg Crocchette Gatti Adulti",
+      "brand": "Royal Canin",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "2 kg",
+      "url": "https://offerte4zampe.it/prodotto/royal-canin-gastrointestinal-moderate-calorie-2kg-crocchette-gatti-adulti-03182550771290-bb98e7",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "animaliapet:46976631308631",
+        "bauzaar:56820299530565"
+      ],
+      "candidate_offer_ids": [
+        "paco:965"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
       "product_id": "p-03b22452d20253955751",
       "name": "Royal Canin Veterinary Diet Dog Hypoallergenic 400 g",
       "brand": "Royal Canin",
@@ -1340,27 +1361,6 @@
       ],
       "candidate_offer_ids": [
         "paco:50"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-d21e6f197b3d1ddc6e74",
-      "name": "Royal Canin Sterilised 37 Cat Food 400 g · 0,4kg",
-      "brand": "Royal Canin",
-      "category": "crocchette",
-      "species": "gatto",
-      "format": "400 g",
-      "url": "https://offerte4zampe.it/prodotto/royal-canin-sterilised-37-cat-food-400-g-0-4kg-03182550737555-dc6e74",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "bauzaar:56820423000389",
-        "animaliapet:46976582320471"
-      ],
-      "candidate_offer_ids": [
-        "paco:923"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
@@ -1915,6 +1915,25 @@
       "offer_ids": [
         "bauzaar:56820043874629",
         "paco:5801"
+      ],
+      "candidate_offer_ids": [],
+      "next_action": "find_additional_store",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-a1904f936e868c423007",
+      "name": "Exclusion Diet Hypoallergenic Cavallo E Patate Per Cani · Sacco da 12 kg · Taglia Media e Grande",
+      "brand": "Exclusion Diet",
+      "category": "crocchette",
+      "species": "cane",
+      "format": "12 kg",
+      "url": "https://offerte4zampe.it/prodotto/exclusion-diet-hypoallergenic-medium-large-breed-cavallo-e-patate-12-kg-crocchette-monoproteiche-cane-12kg-08011259002570-423007",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "paco:5203",
+        "bauzaar:56820094271813"
       ],
       "candidate_offer_ids": [],
       "next_action": "find_additional_store",
@@ -2675,25 +2694,6 @@
       "offer_ids": [
         "bauzaar:58411838308677",
         "paco:5185"
-      ],
-      "candidate_offer_ids": [],
-      "next_action": "find_additional_store",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-eddf67b7c2584817e3de",
-      "name": "Life Cat Natural Sterilised Cibo Umido Per Gatti · Tonnetto con Pesce Bianco · 30x70 gr",
-      "brand": "Life Cat",
-      "category": "umido",
-      "species": "gatto",
-      "format": "2,1 kg",
-      "url": "https://offerte4zampe.it/prodotto/life-cat-natural-sterilised-bustine-70-g-tonnetto-con-pesce-bianco-confezione-da-30-pezzi-08034105425095-17e3de",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "paco:6077",
-        "bauzaar:56819033702725"
       ],
       "candidate_offer_ids": [],
       "next_action": "find_additional_store",
@@ -5578,26 +5578,6 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
-      "product_id": "p-a1904f936e868c423007",
-      "name": "Exclusion Diet Hypoallergenic Medium/Large Breed Cavallo e Patate 12 kg - Crocchette monoproteiche cane",
-      "brand": "Exclusion Diet",
-      "category": "crocchette",
-      "species": "cane",
-      "format": "12 kg",
-      "url": "https://offerte4zampe.it/prodotto/exclusion-diet-hypoallergenic-medium-large-breed-cavallo-e-patate-12-kg-crocchette-monoproteiche-cane-12kg-08011259002570-423007",
-      "verified_shops": 1,
-      "target_shops": 3,
-      "missing_shops": 2,
-      "offer_ids": [
-        "bauzaar:56820094271813"
-      ],
-      "candidate_offer_ids": [
-        "paco:5203"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
       "product_id": "p-02abecae3d260cfe667b",
       "name": "Farmina Vet Life Canine Obesity 2 kg (scadenza: 15/01/2027)",
       "brand": "Farmina",
@@ -6476,6 +6456,26 @@
       ],
       "candidate_offer_ids": [
         "paco:6224"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-75496583e1dc8188914d",
+      "name": "Lev Cat Adult Serilised Pollo e Tacchino 1,5 kg",
+      "brand": "Lev",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "1,5 kg",
+      "url": "https://offerte4zampe.it/prodotto/lev-cat-adult-serilised-pollo-e-tacchino-1-5-kg-scadenza-30-10-2026-09120067440289-88914d",
+      "verified_shops": 1,
+      "target_shops": 3,
+      "missing_shops": 2,
+      "offer_ids": [
+        "bauzaar:56961728381253"
+      ],
+      "candidate_offer_ids": [
+        "paco:6226"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
