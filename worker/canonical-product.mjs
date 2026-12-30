@@ -83,7 +83,7 @@ export function content(product,state,priceTrackingEnabled=true,amazon=null){
  if(product.gtin)schema['gtin'+product.gtin.length]=product.gtin;
  if(safe(product.image))schema.image=product.image;
  const structuredOffers = state.available.filter(o =>
-  o.quantity?.verified === true && Number.isFinite(o.price) && o.price > 0 && safe(o.url)
+  o.quantity?.verified !== false && Number.isFinite(o.price) && o.price > 0 && safe(o.url)
  );
  if (structuredOffers.length) {
   const prices = structuredOffers.map(o => o.price);
