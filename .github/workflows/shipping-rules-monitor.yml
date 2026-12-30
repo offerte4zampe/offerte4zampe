@@ -27,7 +27,11 @@ jobs:
           FAIL_ON_EXPIRED: ${{ inputs.fail_on_expired || false }}
         run: |
           args=()
-          if [ "$FAIL_ON_EXPIRED" = 'true' ]; then args+=(--fail-on-expired); fi
+          if [ "$GITHUB_EVENT_NAME" = 'schedule' ]; then
+            args+=(--fail-on-expired --fail-near-expiry)
+          elif [ "$FAIL_ON_EXPIRED" = 'true' ]; then
+            args+=(--fail-on-expired)
+          fi
           python automation/monitor_shipping_rules.py --annotations --output reports/shipping-evidence.json "${args[@]}"
       - name: Preserve observation report
         if: always()

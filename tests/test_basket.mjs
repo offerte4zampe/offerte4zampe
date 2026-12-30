@@ -8,6 +8,20 @@ test('adding a product saves only ID and quantity, never prices or affiliate URL
 test('order subtotal uses cents and exact inclusive free-shipping threshold',()=>{assert.equal(orderShipping([{offer:offer('a','b',{price:19.95}),quantity:2}],rules,'standard',now).total,39.9)});
 test('shipping weight is not rounded down across the surcharge boundary',()=>{assert.equal(orderShipping([{offer:offer('a','a',{price:60,shipping_weight_kg:35.004}),quantity:1}],rules,'standard',now).total,undefined)});
 
+test('cart applies the same verified multipack weight check across all items',()=>{
+ const shippingRules={...rules,merchants:{bauzaar:rules.merchants.a}};
+ const pack=offer('pack','bauzaar',{
+  price:21.54,weight_kg:2.4,shipping_weight_kg:.466,
+  shipping_weight_source:'Bauzaar public variant grams',
+  shipping_weight_checked_at:new Date(now).toISOString(),
+  quantity:{verified:true,weight_g:2400,pieces:6},
+ });
+ const other=offer('other','bauzaar',{price:49,weight_kg:30,shipping_weight_kg:30});
+ const total=quantity=>orderShipping([{offer:pack,quantity},{offer:other,quantity:1}],shippingRules,'standard',now).total;
+ assert.equal(total(1),70.54);
+ assert.equal(total(2),undefined);
+});
+
 test('unverified feed variants cannot enter a cart or yield a total from saved rows',()=>{
  const o=offer('uncertain','a',{quantity_verified:false});
  assert.deepEqual(add([],o,[o]).items,[]);

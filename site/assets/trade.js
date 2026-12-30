@@ -26,6 +26,20 @@ function shippingRulesFromRows(rows,now=Date.now(),zone='IT'){
  return {merchants};
 }
 function quantityUnverified(o){return o?.quantity_verified===false||o?.quantity?.verified===false;}
+function shippingWeightForLimit(o){
+ const reported=o.shipping_weight_kg;
+ if(o.weight_conflict||!Number.isFinite(reported)||reported<=0)return null;
+ const pack=o.quantity;
+ const packNet=pack?.verified===true&&Number.isFinite(pack.weight_g)?pack.weight_g/1000:0;
+ const net=Math.max(packNet,Number.isFinite(o.weight_kg)?o.weight_kg:0);
+ if(reported>=net)return reported;
+ if(o.merchant_id!=='bauzaar'||o.shipping_weight_source!=='Bauzaar public variant grams'||
+    !o.shipping_weight_checked_at||packNet<=0||!Number.isSafeInteger(pack.pieces)||pack.pieces<2)return null;
+ // Some variant weights describe one item. Require evidence for the entire pack
+ // and keep one observed unit of headroom per pack for the order limit.
+ const guarded=reported*(pack.pieces+1);
+ return reported*pack.pieces>=net&&Number.isFinite(guarded)?guarded:null;
+}
 function shipping(o,rules,quantity=1,territory='standard',now=Date.now()){
  const destination=territory==='standard'?'Italia continentale standard: esclusi isole, CAP disagiati, Livigno, Campione e servizi opzionali':'Località o servizi particolari';
  const unknown=reason=>({status:'unknown',destination,reason});
@@ -46,7 +60,8 @@ function shippingExact(o,rules,quantity=1,territory='standard',now=Date.now()){
  const r=rules?.merchants?.[o.merchant_id];if(!r)return {reason:'Condizioni non disponibili'};
  const ruleDate=r.checked_at||rules.checked_at,observed=Date.parse(ruleDate),until=r.verified_until!==undefined?Date.parse(r.verified_until):observed+(rules.verification_max_age_days??7)*86400000;
  // Seven days is retained only for older cached payloads; new JSON/D1 rows own expiry.
- if(!Number.isFinite(observed)||!Number.isFinite(until)||until<observed||now>=until||observed>now+300000||(r.valid_from!==undefined&&(!Number.isFinite(Date.parse(r.valid_from))||Date.parse(r.valid_from)>now))||(r.valid_to!=null&&(!Number.isFinite(Date.parse(r.valid_to))||Date.parse(r.valid_to)<=now)))return {reason:'Condizioni da ricontrollare',rule:r};
+ const evidence={source:r.source,checked_at:ruleDate};
+ if(!Number.isFinite(observed)||!Number.isFinite(until)||until<observed||now>=until||observed>now+300000||(r.valid_from!==undefined&&(!Number.isFinite(Date.parse(r.valid_from))||Date.parse(r.valid_from)>now))||(r.valid_to!=null&&(!Number.isFinite(Date.parse(r.valid_to))||Date.parse(r.valid_to)<=now)))return {reason:'Condizioni da ricontrollare',rule:evidence};
  if(r.status&&r.status!=='verified'&&!r.conflict)return {reason:'Condizioni non verificate: verifica il checkout',rule:r};
  if(territory!=='standard')return {reason:'Località o servizi particolari: verifica nel negozio',rule:r};
  if(!Number.isInteger(quantity)||quantity<1||quantity>10)return {reason:'Quantità non valida',rule:r};
@@ -54,8 +69,14 @@ function shippingExact(o,rules,quantity=1,territory='standard',now=Date.now()){
  if(now-Date.parse(o.checked_at)>36*3600000||!Number.isFinite(Date.parse(o.checked_at)))return {reason:'Prezzo non recente: totale non calcolato',rule:r};
  const subtotal=Math.round(o.price*quantity*100)/100;
  if(r.boundary_unknown===subtotal)return {reason:'Soglia esatta da verificare nel negozio',rule:r};
- if(o.shipping_weight_checked_at&&(!Number.isFinite(Date.parse(o.shipping_weight_checked_at))||now-Date.parse(o.shipping_weight_checked_at)>7*86400000))return {reason:'Peso di spedizione da aggiornare',rule:r};
- if(r.max_shipping_weight_kg&&(!(o.shipping_weight_kg>0)||o.shipping_weight_kg*quantity>r.max_shipping_weight_kg))return {reason:'Peso di spedizione mancante o supplementi possibili',rule:r};
+ if(o.shipping_weight_checked_at){
+  const weightChecked=Date.parse(o.shipping_weight_checked_at);
+  if(!Number.isFinite(weightChecked)||now-weightChecked>7*86400000||weightChecked>now+300000)return {reason:'Peso di spedizione da aggiornare',rule:r};
+ }
+ if(r.max_shipping_weight_kg){
+  const weight=shippingWeightForLimit(o);
+  if(weight===null||weight*quantity>r.max_shipping_weight_kg)return {reason:'Peso di spedizione mancante o supplementi possibili',rule:r};
+ }
  // Optional bounds must come from a verified current source, never inferred from unknown rules.
  const bounds=r.quote_bounds;
  if(bounds){
@@ -120,5 +141,5 @@ function freshnessLabel(value,now=Date.now()){const t=Date.parse(value),hours=(n
 function productUrl(o){const slug=o?.product_slug;if(typeof slug==='string'&&/^[a-z0-9][a-z0-9-]{1,200}$/.test(slug))return '/prodotto/'+slug;const path=o?.product_url;return typeof path==='string'&&/^\/prodotto\/[a-z0-9][a-z0-9-]{1,200}$/.test(path)?path:'/confronta-cibo'}
 function goUrl(o,page='other'){return '/go/'+encodeURIComponent(o.id)+'?from='+(['home','catalog','product','basket','other'].includes(page)?page:'other')}
 function reportUrl(o){const p=new URLSearchParams();for(const [key,source,limit] of [['id','id',100],['title','title',240],['shop','merchant',100],['price','price',30],['checked','checked_at',60]])p.set(key,String(o[source]??'').slice(0,limit));return 'segnala-errore.html#'+p;}
-const api={quantityUnverified,merchantPromotion,merchantPromotionHTML,appendMerchantPromotion,formatTimestamp,relativeTime,freshnessLabel,productUrl,merchantUrl,goUrl,shippingRulesFromRows,shipping,discount,merchant,matchKey,groupOffers,reportUrl};if(typeof module!=='undefined')module.exports=api;else root.O4ZTrade=api;
+const api={quantityUnverified,merchantPromotion,merchantPromotionHTML,appendMerchantPromotion,formatTimestamp,relativeTime,freshnessLabel,productUrl,merchantUrl,goUrl,shippingRulesFromRows,shippingWeightForLimit,shipping,discount,merchant,matchKey,groupOffers,reportUrl};if(typeof module!=='undefined')module.exports=api;else root.O4ZTrade=api;
 })(typeof window!=='undefined'?window:this);
