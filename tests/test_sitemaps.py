@@ -13,6 +13,26 @@ class SitemapsTests(unittest.TestCase):
         self.assertEqual(fingerprint(html()),fingerprint(html(date='2026-10-20T10:00:00+00:00').replace('<footer>2026','<footer>2027')))
         self.assertNotEqual(fingerprint(html()),fingerprint(html(price='11')))
 
+    def test_encoded_report_time_does_not_make_an_offer_a_new_edit(self):
+        def reported(stamp, price='10'):
+            link = 'segnala-errore.html#id=shop%3A1&amp;price='+price+'&amp;checked='+stamp
+            return html(price=price).replace('</main>', '<a href="'+link+'">Segnala</a></main>')
+
+        before = reported('2026-12-29T13%3A22%3A08%2B00%3A00')
+        after = reported('2026-12-30T14%3A10%3A06%2B00%3A00')
+        self.assertEqual(fingerprint(before), fingerprint(after))
+        self.assertNotEqual(fingerprint(before), fingerprint(reported('2026-12-30T14%3A10%3A06%2B00%3A00', '11')))
+        with tempfile.TemporaryDirectory() as tmp:
+            site = pathlib.Path(tmp)
+            path = site / 'umido-cani.html'
+            source = after.replace('offerte4zampe.it/product', 'offerte4zampe.it/umido-cani')
+            path.write_text(source)
+            url = 'https://offerte4zampe.it/umido-cani'
+            prior = {'content_hash': fingerprint(source, normalize_report_time=False), 'lastmod': '2026-12-29'}
+            state, partitions = inventory(site, {url: prior}, '2026-12-30')
+            self.assertEqual(state[url]['lastmod'], '2026-12-29')
+            self.assertEqual(partitions['categories'], [(url, '2026-12-29')])
+
     def test_nested_blog_pages_are_included_without_scanning_generated_products(self):
         with tempfile.TemporaryDirectory() as tmp:
             site = pathlib.Path(tmp)
