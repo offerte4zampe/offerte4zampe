@@ -74,6 +74,16 @@ def eligible(row, now):
 
 
 
+def shop_logo(row):
+    shop = row['shop']
+    if shop not in HOSTS:
+        raise ValueError('Unknown coupon shop')
+    if not (ROOT/'site/assets/shops'/f'{shop}.svg').is_file():
+        return ''
+    return (f'<span class="shop-logo"><img src="assets/shops/{h(shop)}.svg" '
+            f'alt="Logo {h(row["merchant"])}" width="112" height="62"></span>')
+
+
 def render_card(row, now=None):
     visit_url, visit_rel = visit_link(row)
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -92,7 +102,7 @@ def render_card(row, now=None):
     money = lambda n: f'{n/100:.2f}'.replace('.', ',') + ' €'
     until = min(stamp(row['expires_at']), stamp(row['recheck_after']), stamp(row['verified_at']) + dt.timedelta(hours=48)).isoformat()
     return f'''<article class="coupon" data-shop="{h(row['shop'])}" data-valid-until="{h(until)}">
-<div class="shop"><span class="shop-logo"><img src="assets/shops/bauzaar.svg" alt="Logo Bauzaar" width="112" height="62"></span><div><strong>{h(row['merchant'])}</strong><small>Negozio partner</small></div></div>
+<div class="shop">{shop_logo(row)}<div><strong>{h(row['merchant'])}</strong><small>Negozio partner</small></div></div>
 <div class="discount">{h(row['benefit'])}</div><h2>{h(row['title'])}</h2><p class="description">{h(row['description'])}</p><span class="status">Provato nel carrello · {h(row['checked_date'])}</span>
 <div class="card-tail"><div class="code-row"><code>{h(row['code'])}</code><button class="copy" data-code="{h(row['code'])}" aria-label="Copia il codice {h(row['code'])}">Copia codice</button></div>
 <a class="shop-button coupon-visit" href="{h(visit_url, quote=True)}" target="_blank" rel="{visit_rel}">Vai alla selezione del negozio ↗</a>

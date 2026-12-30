@@ -168,14 +168,29 @@
       "merchant": "Bauzaar",
       "benefit": "−25%",
       "title": "Su tutte le cucce",
-      "description": "Codice pubblicato nella pagina promozioni ufficiale; non ancora provato nel carrello.",
-      "status": "candidate_unverified",
-      "publication_allowed": false,
+      "description": "Sconto sulle cucce Bauzaar, provato sul prodotto e sulla variante indicati.",
+      "status": "cart_tested",
+      "publication_allowed": true,
       "source_url": "https://www.bauzaar.it/pages/promozioni",
       "destination_url": "https://www.bauzaar.it/collections/cucce-cani",
-      "conditions": "Valido sulle cucce per cani e gatti; non cumulabile; scorte limitate. La pagina non indica una data di scadenza. Da provare nel carrello.",
-      "source_checked_date": "07/11/2026",
-      "expires_label": "Nessuna scadenza indicata"
+      "conditions": "Valido sulle cucce per cani e gatti; non cumulabile; scorte limitate. Nessuna scadenza commerciale esplicita nella fonte letta il 30/12/2026. La visibilità termina al limite editoriale di 48 ore dalla data conservativa della prova. Spedizione esclusa.",
+      "source_checked_date": "30/12/2026",
+      "expires_label": "1 gennaio 2027, 01:00 Europe/Rome (limite editoriale della prova)",
+      "starts_at": "2026-12-30T00:00:00Z",
+      "expires_at": "2027-01-01T00:00:00Z",
+      "verified_at": "2026-12-30T00:00:00Z",
+      "checked_date": "30/12/2026",
+      "recheck_after": "2027-01-01T00:00:00Z",
+      "expiry_note": "expires_at e recheck_after sono un limite editoriale della prova, non una scadenza dichiarata dal negozio. verified_at usa l’inizio UTC del giorno osservato; prova effettiva 2026-12-30T07:02:56.559Z.",
+      "cart_test": {
+        "code": "RELAX",
+        "product": "Cuccia per cani da interno Solid Blu Fabotex",
+        "variant": "Blu · Misura 55 · variante 56819835339077 · 1 pezzo",
+        "currency": "EUR",
+        "before_cents": 3419,
+        "after_cents": 2565,
+        "note": "Browser autorizzato 2026-12-30T07:02:56.559Z: prezzo della riga già ridotto da 37,99 € a 34,19 € prima del codice; RELAX visibile sulla riga e totale 25,65 €, riduzione osservata 8,54 €. Spedizione calcolata al checkout, importo ignoto. Codice rimosso: ritorno a 34,19 €; poi rimossa soltanto la riga di prova e carrello vuoto confermato alle 2026-12-30T07:03:20.246Z. Nessun acquisto, nuovo account o iscrizione."
+      }
     },
     {
       "code": "BZR20",
@@ -198,13 +213,29 @@
       "merchant": "Paco Pet Shop",
       "benefit": "−3%",
       "title": "Extra sconto da 150 €",
-      "description": "Codice pubblicato nella pagina ufficiale Paco; non ancora provato nel carrello.",
-      "status": "candidate_unverified",
-      "publication_allowed": false,
+      "description": "Extra sconto Paco da 150 €, provato sul carrello indicato.",
+      "status": "cart_tested",
+      "publication_allowed": true,
       "source_url": "https://www.pacopetshop.it/it/cms/3/codici-sconto-e-promozioni-di-paco",
       "destination_url": "https://www.pacopetshop.it/it/cms/3/codici-sconto-e-promozioni-di-paco",
-      "conditions": "Minimo ordine 150 €; non cumulabile con altri codici; il negozio dichiara uso ripetibile; nessuna scadenza indicata. Da provare nel carrello.",
-      "source_checked_date": "07/11/2026"
+      "conditions": "Minimo ordine 150 €; non cumulabile con altri sconti; il negozio dichiara uso ripetibile. Nessuna scadenza commerciale esplicita nella fonte. La visibilità termina al limite editoriale di 48 ore dalla data conservativa della prova. Spedizione esclusa.",
+      "source_checked_date": "30/12/2026",
+      "starts_at": "2026-12-30T00:00:00Z",
+      "expires_at": "2027-01-01T00:00:00Z",
+      "expires_label": "1 gennaio 2027, 01:00 Europe/Rome (limite editoriale della prova)",
+      "verified_at": "2026-12-30T00:00:00Z",
+      "checked_date": "30/12/2026",
+      "recheck_after": "2027-01-01T00:00:00Z",
+      "expiry_note": "expires_at e recheck_after sono un limite editoriale della prova, non una scadenza dichiarata dal negozio. verified_at usa l’inizio UTC del giorno osservato; nuova prova effettiva 2026-12-30T07:06:38.681Z.",
+      "cart_test": {
+        "code": "SCORTA3",
+        "product": "Royal Canin Size Health Nutrition Maxi Adult 5+",
+        "variant": "15 kg · prodotto 1723 · variante 2006 · 2 sacchi",
+        "currency": "EUR",
+        "before_cents": 19878,
+        "after_cents": 19282,
+        "note": "Browser autorizzato 2026-12-30T07:06:38.681Z: carrello inizialmente vuoto; 2 × 99,39 € = 198,78 €; SCORTA3 visibile al 3%, riduzione osservata 5,96 €, totale 192,82 €. Il carrello indica spedizione Gratis, ma il preventivo finale con indirizzo non è verificato. Codice rimosso: ritorno a 198,78 €; poi rimossa soltanto la riga di prova con i due sacchi e carrello vuoto 0 prodotti/0 € confermato alle 2026-12-30T07:07:01.190Z. Nessun checkout, acquisto, nuovo account o newsletter. SCORTA4 e SCORTA5 non provati."
+      }
     },
     {
       "code": "SCORTA4",
@@ -283,11 +314,11 @@
       "benefit": "−20%",
       "title": "Sui prodotti Grandorf",
       "description": "Codice sui prodotti Grandorf di Bauzaar.",
-      "status": "cart_tested",
-      "publication_allowed": true,
+      "status": "expired",
+      "publication_allowed": false,
       "starts_at": "2026-12-18T00:00:00Z",
-      "expires_at": "2026-12-29T23:00:00Z",
-      "expires_label": "29 dicembre 2026",
+      "expires_at": "2026-12-28T23:00:00Z",
+      "expires_label": "29 dicembre 2026 (ora non indicata)",
       "verified_at": "2026-12-22T00:00:00Z",
       "checked_date": "22/12/2026",
       "recheck_after": "2026-12-24T00:00:00Z",
@@ -302,7 +333,9 @@
         "before_cents": 2130,
         "after_cents": 1704,
         "note": "Carrello Bauzaar 22 dicembre 2026: GR20 visibile sulla riga, sconto di 4,26 €. Codice e articolo rimossi, senza acquisto."
-      }
+      },
+      "suspended_reason": "Prova di dicembre oltre il limite di 48 ore e termine commerciale 29/12 trascorso; nessuna nuova prova o estensione ufficiale osservata il 30/12/2026.",
+      "expiry_note": "Ora ufficiale non indicata. expires_at usa conservativamente l’inizio del 29 dicembre Europe/Rome; la visibilità era già terminata il 24/12 00:00 UTC per il limite di 48 ore dalla prova del 22/12."
     },
     {
       "code": "EDG20",
@@ -311,8 +344,8 @@
       "benefit": "−20%",
       "title": "Sui prodotti Edgard & Cooper",
       "description": "Codice sui prodotti Edgard & Cooper di Bauzaar.",
-      "status": "cart_tested",
-      "publication_allowed": true,
+      "status": "expired",
+      "publication_allowed": false,
       "starts_at": "2026-12-23T00:00:00Z",
       "expires_at": "2026-12-28T23:00:00Z",
       "expires_label": "29 dicembre 2026 (ora non indicata)",
@@ -332,7 +365,8 @@
         "note": "Carrello Bauzaar 23 dicembre 2026: EDG20 visibile sulla riga e nel riepilogo, riduzione di 4,16 €. Arrotondamento unitario del negozio: 1,32 € → 1,06 €. Codice rimosso, prezzo tornato a 21,12 €; poi articolo rimosso e carrello vuoto confermato. Nessun acquisto."
       },
       "source_checked_date": "23/12/2026",
-      "expiry_note": "Ora ufficiale non indicata. expires_at usa conservativamente l'inizio del 29 dicembre Europe/Rome; la visibilità termina prima, il 25/12 00:00 UTC, per la prova datata 23/12 00:00 UTC."
+      "expiry_note": "Ora ufficiale non indicata. expires_at usa conservativamente l'inizio del 29 dicembre Europe/Rome; la visibilità termina prima, il 25/12 00:00 UTC, per la prova datata 23/12 00:00 UTC.",
+      "suspended_reason": "Prova di dicembre oltre il limite di 48 ore e termine commerciale 29/12 trascorso; nessuna nuova prova o estensione ufficiale osservata il 30/12/2026."
     }
   ]
 }

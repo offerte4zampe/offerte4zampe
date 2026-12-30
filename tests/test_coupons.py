@@ -1,7 +1,10 @@
 import copy
 import datetime as dt
 import json
+from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
 from automation.build_coupon_page import visit_link, ROOT, eligible, render_card
 
 
@@ -51,6 +54,29 @@ class CouponTests(unittest.TestCase):
         for expected in ['data-valid-until=', 'Provato nel carrello', '6,00 €', '4,80 €',
                          'non ogni possibile carrello', 'rel="noopener noreferrer"']:
             self.assertIn(expected, html)
+
+    def test_cart_card_uses_only_an_existing_logo_for_its_shop(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            assets = root/'site/assets/shops'
+            assets.mkdir(parents=True)
+            (assets/'bauzaar.svg').write_text('<svg/>')
+            with patch('automation.build_coupon_page.ROOT', root):
+                bauzaar = render_card(self.row, self.now)
+                self.assertIn('assets/shops/bauzaar.svg', bauzaar)
+                self.assertIn('alt="Logo Bauzaar"', bauzaar)
+                paco = copy.deepcopy(self.row)
+                paco.update(shop='paco', merchant='Paco Pet Shop',
+                            destination_url='https://www.pacopetshop.it/')
+                html = render_card(paco, self.now)
+                self.assertIn('<strong>Paco Pet Shop</strong>', html)
+                self.assertNotIn('<img', html)
+                self.assertNotIn('bauzaar.svg', html)
+                # Even an existing file cannot bypass the known-shop allowlist.
+                (assets/'untrusted.svg').write_text('<svg/>')
+                paco['shop'] = 'untrusted'
+                with self.assertRaises(ValueError):
+                    render_card(paco, self.now)
 
     def test_only_cart_tested_codes_can_be_published(self):
         for row in self.records:
