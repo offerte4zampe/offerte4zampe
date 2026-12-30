@@ -6,8 +6,10 @@ from html import escape as h
 from pathlib import Path
 try:
     from automation.build_home_data import build, pick, replace_region
+    from automation.display_time import format_timestamp
 except ImportError:
     from build_home_data import build, pick, replace_region
+    from display_time import format_timestamp
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -76,8 +78,14 @@ def render_preview(html, catalog, now=None):
         image=o.get('image_local') or o.get('image','')
         img=f'<img src="{h(image,quote=True)}" alt="" width="150" height="130" loading="lazy">' if image.startswith('https://') or re.fullmatch(r'/img/p/[a-f0-9]{24}-400\.webp',image) else ''
         warning = '<p class="notice">'+h(label(o['checked_at'],now))+'</p>' if label(o['checked_at'],now) else ''
-        cards.append(f'<article class="catalog-card">{img}<p class="micro">{shops} {"negozio" if shops==1 else "negozi"} · {h(o.get("brand",""))}</p><h3><a class="product-title-link" href="{h(product_url(o),quote=True)}">{h(o.get("canonical_title") or o["title"])}</a></h3><p>{h(o.get("canonical_format") or o.get("variant") or "Formato da verificare")}</p><p><strong>Da {price} €</strong>{unit} · spedizione esclusa</p><p class="micro">Rilevato: {h(o["checked_at"])} · {h(o["merchant"])} · disponibile al rilevamento</p>{render_promotion(o,now)}{warning}</article>')
-    content='<h2>Prodotti e prezzi dal catalogo</h2><p>Primi '+str(len(cards))+' prodotti: precedenza ai confronti con più negozi, poi nome.</p>'
+        checked = o['checked_at']
+        reading = f'<time datetime="{h(checked, quote=True)}">{h(format_timestamp(checked))}</time>'
+        cards.append(f'<article class="catalog-card">{img}<p class="micro">{shops} {"negozio" if shops==1 else "negozi"} · {h(o.get("brand",""))}</p><h3><a class="product-title-link" href="{h(product_url(o),quote=True)}">{h(o.get("canonical_title") or o["title"])}</a></h3><p>{h(o.get("canonical_format") or o.get("variant") or "Formato da verificare")}</p><p><strong>Da {price} €</strong>{unit} · spedizione esclusa</p><p class="micro">Rilevato: {reading} · {h(o["merchant"])} · disponibile al rilevamento</p>{render_promotion(o,now)}{warning}</article>')
+    stamp = catalog.get('generated_at')
+    refresh = (f'<p class="micro">Ultimo aggiornamento del catalogo: <time datetime="{h(stamp, quote=True)}">'
+               f'{h(format_timestamp(stamp))}</time> (ora italiana).</p>') if stamp else ''
+    content = '<h2>Prodotti e prezzi dal catalogo</h2>' + refresh
+    content += '<p>Primi '+str(len(cards))+' prodotti: precedenza ai confronti con più negozi, poi nome.</p>'
     content+='<div class="catalog-grid">'+''.join(cards)+'</div>' if cards else '<p>Nessuna selezione recente disponibile. <a href="/prodotti">Esplora le pagine prodotto</a>.</p>'
     html = replace_region(html, 'catalog-preview', content)
     return html

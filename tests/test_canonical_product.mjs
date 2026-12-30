@@ -13,6 +13,19 @@ test('canonical HTML contains actual prices, totals and Product schema without c
  assert(html.includes('Shop A'));assert(html.includes('Shop B'));assert(html.includes('21,00'));assert(html.includes('26,00'));assert(html.includes('AggregateOffer'));assert(html.includes('index,follow'));assert(!html.includes('assets/product.js'));assert(html.includes('<base href="/">'));
  assert(html.indexOf('Shop A')<html.indexOf('Shop B'),'total includes shipping, not just product price');
 });
+test('Product schema uses only current verified prices and shows the latest observation', async () => {
+ const uncertain = {...b, quantity:{verified:false}};
+ const p = {...product, offers:[a, uncertain]};
+ const request = new Request('https://offerte4zampe.it/prodotto/'+p.slug);
+ const html = await (await canonicalProduct(request, env(p), now)).text();
+ const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+ assert.equal(schema.offers.offerCount, 1);
+ assert.deepEqual(schema.offers.offers.map(offer => offer.price), [20]);
+ assert.match(html, /data-price-updated>Rilevazione più recente: <time datetime="2026-10-28T11:00:00.000Z">/);
+ assert.match(html, /class="canonical-image"[^>]+fetchpriority="high"/);
+ const stale = await (await canonicalProduct(request, env(p), now + 37*3600000)).text();
+ assert.doesNotMatch(stale, /"@type":"Product"/);
+});
 test('intro shows the best delivered total and qualifies incomplete comparisons',()=>{
  const exact=content(product,view(product,rules,now)).body;
  const intro=exact.slice(0,exact.indexOf('<h2 id="offerte-negozi">'));
