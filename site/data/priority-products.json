@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T06:14:38.006958+00:00",
+  "generated_at": "2026-12-31T15:04:54.909904+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
@@ -7,8 +7,8 @@
   "at_target": 4,
   "with_third_store_lead": 36,
   "categories": {
-    "umido": 128,
-    "crocchette": 117,
+    "umido": 129,
+    "crocchette": 116,
     "lettiere": 6,
     "snack": 49
   },
@@ -52,8 +52,8 @@
     "animaliapet:46976592970071",
     "animaliapet:46976602571095",
     "animaliapet:46976606601559",
-    "animaliapet:46976631308631",
     "animaliapet:46976632488279",
+    "animaliapet:46976645136727",
     "animaliapet:46976649724247",
     "animaliapet:46976657031511",
     "animaliapet:46976665092439",
@@ -184,7 +184,6 @@
     "bauzaar:56820266205509",
     "bauzaar:56820266664261",
     "bauzaar:56820290978117",
-    "bauzaar:56820299530565",
     "bauzaar:56820299661637",
     "bauzaar:56820304904517",
     "bauzaar:56820401471813",
@@ -299,6 +298,7 @@
     "bauzaar:56962044821829",
     "bauzaar:56962045804869",
     "bauzaar:56962084766021",
+    "bauzaar:56962086109509",
     "bauzaar:56962086830405",
     "bauzaar:56962088304965",
     "bauzaar:56962088829253",
@@ -424,6 +424,7 @@
     "isola-dei-tesori:000142213",
     "isola-dei-tesori:000142227",
     "isola-dei-tesori:000142776",
+    "isola-dei-tesori:000146125",
     "isola-dei-tesori:000150008",
     "isola-dei-tesori:000150011",
     "isola-dei-tesori:000150012",
@@ -567,6 +568,7 @@
     "paco:6226",
     "paco:6231",
     "paco:6358",
+    "paco:6369",
     "paco:6381",
     "paco:718",
     "paco:820",
@@ -575,7 +577,6 @@
     "paco:955",
     "paco:961",
     "paco:964",
-    "paco:965",
     "webpet:52568955552084",
     "webpet:52568971936084",
     "webpet:52569129189716",
@@ -1027,27 +1028,6 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
-      "product_id": "p-020ee6e13fdcbebb98e7",
-      "name": "Royal Canin Gastrointestinal Moderate Calorie 2Kg Crocchette Gatti Adulti",
-      "brand": "Royal Canin",
-      "category": "crocchette",
-      "species": "gatto",
-      "format": "2 kg",
-      "url": "https://offerte4zampe.it/prodotto/royal-canin-gastrointestinal-moderate-calorie-2kg-crocchette-gatti-adulti-03182550771290-bb98e7",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "animaliapet:46976631308631",
-        "bauzaar:56820299530565"
-      ],
-      "candidate_offer_ids": [
-        "paco:965"
-      ],
-      "next_action": "verify_feed_package",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
       "product_id": "p-03b22452d20253955751",
       "name": "Royal Canin Veterinary Diet Dog Hypoallergenic 400 g",
       "brand": "Royal Canin",
@@ -1233,6 +1213,28 @@
       ],
       "candidate_offer_ids": [
         "paco:1197"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-8556c7fe311de009b9ea",
+      "name": "Royal Canin Veterinary Diet Cat Diabetic 12x85 g",
+      "brand": "Royal Canin",
+      "category": "umido",
+      "species": "gatto",
+      "format": "1,02 kg",
+      "url": "https://offerte4zampe.it/prodotto/royal-canin-veterinary-diet-cat-diabetic-12x85-g-09003579011980-09b9ea",
+      "verified_shops": 2,
+      "target_shops": 3,
+      "missing_shops": 1,
+      "offer_ids": [
+        "isola-dei-tesori:000146125",
+        "bauzaar:56962086109509"
+      ],
+      "candidate_offer_ids": [
+        "animaliapet:46976645136727",
+        "paco:6369"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
@@ -1798,25 +1800,6 @@
       "offer_ids": [
         "paco:5802",
         "bauzaar:56820043776325"
-      ],
-      "candidate_offer_ids": [],
-      "next_action": "find_additional_store",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-75dae1b33e8176c90690",
-      "name": "Exclusion Diet Metabolic & Mobility Medium/Large Breed Maiale e Fibre 12 kg",
-      "brand": "Exclusion Diet",
-      "category": "crocchette",
-      "species": "cane",
-      "format": "12 kg",
-      "url": "https://offerte4zampe.it/prodotto/exclusion-diet-metabolic-mobility-medium-large-breed-maiale-e-fibre-12-kg-12kg-08011259002730-c90690",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "bauzaar:56820107510085",
-        "paco:5213"
       ],
       "candidate_offer_ids": [],
       "next_action": "find_additional_store",
@@ -5512,6 +5495,26 @@
       ],
       "candidate_offer_ids": [
         "paco:5207"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-75dae1b33e8176c90690",
+      "name": "Exclusion Diet Metabolic & Mobility Medium/Large Breed Maiale e Fibre 12 kg",
+      "brand": "Exclusion Diet",
+      "category": "crocchette",
+      "species": "cane",
+      "format": "12 kg",
+      "url": "https://offerte4zampe.it/prodotto/exclusion-diet-metabolic-mobility-medium-large-breed-maiale-e-fibre-12-kg-12kg-08011259002730-c90690",
+      "verified_shops": 1,
+      "target_shops": 3,
+      "missing_shops": 2,
+      "offer_ids": [
+        "bauzaar:56820107510085"
+      ],
+      "candidate_offer_ids": [
+        "paco:5213"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
