@@ -14,6 +14,22 @@ test('consented analytics are minimised; privacy signals, duplicate cookies and 
 });
 test('missing, throwing or rejected analytics never break redirect',async()=>{for(const mode of ['missing','throw','reject']){const f=fixture();if(mode==='missing')delete f.env.OUTBOUND_CLICKS;else f.env.OUTBOUND_CLICKS.writeDataPoint=()=>{if(mode==='throw')throw Error('blocked');return Promise.reject(Error('blocked'))};assert.equal((await outbound(req({Cookie:'__Host-o4z-statistics=yes'}),f.env,f.ctx,now)).headers.get('Location'),offer.affiliate_url);await Promise.all(f.pending)}});
 test('inactive, stale, unsafe or invalidated offers return to product; unknown goes to search',async()=>{for(const o of [{...offer,available:false},{...offer,checked_at:'2026-10-01'},{...offer,affiliate_url:'javascript:alert(1)'},{...offer,identity_review:true,identity_expires_at:'2026-10-28'}]){const f=fixture(o);assert.equal((await outbound(req(),f.env,f.ctx,now)).headers.get('Location'),'/prodotto/'+slug)}const f=fixture();assert.equal((await outbound(req({},'missing'),f.env,f.ctx,now)).headers.get('Location'),'/confronta-cibo');assert.equal((await outbound(req({},'https://evil.test'),f.env,f.ctx,now)).headers.get('Location'),'/confronta-cibo')});
+test('fallbacks from consented product clicks are measured separately',async()=>{
+ const entries=[],original=console.info;
+ console.info=event=>entries.push(event);
+ try{
+  const f=fixture({...offer,available:false});
+  const cookie={Cookie:'__Host-o4z-statistics=yes'};
+  const allowed=req(cookie);
+  const home=new Request(allowed.url.replace('from=product','from=home'),{headers:cookie});
+  for(const request of [req(),req({...cookie,'Sec-GPC':'1'}),req({...cookie,DNT:'1'}),
+   req({...cookie,'Purpose':'prefetch'}),new Request(allowed,{method:'HEAD'}),home,allowed]){
+   assert.equal((await outbound(request,f.env,f.ctx,now)).headers.get('Location'),'/prodotto/'+slug);
+  }
+  assert.deepEqual(entries,[{event:'product_merchant_click_fallback'}]);
+  assert.equal(f.pending.length,0);
+ }finally{console.info=original}
+});
 test('all snapshot offers retain the old direct target byte-for-byte through real shard resolution',async()=>{
  const root=new URL('../site/',import.meta.url),snapshot=JSON.parse(gunzipSync(fs.readFileSync(new URL('data/catalog.json.gz',root))));
  // Catalog imports can remove historical example IDs. Exercise both affiliate

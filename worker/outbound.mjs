@@ -48,11 +48,18 @@ export async function outbound(request,env,ctx,now=Date.now()){
  }
  const stamp=Date.parse(o?.checked_at),expiry=Date.parse(o?.identity_expires_at);
  const target=o&&trade.merchantUrl(o);
- if(!target||suppressed&&!archivedTargetAllowed(o,target)||!o.available||!Number.isFinite(stamp)||stamp>now+300000||now-stamp>36*3600000||o.identity_review&&(!Number.isFinite(expiry)||expiry<now))return redirect(fallback);
+ const page=PAGES.has(u.searchParams.get('from'))?u.searchParams.get('from'):'other';
+ const measure=request.method==='GET'&&consent(request)&&!request.headers.get('Purpose')?.includes('prefetch')&&!request.headers.get('Sec-Purpose')?.includes('prefetch');
+ if(!target||suppressed&&!archivedTargetAllowed(o,target)||!o.available||!Number.isFinite(stamp)||stamp>now+300000||now-stamp>36*3600000||o.identity_review&&(!Number.isFinite(expiry)||expiry<now)){
+  if(measure&&page==='product'){
+   try{console.info({event:'product_merchant_click_fallback',...(typeof p?.id==='string'&&/^p-[a-f0-9]{20}$/.test(p.id)?{product:p.id}:{})})}catch{}
+  }
+  return redirect(fallback);
+ }
  // No network analytics call, request object, IP, full referrer or visitor identifier.
  // Telemetry must never break navigation, including missing/rejected bindings.
- if(!suppressed&&request.method==='GET'&&consent(request)&&ctx?.waitUntil&&env.OUTBOUND_CLICKS&&!request.headers.get('Purpose')?.includes('prefetch')&&!request.headers.get('Sec-Purpose')?.includes('prefetch')){
-  const cents=Math.round(o.price*100),page=PAGES.has(u.searchParams.get('from'))?u.searchParams.get('from'):'other';
+ if(!suppressed&&measure&&ctx?.waitUntil&&env.OUTBOUND_CLICKS){
+  const cents=Math.round(o.price*100);
   if(Number.isSafeInteger(cents)&&cents>=0){
    try{ctx.waitUntil(Promise.resolve().then(()=>env.OUTBOUND_CLICKS.writeDataPoint({indexes:[String(o.merchant_id).slice(0,80)],blobs:[String(o.merchant_id),String(p.id),String(o.id),page],doubles:[cents]})).catch(()=>{}))}catch{}
   }
