@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T06:04:14.332876+00:00",
+  "generated_at": "2027-01-02T13:38:38.577218+00:00",
   "selection_basis": "Operational opportunity and category/brand diversity; no search-demand data used.",
   "target": 300,
   "selected": 300,
@@ -7,8 +7,8 @@
   "at_target": 8,
   "with_third_store_lead": 35,
   "categories": {
-    "umido": 121,
-    "crocchette": 112,
+    "umido": 122,
+    "crocchette": 111,
     "lettiere": 9,
     "snack": 58
   },
@@ -335,7 +335,6 @@
     "bauzaar:57822527193413",
     "bauzaar:58097439965509",
     "bauzaar:58245822742853",
-    "bauzaar:58411825004869",
     "bauzaar:58411825463621",
     "bauzaar:58411829920069",
     "bauzaar:58411831918917",
@@ -367,6 +366,7 @@
     "bauzaar:58411853185349",
     "bauzaar:58411855806789",
     "bauzaar:58411857281349",
+    "bauzaar:58411857346885",
     "bauzaar:58411857510725",
     "bauzaar:59551962956101",
     "bauzaar:59554589540677",
@@ -421,6 +421,7 @@
     "isola-dei-tesori:000138596",
     "isola-dei-tesori:000142012",
     "isola-dei-tesori:000142030",
+    "isola-dei-tesori:000142031",
     "isola-dei-tesori:000142079",
     "isola-dei-tesori:000142193",
     "isola-dei-tesori:000142200",
@@ -537,7 +538,6 @@
     "paco:5431",
     "paco:5432",
     "paco:5566",
-    "paco:5621",
     "paco:5675",
     "paco:5801",
     "paco:5802",
@@ -2110,44 +2110,6 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
-      "product_id": "p-288ed75c167219e2b32a",
-      "name": "Farmina Vet Life Canine Renal 12 kg",
-      "brand": "Farmina",
-      "category": "crocchette",
-      "species": "cane",
-      "format": "12 kg",
-      "url": "https://offerte4zampe.it/prodotto/farmina-vet-life-canine-renal-12-kg-08010276025395-e2b32a",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "bauzaar:56820452819269",
-        "paco:1353"
-      ],
-      "candidate_offer_ids": [],
-      "next_action": "find_additional_store",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-50ba42788741a2b0401f",
-      "name": "Farmina N&D Quinoa Feline Urinary Anatra e mirtilli rossi 1,5 kg",
-      "brand": "Farmina",
-      "category": "crocchette",
-      "species": "gatto",
-      "format": "1,5 kg",
-      "url": "https://offerte4zampe.it/prodotto/farmina-n-d-quinoa-feline-urinary-anatra-e-mirtilli-rossi-1-5-kg-08010276035820-b0401f",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "bauzaar:56820214694213",
-        "paco:3830"
-      ],
-      "candidate_offer_ids": [],
-      "next_action": "find_additional_store",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
       "product_id": "p-563fe8a54af96d4a1239",
       "name": "Farmina Vet Life Feline Gastro Intestinal 2 kg",
       "brand": "Farmina",
@@ -2750,25 +2712,6 @@
       "offer_ids": [
         "bauzaar:56820245233989",
         "paco:5974"
-      ],
-      "candidate_offer_ids": [],
-      "next_action": "find_additional_store",
-      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
-    },
-    {
-      "product_id": "p-acd424a3220cc81e7cd1",
-      "name": "ItalianWay Medium/Maxi Adult Intestinal Maiale e piselli 12 kg",
-      "brand": "Italian Way",
-      "category": "crocchette",
-      "species": "cane",
-      "format": "12 kg",
-      "url": "https://offerte4zampe.it/prodotto/italianway-medium-maxi-adult-intestinal-maiale-e-piselli-12-kg-12kg-08011789610450-1e7cd1",
-      "verified_shops": 2,
-      "target_shops": 3,
-      "missing_shops": 1,
-      "offer_ids": [
-        "bauzaar:58411825004869",
-        "paco:5621"
       ],
       "candidate_offer_ids": [],
       "next_action": "find_additional_store",
@@ -6176,6 +6119,26 @@
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
     },
     {
+      "product_id": "p-288ed75c167219e2b32a",
+      "name": "Farmina Vet Life Canine Renal 12 kg",
+      "brand": "Farmina",
+      "category": "crocchette",
+      "species": "cane",
+      "format": "12 kg",
+      "url": "https://offerte4zampe.it/prodotto/farmina-vet-life-canine-renal-12-kg-08010276025395-e2b32a",
+      "verified_shops": 1,
+      "target_shops": 3,
+      "missing_shops": 2,
+      "offer_ids": [
+        "bauzaar:56820452819269"
+      ],
+      "candidate_offer_ids": [
+        "paco:1353"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
       "product_id": "p-41236f10a79a80e83be5",
       "name": "Farmina Vet Life Feline Renal 85 g - confezione da 12 pezzi",
       "brand": "Farmina",
@@ -6191,6 +6154,26 @@
       ],
       "candidate_offer_ids": [
         "paco:3136"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-50ba42788741a2b0401f",
+      "name": "Farmina N&D Quinoa Feline Urinary Anatra e mirtilli rossi 1,5 kg",
+      "brand": "Farmina",
+      "category": "crocchette",
+      "species": "gatto",
+      "format": "1,5 kg",
+      "url": "https://offerte4zampe.it/prodotto/farmina-n-d-quinoa-feline-urinary-anatra-e-mirtilli-rossi-1-5-kg-08010276035820-b0401f",
+      "verified_shops": 1,
+      "target_shops": 3,
+      "missing_shops": 2,
+      "offer_ids": [
+        "bauzaar:56820214694213"
+      ],
+      "candidate_offer_ids": [
+        "paco:3830"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
@@ -6455,6 +6438,26 @@
       ],
       "candidate_offer_ids": [
         "bauzaar:58411857281349"
+      ],
+      "next_action": "verify_feed_package",
+      "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
+    },
+    {
+      "product_id": "p-283ffb556137e2dc6256",
+      "name": "Gourmet le Perle Filettini in Salsa 85 g Pollo - confezione da 26 pezzi",
+      "brand": "Gourmet",
+      "category": "umido",
+      "species": "gatto",
+      "format": "2,21 kg",
+      "url": "https://offerte4zampe.it/prodotto/gourmet-le-perle-filettini-in-salsa-85-g-pollo-confezione-da-26-pezzi-08002205354973-dc6256",
+      "verified_shops": 1,
+      "target_shops": 3,
+      "missing_shops": 2,
+      "offer_ids": [
+        "bauzaar:58411857346885"
+      ],
+      "candidate_offer_ids": [
+        "isola-dei-tesori:000142031"
       ],
       "next_action": "verify_feed_package",
       "candidate_warning": "Shared feed GTIN is a lead only; package, variant, price and freshness must be verified."
