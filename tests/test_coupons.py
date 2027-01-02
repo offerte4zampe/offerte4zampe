@@ -1,7 +1,10 @@
 import copy
 import datetime as dt
 import json
+from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
 from automation.build_coupon_page import visit_link, ROOT, eligible, render_card
 
 
@@ -51,6 +54,36 @@ class CouponTests(unittest.TestCase):
         for expected in ['data-valid-until=', 'Provato nel carrello', '6,00 €', '4,80 €',
                          'non ogni possibile carrello', 'rel="noopener noreferrer"']:
             self.assertIn(expected, html)
+
+    def test_cart_card_uses_only_an_existing_logo_for_its_shop(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            assets = root/'site/assets/shops'
+            assets.mkdir(parents=True)
+            (assets/'bauzaar.svg').write_text('<svg/>')
+            with patch('automation.build_coupon_page.ROOT', root):
+                bauzaar = render_card(self.row, self.now)
+                self.assertIn('assets/shops/bauzaar.svg', bauzaar)
+                self.assertIn('alt="Logo Bauzaar"', bauzaar)
+                paco = copy.deepcopy(self.row)
+                paco.update(shop='paco', merchant='Paco Pet Shop',
+                            destination_url='https://www.pacopetshop.it/')
+                html = render_card(paco, self.now)
+                self.assertIn('<strong>Paco Pet Shop</strong>', html)
+                self.assertNotIn('<img', html)
+                self.assertNotIn('bauzaar.svg', html)
+                isola = copy.deepcopy(paco)
+                isola.update(shop='isola', merchant='L’Isola dei Tesori',
+                             destination_url='https://www.isoladeitesori.it/')
+                isola_html = render_card(isola, self.now)
+                self.assertIn('L’Isola dei Tesori', isola_html)
+                self.assertNotIn('<img', isola_html)
+                self.assertNotIn('bauzaar.svg', isola_html)
+                # Even an existing file cannot bypass the known-shop allowlist.
+                (assets/'untrusted.svg').write_text('<svg/>')
+                paco['shop'] = 'untrusted'
+                with self.assertRaises(ValueError):
+                    render_card(paco, self.now)
 
     def test_only_cart_tested_codes_can_be_published(self):
         for row in self.records:
@@ -135,6 +168,33 @@ class CouponTests(unittest.TestCase):
             row['affiliate_url'] = bad
             with self.assertRaises(ValueError, msg=bad):
                 render_card(row)
+
+    def test_order_discount_scope_is_explicit_and_unknown_scope_fails_closed(self):
+        row = copy.deepcopy(self.row)
+        row['cart_test']['scope'] = 'cart_products'
+        self.assertTrue(eligible(row, self.now))
+        html = render_card(row, self.now)
+        self.assertIn('Totale prodotti del carrello da 6,00 € a 4,80 €', html)
+        self.assertNotIn('Prezzo della riga da', html)
+        row['cart_test']['scope'] = 'unknown'
+        self.assertFalse(eligible(row, self.now))
+        with self.assertRaises(ValueError):
+            render_card(row, self.now)
+        del row['cart_test']['scope']
+        self.assertTrue(eligible(row, self.now))
+        self.assertIn('Prezzo della riga da 6,00 € a 4,80 €',
+                      render_card(row, self.now))
+
+    def test_coupon_exclamation_is_only_a_single_suffix_within_original_length_cap(self):
+        row = copy.deepcopy(self.row)
+        for code in ('BUON-2027!', 'AB', 'A' * 40):
+            row['code'] = row['cart_test']['code'] = code
+            self.assertTrue(eligible(row, self.now), code)
+            self.assertIn('data-code="' + code + '"', render_card(row, self.now))
+        for code in ('!', 'BUON!2027', 'BUON-2027!!', 'A' * 40 + '!',
+                     '<script>!', 'BUON-2027!\\n'):
+            row['code'] = row['cart_test']['code'] = code
+            self.assertFalse(eligible(row, self.now), code)
 
 
 if __name__ == '__main__':

@@ -62,8 +62,9 @@ def eligible(row, now):
         end = min(stamp(row['expires_at']), stamp(row['recheck_after']), verified + dt.timedelta(hours=48))
         return (row['status'] == 'cart_tested' and row['publication_allowed'] is True
                 and stamp(row['starts_at']) <= now < end and verified <= now
-                and re.fullmatch(r'[A-Z0-9_-]{2,40}', row['code']) is not None
+                and re.fullmatch(r'(?=.{2,40}\Z)[A-Z0-9_-]+!?', row['code']) is not None
                 and proof['code'] == row['code'] and proof['currency'] == 'EUR'
+                and proof.get('scope', 'line') in ('line', 'cart_products')
                 and type(proof['before_cents']) is int and type(proof['after_cents']) is int
                 and 0 < proof['after_cents'] < proof['before_cents']
                 and bool(proof['product']) and bool(proof['variant'])
@@ -72,6 +73,16 @@ def eligible(row, now):
     except (KeyError, ValueError, TypeError, AttributeError):
         return False
 
+
+
+def shop_logo(row):
+    shop = row['shop']
+    if shop not in HOSTS:
+        raise ValueError('Unknown coupon shop')
+    if not (ROOT/'site/assets/shops'/f'{shop}.svg').is_file():
+        return ''
+    return (f'<span class="shop-logo"><img src="assets/shops/{h(shop)}.svg" '
+            f'alt="Logo {h(row["merchant"])}" width="112" height="62"></span>')
 
 
 def render_card(row, now=None):
@@ -89,14 +100,19 @@ def render_card(row, now=None):
 <details><summary>Condizioni del codice</summary><p>{h(row['conditions'])}</p><p>Verifica precedente confermata dal titolare. Nessuna nuova prova nel carrello documentata in questo aggiornamento.</p></details>
 <p class="footnote">Scade il {h(row['expires_label'])}.</p></div></article>'''
     p = row['cart_test']
+    scope = p.get('scope', 'line')
+    if scope not in ('line', 'cart_products'):
+        raise ValueError('Unknown coupon proof scope')
+    amount_label = ('Totale prodotti del carrello' if scope == 'cart_products'
+                    else 'Prezzo della riga')
     money = lambda n: f'{n/100:.2f}'.replace('.', ',') + ' €'
     until = min(stamp(row['expires_at']), stamp(row['recheck_after']), stamp(row['verified_at']) + dt.timedelta(hours=48)).isoformat()
     return f'''<article class="coupon" data-shop="{h(row['shop'])}" data-valid-until="{h(until)}">
-<div class="shop"><span class="shop-logo"><img src="assets/shops/bauzaar.svg" alt="Logo Bauzaar" width="112" height="62"></span><div><strong>{h(row['merchant'])}</strong><small>Negozio partner</small></div></div>
+<div class="shop">{shop_logo(row)}<div><strong>{h(row['merchant'])}</strong><small>Negozio partner</small></div></div>
 <div class="discount">{h(row['benefit'])}</div><h2>{h(row['title'])}</h2><p class="description">{h(row['description'])}</p><span class="status">Provato nel carrello · {h(row['checked_date'])}</span>
 <div class="card-tail"><div class="code-row"><code>{h(row['code'])}</code><button class="copy" data-code="{h(row['code'])}" aria-label="Copia il codice {h(row['code'])}">Copia codice</button></div>
 <a class="shop-button coupon-visit" href="{h(visit_url, quote=True)}" target="_blank" rel="{visit_rel}">Vai alla selezione del negozio ↗</a>
-<details><summary>Condizioni e prova effettuata</summary><p>{h(row['conditions'])}</p><p><strong>Prova su:</strong> {h(p['product'])}, {h(p['variant'])}. Prezzo della riga da {money(p['before_cents'])} a {money(p['after_cents'])}. {h(p.get('note', ''))}</p><p>Questa prova riguarda il prodotto indicato, non ogni possibile carrello. Prezzi e disponibilità possono cambiare. Spedizione esclusa.</p><p><a href="{h(row['source_url'], quote=True)}" target="_blank" rel="noopener noreferrer">Condizioni pubblicate dal negozio</a></p></details>
+<details><summary>Condizioni e prova effettuata</summary><p>{h(row['conditions'])}</p><p><strong>Prova su:</strong> {h(p['product'])}, {h(p['variant'])}. {amount_label} da {money(p['before_cents'])} a {money(p['after_cents'])}. {h(p.get('note', ''))}</p><p>Questa prova riguarda il prodotto indicato, non ogni possibile carrello. Prezzi e disponibilità possono cambiare. Spedizione esclusa.</p><p><a href="{h(row['source_url'], quote=True)}" target="_blank" rel="noopener noreferrer">Condizioni pubblicate dal negozio</a></p></details>
 <p class="footnote">Scade il {h(row['expires_label'])}. Ultima prova: {h(row['checked_date'])}.</p></div></article>'''
 
 
