@@ -49,11 +49,17 @@ class Metadata(HTMLParser):
             self.title += data
 
 
-def fingerprint(html):
+def fingerprint(html, *, normalize_report_time=True):
     metadata = Metadata(html)
     main = re.search(r'<main\b[^>]*>(.*?)</main>',html,re.S)
     content = main[1] if main else ''
     content = re.sub(r'<time\b[^>]*>.*?</time>','<time></time>',content,flags=re.S)
+    if normalize_report_time:
+        # Report links encode the observation time, which is not an edit to the page.
+        content = re.sub(
+            r'(segnala-errore(?:\.html)?#[^"]*?(?:&amp;|&)checked=)[^"&]+',
+            r'\1[date]', content,
+        )
     # Normalized feeds use ISO timestamps. Do not advance lastmod just for a fetch.
     content = re.sub(r'\b\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?)?','[date]',content)
     content = re.sub(r'\b\d{1,2}/\d{1,2}/\d{4}(?:,? \d{1,2}:\d{2}(?::\d{2})?)?','[date]',content)
@@ -68,7 +74,7 @@ def group_for(path, html):
         return 'guides'
     if slug.startswith(('marca-','linea-')) or slug == 'marche':
         return 'brands'
-    if slug in ['crocchette-cani','crocchette-gatti','lettiere-gatti']:
+    if slug in ('crocchette-cani', 'crocchette-gatti', 'lettiere-gatti', 'umido-cani', 'umido-gatti'):
         return 'categories'
     if slug.startswith(('prezzi-','monge-','royal-canin-','pro-plan-')) or slug in ['prodotti','confronti-prodotti']:
         return 'products'
@@ -96,7 +102,9 @@ def inventory(site, old, now):
         previous = old.get(meta.canonical)
         lastmod = previous.get('lastmod') if previous else None
         if previous and previous['content_hash'] != current_hash:
-            lastmod = now
+            # Accept the previous fingerprint format on the first build after migration.
+            if previous['content_hash'] != fingerprint(html, normalize_report_time=False):
+                lastmod = now
         entry = dict(content_hash=current_hash,lastmod=lastmod)
         state[meta.canonical] = entry
         partitions[group_for(path,html)].append((meta.canonical,lastmod))

@@ -72,6 +72,13 @@ class CouponTests(unittest.TestCase):
                 self.assertIn('<strong>Paco Pet Shop</strong>', html)
                 self.assertNotIn('<img', html)
                 self.assertNotIn('bauzaar.svg', html)
+                isola = copy.deepcopy(paco)
+                isola.update(shop='isola', merchant='L’Isola dei Tesori',
+                             destination_url='https://www.isoladeitesori.it/')
+                isola_html = render_card(isola, self.now)
+                self.assertIn('L’Isola dei Tesori', isola_html)
+                self.assertNotIn('<img', isola_html)
+                self.assertNotIn('bauzaar.svg', isola_html)
                 # Even an existing file cannot bypass the known-shop allowlist.
                 (assets/'untrusted.svg').write_text('<svg/>')
                 paco['shop'] = 'untrusted'
@@ -161,6 +168,33 @@ class CouponTests(unittest.TestCase):
             row['affiliate_url'] = bad
             with self.assertRaises(ValueError, msg=bad):
                 render_card(row)
+
+    def test_order_discount_scope_is_explicit_and_unknown_scope_fails_closed(self):
+        row = copy.deepcopy(self.row)
+        row['cart_test']['scope'] = 'cart_products'
+        self.assertTrue(eligible(row, self.now))
+        html = render_card(row, self.now)
+        self.assertIn('Totale prodotti del carrello da 6,00 € a 4,80 €', html)
+        self.assertNotIn('Prezzo della riga da', html)
+        row['cart_test']['scope'] = 'unknown'
+        self.assertFalse(eligible(row, self.now))
+        with self.assertRaises(ValueError):
+            render_card(row, self.now)
+        del row['cart_test']['scope']
+        self.assertTrue(eligible(row, self.now))
+        self.assertIn('Prezzo della riga da 6,00 € a 4,80 €',
+                      render_card(row, self.now))
+
+    def test_coupon_exclamation_is_only_a_single_suffix_within_original_length_cap(self):
+        row = copy.deepcopy(self.row)
+        for code in ('BUON-2027!', 'AB', 'A' * 40):
+            row['code'] = row['cart_test']['code'] = code
+            self.assertTrue(eligible(row, self.now), code)
+            self.assertIn('data-code="' + code + '"', render_card(row, self.now))
+        for code in ('!', 'BUON!2027', 'BUON-2027!!', 'A' * 40 + '!',
+                     '<script>!', 'BUON-2027!\\n'):
+            row['code'] = row['cart_test']['code'] = code
+            self.assertFalse(eligible(row, self.now), code)
 
 
 if __name__ == '__main__':
