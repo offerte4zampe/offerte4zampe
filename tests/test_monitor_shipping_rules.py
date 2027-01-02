@@ -1,5 +1,6 @@
 import contextlib
 import copy
+import datetime as dt
 import io
 import json
 from pathlib import Path
@@ -67,15 +68,33 @@ class ShippingMonitorTests(unittest.TestCase):
                 monitor.main([str(path), '--output', str(path)])
             self.assertEqual(json.loads(path.read_text()), self.rules)
 
+    def test_strict_seven_day_window_uses_unrounded_deadline(self):
+        deadline = self.now + dt.timedelta(days=7)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'rules.json'
+            rule = {'checked_at': self.now.isoformat(), 'verified_until': deadline.isoformat()}
+            args = [str(path), '--now', self.now.isoformat(), '--expected', 'shop', '--annotations']
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as annotations:
+                path.write_text(json.dumps({'merchants': {'shop': rule}}))
+                self.assertEqual(monitor.main(args + ['--fail-near-expiry']), 0)
+                rule['verified_until'] = (deadline - dt.timedelta(seconds=1)).isoformat()
+                path.write_text(json.dumps({'merchants': {'shop': rule}}))
+                self.assertEqual(monitor.main(args), 0)
+                self.assertEqual(monitor.main(args + ['--fail-near-expiry']), 1)
+            self.assertIn('::error title=Shipping evidence::shop', annotations.getvalue())
+
     def test_annotation_escapes_newlines_and_workflow_commands(self):
         self.assertEqual(monitor.annotation_message('a%\r\n::error::x'), 'a%25%0D%0A::error::x')
 
-    def test_repository_data_reports_conflict_and_missing_rule(self):
+    def test_repository_data_reports_each_verification_at_its_own_date(self):
         path = monitor.ROOT / 'site/data/shipping-rules.json'
         before = path.read_bytes()
-        rows = {r['merchant']: r for r in monitor.report(json.loads(before), monitor.parse(json.loads(before)["merchants"]["hygge"]["checked_at"]))['merchants']}
-        self.assertEqual(rows['hygge']['status'], 'current')
-        self.assertEqual(rows['animaliapet']['quote_status'], 'requires_offer_check')
+        data = json.loads(before)
+        for merchant, rule in data['merchants'].items():
+            checked = monitor.parse(rule['checked_at'])
+            rows = {r['merchant']: r for r in monitor.report(data, checked)['merchants']}
+            self.assertEqual(rows[merchant]['status'], 'current')
+            self.assertEqual(rows[merchant]['quote_status'], 'requires_offer_check')
         self.assertEqual(path.read_bytes(), before)
 
 
